@@ -13,37 +13,36 @@
     <link rel="stylesheet" href="estilos/impressora.css" media="print">
 </head>
 <body>
-    <main>
+    <header>
         <h1>Tabuada</h1>
+    </header>
 
+    <main>
         <section>
             <fieldset id="condicoes">
                 <legend>Condições da Tabuada</legend>
 
                 <p>
-                    Número da Tabuada: <br> <input type="number" name="numero" id="numero">
+                    <label for="numero">Número da Tabuada</label> <input type="number" name="numero" id="numero">
                 </p>
 
                 <p>
-                    Início da Contagem: <br> <input type="number" name="inicio" id="inicio">
+                    <label for="inicio">Início da Contagem</label> <input type="number" name="inicio" id="inicio">
                 </p>
 
                 <p>
-                    Fim da Contagem: <br> <input type="number" name="fim" id="fim">
+                    <label for="fim">Fim da Contagem</label> <input type="number" name="fim" id="fim">
                 </p>
             </fieldset>
+        
+            <fieldset id="botoes">
+                <legend>Operadores da Tabuada</legend>
+                    <button disabled>Divisão</button>
+                    <button disabled>Multiplicação</button>
+                    <button disabled>Soma</button>
+                    <button disabled>Subtracão</button>
+            </fieldset>
 
-                <fieldset id="botoes">
-                    <legend>Operadores da Tabuada</legend>
-
-                        <button disabled>Divisão</button>
-                        <button disabled>Multiplicação</button>
-                        <button disabled>Soma</button>
-                        <button disabled>Subtracão</button>
-                </fieldset>
-        </section>
-
-        <section>
             <fieldset id="res">
                 <legend>Resultado da Tabuada</legend>
 
@@ -55,7 +54,7 @@
     </main>
 
     <footer>
-        <p>Página Web desenvolvido por <strong><a href="https://web.facebook.com/profile.php?id=100095111573302" target="_blank" hreflang="pt-br">Felismino Chico.</a></strong></p>
+        <p><strong><a href="https://web.facebook.com/profile.php?id=100095111573302" target="_blank" hreflang="pt-br">Felismino Chico.</a></strong></p>
     </footer>
 
     <script src="javascript/tabuada.js" type="text/javascript"></script>
