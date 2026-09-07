@@ -7,8 +7,22 @@
 }
 
 @keyframes fecharMenu{
+    from{
+        left: 0px;
+    }
+
     to{
         left: -250px;
+    }
+}
+
+@keyframes caixaNavegacao{
+    from{
+        background-color: rgba(0, 0, 0, 0.0);
+    }
+
+    to{
+        background-color: rgba(0, 0, 0, 0.65);
     }
 }
 
@@ -96,18 +110,16 @@ footer{
 }
 
 main{
-
     padding: 20px 10px;
 }
 
 main > section{
-    border-radius: 10px;
     display: grid;
     row-gap: 24px;
 }
 
 main > section > fieldset{
-    border: 2px solid var(--cor1);
+    border: none;
     border-radius: 8px;
     box-shadow: 4px 4px 6px rgba(78, 44, 44, 0.555);
     padding: 10px;
@@ -115,7 +127,8 @@ main > section > fieldset{
 
 main > section > #condicoes{
     display: grid;
-    row-gap: 16px;
+    /* grid-template-columns: 180px 180px; */
+    gap: 16px;
 }
 
 main #botoes{
@@ -129,7 +142,8 @@ main > section > fieldset > legend{
 }
 
 main > section > fieldset > p{
-    display: grid;
+    align-items: center;
+    display: flex;
     row-gap: 6px;
 }
 
