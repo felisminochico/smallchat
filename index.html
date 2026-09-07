@@ -14,7 +14,19 @@
 </head>
 <body>
     <header>
-        <h1>Tabuada</h1>
+        <menu>
+            <img src="icons/abrirMenu.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu">
+            <h1>Chat IA</h1>
+        </menu>
+
+        <div id="caixa-navegacao">
+            <nav>
+                <a href="#" target="_blank">Chat IA</a>
+                <a href="#" target="_blank">Usuário</a>
+                <a href="#" target="_blank">Tema</a>
+                <a href="#" target="_blank">Sobre</a>
+            </nav>
+        </div>
     </header>
 
     <main>
@@ -23,15 +35,19 @@
                 <legend>Condições da Tabuada</legend>
 
                 <p>
-                    <label for="numero">Número da Tabuada</label> <input type="number" name="numero" id="numero">
+                    <label for="numero">Tabuada de: </label> <input type="number" name="numero" id="numero">
                 </p>
 
                 <p>
-                    <label for="inicio">Início da Contagem</label> <input type="number" name="inicio" id="inicio">
+                    <label for="inicio">Começando em: </label> <input type="number" name="inicio" id="inicio">
                 </p>
 
                 <p>
-                    <label for="fim">Fim da Contagem</label> <input type="number" name="fim" id="fim">
+                    <label for="fim">Terminando em: </label> <input type="number" name="fim" id="fim">
+                </p>
+
+                <p>
+                    <label for="pulo">Pulando de (Opcional): </label> <input type="number" name="pulo" id="pulo">
                 </p>
             </fieldset>
         

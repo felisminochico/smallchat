@@ -1,4 +1,8 @@
 //Variaveis
+const iconMenu = window.document.querySelector("#icon-menu");
+const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
+const navegacao = window.document.querySelector("#caixa-navegacao nav");
+
 let botaoDivisao = window.document.getElementsByTagName('button')[0];
 let botaoMultiplicacao = window.document.getElementsByTagName('button')[1];
 let botaoSoma = window.document.getElementsByTagName('button')[2];
@@ -10,6 +14,20 @@ let fimContagem = window.document.getElementById('fim');
 let resultadoFinal = 0;
 
 //Eventos
+iconMenu.addEventListener("click", function(){
+    caixaNavegacao.style.display = "block";
+    navegacao.style.animation = "abrirMenu 0.3s forwards";
+})
+
+caixaNavegacao.addEventListener("click", function(event){
+    navegacao.style.animation = "fecharMenu 2s forwards";
+})
+
+navegacao.addEventListener("click", function(event){
+    alert("Clicaste na Caixa Filho.");
+    event.stopImmediatePropagation();
+})
+
 botaoDivisao.addEventListener('click', divisao)
 botaoMultiplicacao.addEventListener('click', multiplicacao)
 botaoSoma.addEventListener('click', soma)
@@ -20,7 +38,7 @@ inicioContagem.addEventListener('input', digitar)
 fimContagem.addEventListener('input', digitar)
 
 //Funções de eventos
-function divisao(){
+function divisao(){ 
     let n = Number(numeroTabuada.value);
     let i = Number(inicioContagem.value);
     let f = Number(fimContagem.value);

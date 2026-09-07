@@ -1,5 +1,17 @@
 @charset "UTF-8";
 
+@keyframes abrirMenu{
+    to{
+        left: 0px;
+    }
+}
+
+@keyframes fecharMenu{
+    to{
+        left: -250px;
+    }
+}
+
 :root{
     --cor1: rgb(6, 6, 53);
     --cor2: rgb(79, 6, 148);
@@ -14,11 +26,72 @@
     padding: 0px;
 }
 
-header, footer{
+body::-webkit-scrollbar{
+    width: 0px;
+}
+
+header{
+    background-color:var(--cor1);
+    padding: 8px 12px;
+}
+
+header > menu{
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+header > menu > img{
+    cursor: pointer;
+    width: 28px;
+}
+
+header > menu > h1{
+    color: white;
+    font-size: 1em;
+}
+
+header > div#caixa-navegacao{
+    background-color: rgba(0, 0, 0, 0.65);
+    display: none;
+    height: 100vh;
+    left: 0px;
+    position: fixed;
+    top: 0px;
+    width: 100vw;
+    z-index: 10;
+}
+
+header > div#caixa-navegacao > nav{
+    background-color: var(--cor1);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    left: -250px;
+    position: fixed;
+    top: 0px;
+    width: 230px;
+    z-index: 20;
+}
+
+header > div#caixa-navegacao > nav > a{
+    border-top-left-radius: 10px;
+    border-top: 2px solid var(--cor2);
+    color: white;
+    font-size: 1em;
+    padding: 12px 8px;
+    text-decoration: none;
+}
+
+header > div#caixa-navegacao > nav > a:hover{
+    background-color: var(--cor2);
+}
+
+footer{
     align-content: center;
     background-image: linear-gradient(to left, var(--cor1), var(--cor3));
     color: white;
-    height: 150px;
+    height: 200px;
     justify-items: center;
 }
 
