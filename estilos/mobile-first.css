@@ -22,7 +22,7 @@
     }
 
     to{
-        background-color: rgba(0, 0, 0, 0.65);
+        background-color: rgba(0, 0, 0, 0.75);
     }
 }
 
@@ -55,6 +55,7 @@ header{
     padding: 0px 10px;
     position: sticky;
     top: 0px;
+    z-index: 50;
 }
 
 header > menu{
@@ -82,7 +83,6 @@ header > div#caixa-navegacao{
     position: fixed;
     top: 0px;
     width: 100vw;
-    z-index: 10;
 }
 
 header > div#caixa-navegacao > nav{
@@ -94,10 +94,21 @@ header > div#caixa-navegacao > nav{
     position: fixed;
     top: 0px;
     width: 230px;
-    z-index: 20;
 }
 
-header > div#caixa-navegacao > nav > a{
+header > div#caixa-navegacao > nav > div{
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    column-gap: 8px;
+
+    img{
+        width: 26px;
+    }
+}
+
+header > div#caixa-navegacao > nav > div{
     border-top-left-radius: 10px;
     border-top: 2px solid var(--cor2);
     color: white;
@@ -106,13 +117,12 @@ header > div#caixa-navegacao > nav > a{
     text-decoration: none;
 }
 
-header > div#caixa-navegacao > nav > a:hover{
+header > div#caixa-navegacao > nav > div:hover{
     background-color: var(--cor2);
 }
 
 main{
     height: calc(100% - 50px);
-    z-index: 3;
 }
 
 main > #section-mensagens{
@@ -130,21 +140,20 @@ main > #section-respostas{
     padding: 8px 6px;
     position: fixed;
     width: 100%;
-    z-index: 1;
 
     input{
+        box-shadow: 4px 4px 8px 3px var(--cor2);
         height: 20px;
-        outline: none;
+        outline: 1px solid var(--cor2);
         padding: 6px 2px;
         width: 250px;
-        z-index: 5;
     }
 
     button{
         background-color: var(--cor2);
         color: white;
         cursor: pointer;
-        padding: 9px 6px;
+        padding: 10px 6px;
     }
 
     input, button{
@@ -154,9 +163,9 @@ main > #section-respostas{
     }
 }
 
-footer{
+/* footer{
     align-content: center;
     background-image: linear-gradient(to left, var(--cor1), var(--cor3));
     color: white;
     justify-items: center;
-}
+} */
