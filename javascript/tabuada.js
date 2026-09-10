@@ -2,6 +2,12 @@
 const iconMenu = window.document.querySelector("#icon-menu");
 const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
 const navegacao = window.document.querySelector("#caixa-navegacao nav");
+const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
+const sectionMensagens = window.document.querySelector("section#section-mensagens");
+const sectionRespostas = window.document.querySelector("section#section-respostas");
+const inputRespostas = window.document.querySelector("input#numero");
+const botaoResponder = window.document.querySelector("button#botao-responder");
+const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mim qual é a tabuada que farei pra você.", "Qual é a tabuada que queres que eu calcule?", "Vamos fazer qual tabuada?", "Qual é a tabuada que está na tua mente?"];
 
 // let botaoDivisao = window.document.getElementsByTagName('button')[0];
 // let botaoMultiplicacao = window.document.getElementsByTagName('button')[1];
@@ -12,6 +18,9 @@ const navegacao = window.document.querySelector("#caixa-navegacao nav");
 // let inicioContagem = window.document.getElementsByName('inicio')[0];
 // let fimContagem = window.document.getElementById('fim');
 // let resultadoFinal = 0;
+
+//Inicializando a mensagem de começo da Tabuada
+mensagemComeco.innerHTML = arrayMensagensComeco[Number(Math.floor(Math.random() * arrayMensagensComeco.length))] + "\u{1F607}";
 
 //Eventos
 iconMenu.addEventListener("click", function(){

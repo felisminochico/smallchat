@@ -35,7 +35,6 @@
 
 *{
     font-family: Arial, Helvetica, sans-serif;
-    font-weight: normal;
     margin: 0px;
     padding: 0px;
 }
@@ -67,12 +66,12 @@ header > menu{
 
 header > menu > img{
     cursor: pointer;
-    width: 26px;
+    width: 25px;
 }
 
 header > menu > p{
     color: white;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 header > div#caixa-navegacao{
@@ -104,7 +103,7 @@ header > div#caixa-navegacao > nav > div{
     column-gap: 8px;
 
     img{
-        width: 26px;
+        width: 25px;
     }
 }
 
@@ -112,7 +111,7 @@ header > div#caixa-navegacao > nav > div{
     border-top-left-radius: 10px;
     border-top: 2px solid var(--cor2);
     color: white;
-    font-size: 1em;
+    font-size: 14px;
     padding: 12px 8px;
     text-decoration: none;
 }
@@ -126,7 +125,13 @@ main{
 }
 
 main > #section-mensagens{
+    font-size: 15px;
     padding: 10px 12px;
+
+    p{
+        line-height: 1.2em;
+        margin-bottom: 8px;
+    }
 }
 
 main > #section-respostas{
@@ -142,9 +147,10 @@ main > #section-respostas{
     width: 100%;
 
     input{
-        box-shadow: 4px 4px 8px 3px var(--cor2);
+        box-shadow: 4px 4px 6px 2px var(--cor2);
+        border: 1px solid black;
         height: 20px;
-        outline: 1px solid var(--cor2);
+        outline: 2px solid var(--cor2);
         padding: 6px 2px;
         width: 250px;
     }
@@ -159,7 +165,6 @@ main > #section-respostas{
     input, button{
         border: none;
         border-radius: 4px;
-        
     }
 }
 
