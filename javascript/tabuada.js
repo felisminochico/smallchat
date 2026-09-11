@@ -4,6 +4,8 @@ const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
 const navegacao = window.document.querySelector("#caixa-navegacao nav");
 const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
 const sectionMensagens = window.document.querySelector("section#section-mensagens");
+const mensagemIA = window.document.querySelector("div#mensagem-IA");
+// const mensagemUsuario = window.document.querySelector("div#mensagem-usuario");
 const sectionRespostas = window.document.querySelector("section#section-respostas");
 const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
@@ -27,7 +29,7 @@ iconMenu.addEventListener("click", function(){
     caixaNavegacao.style.display = "block";
     caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
     navegacao.style.animation = "abrirMenu 0.4s forwards";
-})
+});
 
 caixaNavegacao.addEventListener("click", function(event){
     navegacao.style.animation = "fecharMenu 0.4s forwards";
@@ -36,12 +38,30 @@ caixaNavegacao.addEventListener("click", function(event){
     setTimeout(() => {
         caixaNavegacao.style.display = "none";
     }, 380);
-})
+});
 
 navegacao.addEventListener("click", function(event){
     alert("Clicaste na Caixa Filho.");
     event.stopImmediatePropagation();
-})
+});
+
+botaoResponder.addEventListener("click", function(event){
+    try{
+        if(typeof inputRespostas.value === "string"){
+            throw new Error("Desculpe, não posso mostrar-te a Tabuada de <strong>" + inputRespostas.value + " porque não é um valor permitido pelo sitema");
+        }
+
+        console.log("Tudo certo!")
+    }catch(erro){
+        console.log("ERRO: " + erro);
+    }
+    // const mensagemUsuario = window.document.createElement("div");
+    // mensagemUsuario.setAttribute("id", "mensagem-usuario");
+    // const paragrafoUsuario = window.document.createElement("p");
+    // paragrafoUsuario.innerHTML = "Eu sou o Felismino Chico, Desenvolvedor deste Sistema.";
+    // mensagemUsuario.append(paragrafoUsuario);
+    // sectionMensagens.append(mensagemUsuario);
+});
 
 // botaoDivisao.addEventListener('click', divisao)
 // botaoMultiplicacao.addEventListener('click', multiplicacao)

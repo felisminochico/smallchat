@@ -128,9 +128,33 @@ main > #section-mensagens{
     font-size: 15px;
     padding: 10px 12px;
 
-    p{
-        line-height: 1.2em;
-        margin-bottom: 8px;
+    div{
+        margin-bottom: 20px;
+    }
+
+    div#mensagem-IA{
+
+        p{
+            margin-bottom: 8px;
+            text-align: start;
+        }
+    }
+
+    div#mensagem-usuario{
+        display: flex;
+        justify-content: end;
+
+        p{
+            background-color: rgb(79, 6, 148, 0.8);;
+            border-radius: 10px 0px 10px 10px;
+            color: white;    
+            padding: 10px 6px;
+        }
+    }
+
+    div > p{
+        line-height: 1.5em;
+        max-width: 300px;
     }
 }
 
