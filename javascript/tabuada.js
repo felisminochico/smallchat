@@ -25,6 +25,24 @@ const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mi
 mensagemComeco.innerHTML = arrayMensagensComeco[Number(Math.floor(Math.random() * arrayMensagensComeco.length))] + "\u{1F607}";
 
 //Eventos
+function fecharMenuSmartPhone(pararTempoCaixaNavegacao){
+    caixaNavegacao.style.display = "none";
+    // navegacao.style.animation = "fecharMenu 0.4s forwards";
+    // caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
+    // caixaNavegacao.style.animationDirection = "reverse";
+    // const tempoCaixaNavegacao = setTimeout(() => {
+    //     caixaNavegacao.style.display = "none";
+    // }, 380);
+}
+
+window.addEventListener("resize", function(){
+    if(window.document.body.offsetWidth <= 700){
+        caixaNavegacao.style.display = "none";
+    }else{
+        caixaNavegacao.style.display = "block";
+    }
+})
+
 iconMenu.addEventListener("click", function(){
     caixaNavegacao.style.display = "block";
     caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
@@ -32,12 +50,7 @@ iconMenu.addEventListener("click", function(){
 });
 
 caixaNavegacao.addEventListener("click", function(event){
-    navegacao.style.animation = "fecharMenu 0.4s forwards";
-    caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
-    caixaNavegacao.style.animationDirection = "reverse";
-    setTimeout(() => {
-        caixaNavegacao.style.display = "none";
-    }, 380);
+    fecharMenuSmartPhone();
 });
 
 navegacao.addEventListener("click", function(event){

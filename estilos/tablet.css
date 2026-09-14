@@ -1,11 +1,36 @@
 @charset "UTF-8";
 
-main{
-    max-width: 700px;
-    transition: max-width .4s;
+header{
+    display: flex;
+    justify-content: space-between;
+    padding-left: 0px;
 }
 
-main > section > fieldset{
-    margin: 0px auto 13px auto;
-    max-width: 490px;
+header > menu{
+    order: 2;
+}
+
+header > div#caixa-navegacao{
+    align-items: center;
+    display: flex;
+    order: 1;
+}
+
+header > div#caixa-navegacao > nav{
+    color: white;
+    display: flex;
+
+    div{
+        align-items: center;
+        column-gap: 6px;
+        display: flex;
+    }
+}
+
+header > menu > img{
+    display: none;
+}
+
+main{
+    background-color: gray;
 }

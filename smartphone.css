@@ -1,0 +1,38 @@
+@charset "UTf-8";
+
+header > div#caixa-navegacao{
+    background-color: rgba(0, 0, 0, 0.65);
+    display: none;
+    height: 100vh;
+    left: 0px;
+    position: fixed;
+    top: 0px;
+    width: 100vw;
+}
+
+header > div#caixa-navegacao > nav{
+    background-image: linear-gradient(to top, var(--cor3), var(--cor1));
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    left: -250px;
+    position: fixed;
+    top: 0px;
+    width: 230px;
+}
+
+header > div#caixa-navegacao > nav > div{
+    align-items: center;
+    border-top: 2px solid var(--cor2);
+    border-top-left-radius: 10px;
+    color: white;
+    display: flex;
+
+    img{
+        width: 25px;
+    }
+}
+
+main{
+    background-color: aqua;
+}

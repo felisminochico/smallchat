@@ -74,46 +74,15 @@ header > menu > p{
     font-size: 14px;
 }
 
-header > div#caixa-navegacao{
-    background-color: rgba(0, 0, 0, 0.65);
-    display: none;
-    height: 100vh;
-    left: 0px;
-    position: fixed;
-    top: 0px;
-    width: 100vw;
-}
-
-header > div#caixa-navegacao > nav{
-    background-image: linear-gradient(to top, var(--cor3), var(--cor1));
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    left: -250px;
-    position: fixed;
-    top: 0px;
-    width: 230px;
-}
-
 header > div#caixa-navegacao > nav > div{
-    align-items: center;
-    color: white;
-    cursor: pointer;
-    display: flex;
     column-gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 12px 8px;
 
     img{
         width: 25px;
     }
-}
-
-header > div#caixa-navegacao > nav > div{
-    border-top-left-radius: 10px;
-    border-top: 2px solid var(--cor2);
-    color: white;
-    font-size: 14px;
-    padding: 12px 8px;
-    text-decoration: none;
 }
 
 header > div#caixa-navegacao > nav > div:hover{
@@ -159,14 +128,14 @@ main > #section-mensagens{
 }
 
 main > #section-respostas{
-    align-items: center;
+    align-items: center; 
     background-color: rgb(6, 6, 53, 0.34);
     bottom: 0px;
     column-gap: 8px;
     display: flex;
     height: 50px;
     justify-content: center;
-    padding: 8px 6px;
+    padding: 8px 6px 8px 6px;
     position: fixed;
     width: 100%;
 
