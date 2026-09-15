@@ -26,6 +26,16 @@
     }
 }
 
+@keyframes mensagemUsuario{
+    from{
+        transform: scale(0);
+    }
+
+    to{
+        transform: scale(1);
+    }
+}
+
 :root{
     --cor1: rgb(6, 6, 53);
     --cor2: rgb(79, 6, 148);
@@ -94,14 +104,14 @@ main{
 }
 
 main > #section-mensagens{
-    font-size: 15px;
+    font-size: 14px;
     padding: 10px 12px;
 
     div{
         margin-bottom: 20px;
     }
 
-    div#mensagem-IA{
+    div.mensagem-IA{
 
         p{
             margin-bottom: 8px;
@@ -110,6 +120,7 @@ main > #section-mensagens{
     }
 
     div#mensagem-usuario{
+        animation: mensagemUsuario .4s forwards;
         display: flex;
         justify-content: end;
 

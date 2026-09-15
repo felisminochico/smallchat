@@ -10,6 +10,10 @@ header > menu{
     order: 2;
 }
 
+header > menu > img{
+    display: none;
+}
+
 header > div#caixa-navegacao{
     align-items: center;
     display: flex;
@@ -24,11 +28,15 @@ header > div#caixa-navegacao > nav{
         align-items: center;
         column-gap: 6px;
         display: flex;
-    }
-}
 
-header > menu > img{
-    display: none;
+        img#icon-tabuada-ia{
+            width: 25px;
+        }
+
+        img{
+            width: 20px;
+        }
+    }
 }
 
 main{

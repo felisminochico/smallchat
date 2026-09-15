@@ -4,11 +4,11 @@ const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
 const navegacao = window.document.querySelector("#caixa-navegacao nav");
 const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
 const sectionMensagens = window.document.querySelector("section#section-mensagens");
-const mensagemIA = window.document.querySelector("div#mensagem-IA");
-// const mensagemUsuario = window.document.querySelector("div#mensagem-usuario");
+const mensagemIA = window.document.querySelector("div.mensagem-IA");
 const sectionRespostas = window.document.querySelector("section#section-respostas");
 const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
+const verificarRespostas = [null, false, false, false, false];
 const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mim qual é a tabuada que farei pra você.", "Qual é a tabuada que queres que eu calcule?", "Vamos fazer qual tabuada?", "Qual é a tabuada que está na tua mente?"];
 
 // let botaoDivisao = window.document.getElementsByTagName('button')[0];
@@ -24,22 +24,38 @@ const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mi
 //Inicializando a mensagem de começo da Tabuada
 mensagemComeco.innerHTML = arrayMensagensComeco[Number(Math.floor(Math.random() * arrayMensagensComeco.length))] + "\u{1F607}";
 
+//Verificação das Respostas do Usuário
+function respostaUsuario(textoUsuario, posicaoResposta){
+    const mensagemUsuario = window.document.createElement("div");
+    mensagemUsuario.setAttribute("id", "mensagem-usuario");
+    const paragrafo = window.document.createElement("p");
+    paragrafo.innerHTML = textoUsuario;
+    mensagemUsuario.appendChild(paragrafo);
+    sectionMensagens.appendChild(mensagemUsuario);
+
+    verificarRespostas[posicaoResposta] = true;
+}
+
+function respostaIA(textoIA){
+    const mensagemIA = window.document.createElement("div");
+    mensagemIA.setAttribute("class", "mensagem-IA");
+    const paragrafo = window.document.createElement("p");
+    paragrafo.innerHTML = textoIA;
+    mensagemIA.appendChild(paragrafo);
+    sectionMensagens.appendChild(mensagemIA);
+}
+
 //Eventos
-function fecharMenuSmartPhone(pararTempoCaixaNavegacao){
+function fecharMenuSmartPhone(){
+    caixaNavegacao.style.animation = "none";
     caixaNavegacao.style.display = "none";
-    // navegacao.style.animation = "fecharMenu 0.4s forwards";
-    // caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
-    // caixaNavegacao.style.animationDirection = "reverse";
-    // const tempoCaixaNavegacao = setTimeout(() => {
-    //     caixaNavegacao.style.display = "none";
-    // }, 380);
 }
 
 window.addEventListener("resize", function(){
     if(window.document.body.offsetWidth <= 700){
-        caixaNavegacao.style.display = "none";
+        fecharMenuSmartPhone();
     }else{
-        caixaNavegacao.style.display = "block";
+        caixaNavegacao.style.display = "flex";
     }
 })
 
@@ -60,20 +76,22 @@ navegacao.addEventListener("click", function(event){
 
 botaoResponder.addEventListener("click", function(event){
     try{
-        if(typeof inputRespostas.value === "string"){
-            throw new Error("Desculpe, não posso mostrar-te a Tabuada de <strong>" + inputRespostas.value + " porque não é um valor permitido pelo sitema");
+        if(/[^0-9]/.test(inputRespostas.value)){
+            throw new Error("Tem diferente.");
         }
 
-        console.log("Tudo certo!")
+        if(verificarRespostas[1] === false){
+            respostaUsuario(("Faça pra mim a tabauada de " + Number(inputRespostas.value)), Number(1));
+            setTimeout(function(){
+                respostaIA("OK, Felismino! Farei pra você a Tabua de " + Number(inputRespostas.value));
+            }, 2000)
+        }else if(verificarRespostas[2] === false){
+            respostaUsuario(("Quero que faças uma tabuada de Multiplicação para uma melhor experiência"), Number(2));
+            respostaIA("Por onde é que você deseja que eu multiplique?");
+        }
     }catch(erro){
         console.log("ERRO: " + erro);
     }
-    // const mensagemUsuario = window.document.createElement("div");
-    // mensagemUsuario.setAttribute("id", "mensagem-usuario");
-    // const paragrafoUsuario = window.document.createElement("p");
-    // paragrafoUsuario.innerHTML = "Eu sou o Felismino Chico, Desenvolvedor deste Sistema.";
-    // mensagemUsuario.append(paragrafoUsuario);
-    // sectionMensagens.append(mensagemUsuario);
 });
 
 // botaoDivisao.addEventListener('click', divisao)
