@@ -15,12 +15,13 @@ header > menu > img{
 }
 
 header > div#caixa-navegacao{
-    align-items: center;
+    display: none;
+    /* align-items: center;
     display: flex;
-    order: 1;
+    order: 1; */
 }
 
-header > div#caixa-navegacao > nav{
+header > nav{
     color: white;
     display: flex;
 

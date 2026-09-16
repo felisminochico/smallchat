@@ -9,7 +9,7 @@ header > div#caixa-navegacao{
     width: 100vw;
 }
 
-header > div#caixa-navegacao > nav{
+header  > nav{
     background-image: linear-gradient(to top, var(--cor3), var(--cor1));
     display: flex;
     flex-direction: column;
@@ -20,7 +20,7 @@ header > div#caixa-navegacao > nav{
     width: 230px;
 }
 
-header > div#caixa-navegacao > nav > div{
+header > nav > div{
     align-items: center;
     border-top: 2px solid var(--cor2);
     border-top-left-radius: 10px;

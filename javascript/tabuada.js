@@ -1,7 +1,7 @@
 //Variaveis
 const iconMenu = window.document.querySelector("#icon-menu");
 const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
-const navegacao = window.document.querySelector("#caixa-navegacao nav");
+const navegacao = window.document.querySelector("#navegacao");
 const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
 const sectionMensagens = window.document.querySelector("section#section-mensagens");
 const mensagemIA = window.document.querySelector("div.mensagem-IA");
@@ -47,15 +47,17 @@ function respostaIA(textoIA){
 
 //Eventos
 function fecharMenuSmartPhone(){
-    caixaNavegacao.style.animation = "none";
-    caixaNavegacao.style.display = "none";
+    caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
+    caixaNavegacao.style.animationDirection = "reverse";
+    navegacao.style.animation = "fecharMenu 0.4s forwards";
+    setTimeout(function(){
+        caixaNavegacao.style.display = "none";
+    }, 100);
 }
 
 window.addEventListener("resize", function(){
     if(window.document.body.offsetWidth <= 700){
         fecharMenuSmartPhone();
-    }else{
-        caixaNavegacao.style.display = "flex";
     }
 })
 

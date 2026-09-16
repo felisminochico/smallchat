@@ -84,7 +84,7 @@ header > menu > p{
     font-size: 14px;
 }
 
-header > div#caixa-navegacao > nav > div{
+header  > nav > div{
     column-gap: 8px;
     cursor: pointer;
     font-size: 14px;
@@ -95,7 +95,7 @@ header > div#caixa-navegacao > nav > div{
     }
 }
 
-header > div#caixa-navegacao > nav > div:hover{
+header > nav > div:hover{
     background-color: var(--cor2);
 }
 
