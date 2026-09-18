@@ -25,24 +25,24 @@ const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mi
 mensagemComeco.innerHTML = arrayMensagensComeco[Number(Math.floor(Math.random() * arrayMensagensComeco.length))] + "\u{1F607}";
 
 //Verificação das Respostas do Usuário
-function respostaUsuario(textoUsuario, posicaoResposta){
+function respostaUsuario(textoUsuario){
     const mensagemUsuario = window.document.createElement("div");
     mensagemUsuario.setAttribute("id", "mensagem-usuario");
     const paragrafo = window.document.createElement("p");
     paragrafo.innerHTML = textoUsuario;
     mensagemUsuario.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemUsuario);
-
-    verificarRespostas[posicaoResposta] = true;
 }
 
-function respostaIA(textoIA){
+function respostaIA(textoIA, questaoIA){
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
     paragrafo.innerHTML = textoIA;
     mensagemIA.appendChild(paragrafo);
-    sectionMensagens.appendChild(mensagemIA);
+    setTimeout(function(){
+        sectionMensagens.appendChild(mensagemIA);
+    }, 2000);
 }
 
 //Eventos
@@ -77,22 +77,16 @@ navegacao.addEventListener("click", function(event){
 });
 
 botaoResponder.addEventListener("click", function(event){
+    respostaUsuario(inputRespostas.value);
+
     try{
         if(/[^0-9]/.test(inputRespostas.value)){
-            throw new Error("Tem diferente.");
+            throw new Error("Não é possível calcular a tabuada do valor " + inputRespostas.value);
         }
 
-        if(verificarRespostas[1] === false){
-            respostaUsuario(("Faça pra mim a tabauada de " + Number(inputRespostas.value)), Number(1));
-            setTimeout(function(){
-                respostaIA("OK, Felismino! Farei pra você a Tabua de " + Number(inputRespostas.value));
-            }, 2000)
-        }else if(verificarRespostas[2] === false){
-            respostaUsuario(("Quero que faças uma tabuada de Multiplicação para uma melhor experiência"), Number(2));
-            respostaIA("Por onde é que você deseja que eu multiplique?");
-        }
+        
     }catch(erro){
-        console.log("ERRO: " + erro);
+        respostaIA(("Erro: " + erro), "Por favor repita de novo");
     }
 });
 
