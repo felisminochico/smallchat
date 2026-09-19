@@ -9,7 +9,16 @@ const sectionRespostas = window.document.querySelector("section#section-resposta
 const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
 const verificarRespostas = [null, false, false, false, false];
+
+//Mensagens
 const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mim qual é a tabuada que farei pra você.", "Qual é a tabuada que queres que eu calcule?", "Vamos fazer qual tabuada?", "Qual é a tabuada que está na tua mente?"];
+const mensagensNumeroTabuadaUsuario = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
+const mensagensOperadorUsuario = ["Faça com o operador de ", "Faça a Tabuada de "];
+const mensagemComecarCalcularUsuario = ["QUero que comeces de ", "Comece apartir de "];
+const mensagensTerminarCalcularUsuario = ["Quero que termines em ", "Termine em "];
+const mensagensOperadores = ["Qual dessas opções desejas?", "Escolha o operador da Tabuada!", "Me diz qual o operdaor."];
+const mensagensComecarCalcular = ["Por onde comecarei a ", "Qual é o numero que comecarei a "];
+const mensagensUltimoCalcular = ["Por onde terminarei de ", "Qual é o último númro que terminarei de "];
 
 // let botaoDivisao = window.document.getElementsByTagName('button')[0];
 // let botaoMultiplicacao = window.document.getElementsByTagName('button')[1];
@@ -27,22 +36,29 @@ mensagemComeco.innerHTML = arrayMensagensComeco[Number(Math.floor(Math.random() 
 //Verificação das Respostas do Usuário
 function respostaUsuario(textoUsuario){
     const mensagemUsuario = window.document.createElement("div");
-    mensagemUsuario.setAttribute("id", "mensagem-usuario");
+    mensagemUsuario.setAttribute("class", "mensagem-usuario");
     const paragrafo = window.document.createElement("p");
     paragrafo.innerHTML = textoUsuario;
     mensagemUsuario.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemUsuario);
 }
 
-function respostaIA(textoIA, questaoIA){
+function respostaIA(textoIA){
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
     paragrafo.innerHTML = textoIA;
     mensagemIA.appendChild(paragrafo);
-    setTimeout(function(){
-        sectionMensagens.appendChild(mensagemIA);
-    }, 2000);
+    sectionMensagens.appendChild(mensagemIA);
+}
+
+function respostaIACerta(textoIA, posicao){
+    respostaIA(textoIA);
+    verificarRespostas[Number(posicao)] = true;    
+}
+
+function respostaIAErro(textoIA){
+    respostaIA(textoIA);
 }
 
 //Eventos
@@ -77,16 +93,35 @@ navegacao.addEventListener("click", function(event){
 });
 
 botaoResponder.addEventListener("click", function(event){
-    respostaUsuario(inputRespostas.value);
+    if(verificarRespostas[1] === false){
+        respostaUsuario((mensagensNumeroTabuadaUsuario[Number(Math.floor(Math.random() * mensagensNumeroTabuadaUsuario.length))] + inputRespostas.value));
+    }else if(verificarRespostas[2] === false){
+        respostaUsuario((mensagensOperadorUsuario[Number(Math.floor(Math.random() * mensagensOperadorUsuario.length))] + inputRespostas.value));
+    }else if(verificarRespostas[3] === false){
+        respostaUsuario((mensagensComecarCalcular[Number(Math.floor(Math.random() * mensagensComecarCalcular.length))] + inputRespostas.value));
+    }else if(verificarRespostas[4] === false){
+        respostaUsuario((mensagensTerminarCalcularUsuario[Number(Math.floor(Math.random() * mensagensTerminarCalcularUsuario.length))] + inputRespostas.value))
+    }
 
     try{
         if(/[^0-9]/.test(inputRespostas.value)){
             throw new Error("Não é possível calcular a tabuada do valor " + inputRespostas.value);
         }
 
-        
+        if(verificarRespostas[1] === false){
+            respostaIACerta("[1] Multiplicação [2] Subtração [3] Divisão [4] Soma", 1);
+        }else if(verificarRespostas[2] === false){
+            if(!(/^[1-4]$/.test(inputRespostas.value))){
+                throw new Error("Número inválido! Por favor informe um número válido.");
+            }
+            respostaIACerta("Por onde desejas que eu comece?", 2);
+        }else if(verificarRespostas[3] === false){
+            respostaIACerta("Por onde desejas que eu termine?", 3);
+        }else if(verificarRespostas[4] === false){
+            respostaIACerta("Ok, farei a tua tabuada!", 4);
+        }
     }catch(erro){
-        respostaIA(("Erro: " + erro), "Por favor repita de novo");
+        respostaIAErro(("Erro: " + erro));
     }
 });
 
