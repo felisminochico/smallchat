@@ -12,13 +12,14 @@ const verificarRespostas = [null, false, false, false, false];
 
 //Mensagens
 const arrayMensagensComeco = ["Qual é a tabuada que desejas ver?", "Diga pra mim qual é a tabuada que farei pra você.", "Qual é a tabuada que queres que eu calcule?", "Vamos fazer qual tabuada?", "Qual é a tabuada que está na tua mente?"];
-const mensagensNumeroTabuadaUsuario = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
-const mensagensOperadorUsuario = ["Faça com o operador de ", "Faça a Tabuada de "];
-const mensagemComecarCalcularUsuario = ["QUero que comeces de ", "Comece apartir de "];
-const mensagensTerminarCalcularUsuario = ["Quero que termines em ", "Termine em "];
-const mensagensOperadores = ["Qual dessas opções desejas?", "Escolha o operador da Tabuada!", "Me diz qual o operdaor."];
-const mensagensComecarCalcular = ["Por onde comecarei a ", "Qual é o numero que comecarei a "];
-const mensagensUltimoCalcular = ["Por onde terminarei de ", "Qual é o último númro que terminarei de "];
+const usuarioNumeroTabuada = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
+const usuarioOperador = ["Faça com o operador de ", "Faça a Tabuada de "];
+const usuarioComecar = ["Quero que comeces de ", "Comece apartir de "];
+const usuarioTerminar = ["Quero que termines em ", "Termine em "];
+const IANumeroTabuada = ["Qual é a tabuada que desejas ver?", "Diga pra mim qual é a tabuada que farei pra você.", "Qual é a tabuada que queres que eu calcule?", "Vamos fazer qual tabuada?", "Qual é a tabuada que está na tua mente?"];
+const IAOperador = ["Qual dessas opções desejas?", "Escolha o operador da Tabuada!", "Me diz qual o operdaor."];
+const IAComecar = ["Por onde comecarei a ", "Qual é o numero que comecarei a "];
+const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que terminarei de "];
 
 // let botaoDivisao = window.document.getElementsByTagName('button')[0];
 // let botaoMultiplicacao = window.document.getElementsByTagName('button')[1];
@@ -93,27 +94,40 @@ navegacao.addEventListener("click", function(event){
 });
 
 botaoResponder.addEventListener("click", function(event){
-    if(verificarRespostas[1] === false){
-        respostaUsuario((mensagensNumeroTabuadaUsuario[Number(Math.floor(Math.random() * mensagensNumeroTabuadaUsuario.length))] + inputRespostas.value));
-    }else if(verificarRespostas[2] === false){
-        respostaUsuario((mensagensOperadorUsuario[Number(Math.floor(Math.random() * mensagensOperadorUsuario.length))] + inputRespostas.value));
-    }else if(verificarRespostas[3] === false){
-        respostaUsuario((mensagensComecarCalcular[Number(Math.floor(Math.random() * mensagensComecarCalcular.length))] + inputRespostas.value));
-    }else if(verificarRespostas[4] === false){
-        respostaUsuario((mensagensTerminarCalcularUsuario[Number(Math.floor(Math.random() * mensagensTerminarCalcularUsuario.length))] + inputRespostas.value))
-    }
-
     try{
-        if(/[^0-9]/.test(inputRespostas.value)){
-            throw new Error("Não é possível calcular a tabuada do valor " + inputRespostas.value);
+        if(verificarRespostas[1] === false){
+            respostaUsuario((usuarioNumeroTabuada[Number(Math.floor(Math.random() * usuarioNumeroTabuada.length))] + inputRespostas.value));
+
+            if(/[^\d+]/.test(inputRespostas.value)){
+                throw new Error("Não é possível calcular a Tabuada de " + inputRespostas.value);
+            }
+
+        }else if(verificarRespostas[2] === false){
+            respostaUsuario((usuarioOperador[Number(Math.floor(Math.random() * usuarioOperador.length))] + inputRespostas.value));
+
+            if(/[^1-4]/.test(inputRespostas.value)){
+                throw new Error("Número inválido. Informe um número que corresponda.");
+            }
+
+        }else if(verificarRespostas[3] === false){
+            respostaUsuario((usuarioComecar[Number(Math.floor(Math.random() * usuarioComecar.length))] + inputRespostas.value));
+
+            if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
+                throw new Error("Não é possível começar apartir daí.");
+            }
+
+        }else if(verificarRespostas[4] === false){
+            respostaUsuario((usuarioTerminar[Number(Math.floor(Math.random() * usuarioTerminar.length))] + inputRespostas.value))
+
+            if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
+                throw new Error("Não é possível terminar daí.");
+            }
+
         }
 
         if(verificarRespostas[1] === false){
             respostaIACerta("[1] Multiplicação [2] Subtração [3] Divisão [4] Soma", 1);
         }else if(verificarRespostas[2] === false){
-            if(!(/^[1-4]$/.test(inputRespostas.value))){
-                throw new Error("Número inválido! Por favor informe um número válido.");
-            }
             respostaIACerta("Por onde desejas que eu comece?", 2);
         }else if(verificarRespostas[3] === false){
             respostaIACerta("Por onde desejas que eu termine?", 3);
@@ -121,8 +135,18 @@ botaoResponder.addEventListener("click", function(event){
             respostaIACerta("Ok, farei a tua tabuada!", 4);
         }
     }catch(erro){
-        respostaIAErro(("Erro: " + erro));
+        respostaIAErro("ERRO: " + erro);
     }
+
+    // try{
+    //     if(/[^0-9]/.test(inputRespostas.value)){
+    //         throw new Error("Não é possível calcular a tabuada do valor " + inputRespostas.value);
+    //     }
+
+        
+    // }catch(erro){
+    //     respostaIAErro(("Erro: " + erro));
+    // }
 });
 
 // botaoDivisao.addEventListener('click', divisao)
