@@ -139,7 +139,7 @@ main > #section-mensagens{
 }
 
 main > #section-respostas{
-    align-items: center; 
+    align-items: center;
     backdrop-filter: blur(1px);
     background-color: rgb(6, 6, 53, 0.34);
     bottom: 0px;
@@ -147,7 +147,7 @@ main > #section-respostas{
     display: flex;
     height: 50px;
     justify-content: center;
-    padding: 8px 6px 8px 6px;
+    padding: 10px 5px;
     position: fixed;
     width: 100%;
 
@@ -164,7 +164,7 @@ main > #section-respostas{
         background-color: var(--cor2);
         color: white;
         cursor: pointer;
-        padding: 10px 6px;
+        padding: 10.5px 6px;
     }
 
     input, button{

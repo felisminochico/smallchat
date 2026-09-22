@@ -9,6 +9,7 @@ const sectionRespostas = window.document.querySelector("section#section-resposta
 const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
 const verificarRespostas = [null, false, false, false, false];
+const valoresInformados = {numero: 1, operador: 1, inicio: 1, fim: 2};
 
 //Arrays de Mensagens
 const usuarioNumeroTabuada = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
@@ -99,13 +100,17 @@ botaoResponder.addEventListener("click", function(event){
             respostaUsuario((usuarioNumeroTabuada[Number(Math.floor(Math.random() * usuarioNumeroTabuada.length))] + inputRespostas.value));
 
             if(/[^\d+]/.test(inputRespostas.value)){
-                throw new Error(`Não é possível mostrar a Tabuada do valor <strong>${inputRespostas.value}</strong>. Por favor, informe um valor que seja válido.`);
+                throw new Error(`Não é possível mostrar a Tabuada do valor <strong>${inputRespostas.value}</strong>. Por favor, informe um número que seja válido.`);
+            }else if(inputRespostas.value.length < 1){
+                throw new Error("Desculpe, mas é que não posso calcular uma Tabuada sem que digites o número da Tabuada que será mostrada pra você.");
             }
 
         }else if(verificarRespostas[2] === false){
             if(/^[1-4]$/.test(inputRespostas.value) === false){
                 respostaUsuario((usuarioOperador[Number(Math.floor(Math.random() * usuarioOperador.length))] + "Operador"));
-                throw new Error(`O valor <strong>${inputRespostas.value}</strong> não é válido para escolha de um Operador. Por favor, informe um valor válido.`);
+                throw new Error(`O valor <strong>${inputRespostas.value}</strong> não é válido para escolha de um Operador. Por favor, informe um número válido.`);
+            }else if(inputRespostas.value.length < 1){
+                throw new Error("Desculpe, mas não existe uma Tabuada sem um operador. Por favor, digite um número referente a um operador existente.");
             }
 
             if(inputRespostas.value == 1){
@@ -123,6 +128,8 @@ botaoResponder.addEventListener("click", function(event){
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
                 throw new Error(`Não é possível começar apartir do valor <strong>${inputRespostas.value}</strong>. Por favor, informe um valor válido.`);
+            }else if(inputRespostas.value.length < 1){
+                throw new Error("Desculpe, mas é que não posso te mostrar uma Tabuada sem antes digitares um número por onde começará o cálculo da Tabuada que você deseja ver.");
             }
 
         }else if(verificarRespostas[4] === false){
@@ -130,18 +137,27 @@ botaoResponder.addEventListener("click", function(event){
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
                 throw new Error(`Não é possível terminar no valor <strong>${inputRespostas.value}</strong>. Porr favor, informe um valor que sejá válido pra terminar.`);
+            }else if(inputRespostas.value.length < 1){
+                throw new Error("Desculpe, mas é que não posso te mostrar uma Tabuada sem antes digitares um número por onde será terminado o cálculo da Tabuada que você deseja ver.");
+            }else if(valoresInformados.inicio == inputRespostas.value){
+                throw new Error(`O valor <strong>${inputRespostas.value}</strong> não pode ser o último número, porque já foi definido como primeiro.`);
             }
 
         }
 
         if(verificarRespostas[1] === false){
+            valoresInformados.numero = Number(inputRespostas.value);
             respostaIACerta((IAOperador[Number(Math.floor(Math.random() * IAOperador.length))] + textoOpcoesOperadores), 1);
         }else if(verificarRespostas[2] === false){
+            valoresInformados.operador = Number(inputRespostas.value);
             respostaIACerta("Por onde desejas que eu comece?", 2);
         }else if(verificarRespostas[3] === false){
+            valoresInformados.inicio = Number(inputRespostas.value);
             respostaIACerta("Por onde desejas que eu termine?", 3);
         }else if(verificarRespostas[4] === false){
+            valoresInformados.fim = Number(inputRespostas.value);
             respostaIACerta("Ok, farei a tua tabuada!", 4);
+            console.log(valoresInformados);
         }
     }catch(erro){
         respostaIAErro(erro);
