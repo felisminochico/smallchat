@@ -63,6 +63,45 @@ function respostaIAErro(textoIA){
     respostaIA(textoIA);
 }
 
+function mostrarTabuada(resultados){
+    const mensagemIA = window.document.createElement("div");
+    mensagemIA.setAttribute("class", "mensagem-IA");
+    const paragrafo = window.document.createElement("p");
+    mensagemIA.appendChild(paragrafo);
+    sectionMensagens.appendChild(mensagemIA);
+    let vetor = [];
+    let interval;
+
+    switch (resultados.operador){
+        case 1:
+            if(resultados.inicio < resultados.fim){
+                for(let c = resultados.inicio; c <= resultados.fim; c++){
+                    paragrafo.innerHTML += `${resultados.numero} x ${c} = ${(resultados.numero * c)}`;
+                }
+
+                // Aqui vai o código para exibir a Tabuada com a animação do texto como a IA
+            }else if(resultados.inicio > resultados.fim){
+
+            }
+            break;
+
+        case 2:
+            paragrafo.innerHTML = "O Operador da Tabuada é Subtração";
+            break;
+
+        case 3:
+            paragrafo.innerHTML = "O Operador da Tabuada é Multiplicação";
+            break;
+
+        case 4:
+            paragrafo.innerHTML = "O Operador da Tabuada é Divisão";
+            break;
+
+        default:
+            paragrafo.innerHTML = "Não existe nenhum operador escolhido.";
+    }
+}
+
 //Eventos do DOM e funções
 function fecharMenuSmartPhone(){
     caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
@@ -74,10 +113,10 @@ function fecharMenuSmartPhone(){
 }
 
 window.addEventListener("resize", function(){
-    if(window.document.body.offsetWidth <= 700){
+    if(window.document.body.offsetWidth >= 700){
         fecharMenuSmartPhone();
     }
-})
+});
 
 iconMenu.addEventListener("click", function(){
     caixaNavegacao.style.display = "block";
@@ -157,6 +196,7 @@ botaoResponder.addEventListener("click", function(event){
         }else if(verificarRespostas[4] === false){
             valoresInformados.fim = Number(inputRespostas.value);
             respostaIACerta("Ok, farei a tua tabuada!", 4);
+            mostrarTabuada(valoresInformados);
             console.log(valoresInformados);
         }
     }catch(erro){
