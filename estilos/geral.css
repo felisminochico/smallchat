@@ -116,6 +116,10 @@ main > #section-mensagens{
         p{
             margin-bottom: 8px;
             text-align: start;
+
+            span{
+                display: block;
+            }
         }
     }
 
