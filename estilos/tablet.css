@@ -29,14 +29,6 @@ header > nav{
         align-items: center;
         column-gap: 6px;
         display: flex;
-
-        img#icon-tabuada-ia{
-            width: 25px;
-        }
-
-        img{
-            width: 20px;
-        }
     }
 }
 

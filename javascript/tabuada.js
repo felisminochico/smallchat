@@ -20,7 +20,6 @@ const IANumeroTabuada = ["Qual é a tabuada que desejas ver?", "Diga pra mim qua
 const IAOperador = ["Qual dessas opções desejas?", "Escolha o operador da Tabuada!", "Me diz qual o operador."];
 const IAComecar = ["Por onde comecarei a ", "Qual é o numero que comecarei a "];
 const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que terminarei de "];
-const textoOpcoesOperadores = "[1] Multiplicação [2] Subtração [3] Divisão [4] Adição";
 
 // let botaoDivisao = window.document.getElementsByTagName('button')[0];
 // let botaoMultiplicacao = window.document.getElementsByTagName('button')[1];
@@ -35,6 +34,24 @@ const textoOpcoesOperadores = "[1] Multiplicação [2] Subtração [3] Divisão 
 //Inicializando a mensagem de começo da Tabuada
 mensagemComeco.innerHTML = IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}";
 
+//Esta é a Função que retorna um determinado texto que será escrito e esperado por outras configurações
+async function promessa(vetor, paragrafo, paramSpan = undefined){
+    let c = 0;
+    const span = paramSpan ?? window.document.createElement("span");
+    paragrafo.appendChild(span);
+
+    return new Promise(function(resolve, reject){
+        let interval = setInterval(function(){
+            span.innerHTML += vetor[c];
+            c++;
+            if(c == vetor.length){
+                clearInterval(interval);
+                resolve("Terminado a Promise da Tabuada");
+            }
+        }, 30);
+    })
+}
+
 //Verificação das Respostas do Usuário junto com o da IA
 function respostaUsuario(textoUsuario){
     const mensagemUsuario = window.document.createElement("div");
@@ -47,71 +64,46 @@ function respostaUsuario(textoUsuario){
 
 async function respostaIA(textoIA){
     let vetor = [];
-    let c = 0;
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
     mensagemIA.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
     vetor = textoIA.split(vetor);
-    
-    const promise = new Promise(function(resolve, reject){
-        let interval = setInterval(function(){
-            paragrafo.innerHTML += vetor[c];
-            c++;
-            if(c == vetor.length){
-                clearInterval(interval);
-                resolve("Terminado a Promise!");
-            }
-        }, 30);
-    });
 
-    let resultado = await promise;
+    let resultado = await promessa(vetor, paragrafo);
     console.log(resultado);
-    verificarBotaoResponder();
 }
 
 function respostaIACerta(textoIA, posicao){
     verificarRespostas[Number(posicao)] = true;
-    respostaIA(textoIA);    
+    setTimeout(function(){
+        respostaIA(textoIA);
+    }, 500);
 }
 
 function respostaIAErro(textoIA){
-    respostaIA(textoIA);
+    setTimeout(function(){
+        respostaIA(textoIA);
+    }, 500);
 }
 
 function verificarBotaoResponder(){
     if(botaoResponder.disabled === true){
-        botaoResponder.disabled = false;
-        botaoResponder.style.cursor = "pointer";
+        ativarBotaoResposta();
     }else if(botaoResponder.disabled === false){
-        botaoResponder.disabled = true;
-        botaoResponder.style.cursor = "auto";
+        desativarBotaoResposta();
     }
 }
 
-function respostaIAOperadores(paragrafo, opcoes, contador){
+async function respostaIAOperadores(paragrafo, opcoes, contador){
     let vetor = [];
-    let c = 0;
     vetor = opcoes[contador].split(vetor);
-    const span = window.document.createElement("span");
-    paragrafo.appendChild(span);
-
-    return new Promise(function(resolve, reject){
-        let interval = setInterval(function(){
-            span.innerHTML += vetor[c];
-            c++;
-            if(c == vetor.length){
-                clearInterval(interval);
-                resolve("Contador: ", contador);
-            }
-    }, 30);
-    });
+    return promessa(vetor, paragrafo);
 }
 
 async function iniciarRespostaIAOperadores(paragrafo, opcoes, contador){
     if(contador == opcoes.length){
-        verificarBotaoResponder();
         console.log("Terminado de mostrar as opções da Tabuada!");
         return;
     }
@@ -130,30 +122,15 @@ async function chamarRespostaIAOperadores(posicao){
     verificarRespostas[posicao] = true;
     let vetor = [];
     let contador = 0;
-    let c = 0;
-    let opcoes = ["[1] Multiplicação", "[2] Subtração", "[3] Divisão", "[4] Adição"];
-    let texto = IAOperador[Number(Math.floor(Math.random() * IAOperador.length))];
-    vetor = texto.split(vetor);
+    let opcoes = ["[1] Multiplicação (x)", "[2] Subtração (-)", "[3] Divisão (/)", "[4] Adição (+)"];
+    vetor = IAOperador[Number(Math.floor(Math.random() * IAOperador.length))].split(vetor);
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
     mensagemIA.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
-    const span = window.document.createElement("span");
-    paragrafo.appendChild(span);
 
-    let promise = new Promise(function(resolve, reject){
-        let interval = setInterval(function(){
-            span.innerHTML += vetor[c];
-            c++;
-            if(c == vetor.length){
-                clearInterval(interval);
-                resolve("Já está resolvido");
-            }
-        }, 30);
-    });
-
-    let resultado = await promise;
+    let resultado = await promessa(vetor, paragrafo);
     console.log(resultado);
     iniciarRespostaIAOperadores(paragrafo, opcoes, contador);
 }
@@ -161,41 +138,25 @@ async function chamarRespostaIAOperadores(posicao){
 //Esta é a Função principal da Tabuada que faz o cálculo geral e insere os valores no corpo da mensagem
 function tabuada(paragrafo, numero, inicio, operador){
     let vetor = [];
-    let contador = 0;
-    const span = window.document.createElement("span");
-    paragrafo.appendChild(span);
 
-    return new Promise(function(resolve, reject){
-        switch (operador){
-            case 1:
-                span.innerHTML = `${numero} x ${inicio} = ${numero * inicio}`;
-                break;
+    switch (operador){
+        case 1:
+            vetor = `${numero} x ${inicio} = ${numero * inicio}`.split(vetor);
+            break;
 
-            case 2:
-                span.innerHTML = `${numero} - ${inicio} = ${numero - inicio}`;
-                break;
+        case 2:
+            vetor = `${numero} - ${inicio} = ${numero - inicio}`.split(vetor);
+            break;
 
-            case 3:
-                span.innerHTML = `${numero} / ${inicio} = ${numero / inicio}`;
-                break;
+        case 3:
+            vetor = `${numero} / ${inicio} = ${numero / inicio}`.split(vetor);
+            break;
 
-            case 4:
-                span.innerHTML = `${numero} + ${inicio} = ${numero + inicio}`;
-                break;
-        }
-
-        vetor = span.innerHTML.split(vetor);
-        span.innerHTML = "";
-
-        let interval = setInterval(function(){
-        span.innerHTML += vetor[contador];
-        contador++;
-            if(contador == vetor.length){
-                clearInterval(interval);
-                resolve("Linha Resolvida");
-            }
-        }, 30);
-    });
+        case 4:
+            vetor = `${numero} + ${inicio} = ${numero + inicio}`.split(vetor);
+            break;
+    }
+    return promessa(vetor, paragrafo);
 }
 
 //Esta é a função que muda os valores da posição do vetor de respostas
@@ -205,33 +166,23 @@ function reiniciarVerificarRespostas(vetor){
     }
 }
 
-async function teste(paragrafo, vetor){
-    let c = 0;
-    const span = window.document.createElement("span");
-    paragrafo.appendChild(span);
-
-    return new Promise(function(resolve, reject){
-        let interval = setInterval(function(){
-            span.innerHTML += vetor[c];
-            c++;
-            if(c == vetor.length){
-                clearInterval(interval);
-                resolve("Terminado a Promise da Tabuada");
-            }
-        }, 30);
-    })
-}
-
 //Esta é a Função que inicia a Tabuada e para quando ela termina
-async function iniciarTabuada(paragrafo, resultados, ordem, vetor){
+async function iniciarTabuada(paragrafo, resultados, ordem){
+    let vetor = [];
+    let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero}.`;
+    vetor = texto.split(vetor);
+    const span = window.document.createElement("span");
+    span.setAttribute("id", "msg-termino-tabuada");
+
     if(ordem === true){
         if(resultados.inicio > resultados.fim){
             console.log("Tabuada Terminada!");
+            let resultado = await promessa(vetor, paragrafo, span);
+            console.log(resultado);
+            await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
             reiniciarVerificarRespostas(verificarRespostas);
             console.log(verificarRespostas);
-            let resultado = await teste(paragrafo, vetor);
-            console.log(resultado);
-            respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
+            inputRespostas.focus();
             return;
         }
     }
@@ -239,11 +190,12 @@ async function iniciarTabuada(paragrafo, resultados, ordem, vetor){
     if(ordem === false){
         if(resultados.inicio < resultados.fim){
             console.log("Tabuada terminada!");
+            let resultado = await promessa(vetor, paragrafo);
+            console.log(resultado);
+            await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
             reiniciarVerificarRespostas(verificarRespostas);
             console.log(verificarRespostas);
-            let resultado = await teste(paragrafo, vetor);
-            console.log(resultado);
-            respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
+            inputRespostas.focus();
             return;
         }
     }
@@ -252,40 +204,40 @@ async function iniciarTabuada(paragrafo, resultados, ordem, vetor){
         let resposta = await tabuada(paragrafo, resultados.numero, resultados.inicio, resultados.operador);
         console.log(resposta);
         resultados.inicio = ordem === true ? resultados.inicio + 1 : resultados.inicio - 1;
-        iniciarTabuada(paragrafo, resultados, ordem, vetor);
+        iniciarTabuada(paragrafo, resultados, ordem);
 
     }catch(erro){
         console.error("Algo inesperado: " + erro.message);
     }    
 }
 
-//Esta é a Função que cria o corpo da mensagem da Tabuada
-async function chamarTabuada(resultados, ordem){
+function desativarBotaoResposta(){
     botaoResponder.disabled = true;
     botaoResponder.style.cursor = "auto";
+    botaoResponder.style.opacity = "0.4"
+}
+
+function ativarBotaoResposta(){
+    botaoResponder.disabled = false;
+    botaoResponder.style.cursor = "pointer";
+    botaoResponder.style.opacity = "1";
+}
+
+//Esta é a Função que cria o corpo da mensagem da Tabuada
+async function chamarTabuada(resultados, ordem){
     let vetor = [];
-    let c = 0;
-    let texto = `Ok, farei uma Tabuada de ${resultados.numero} começando o cálculo em ${resultados.inicio} e terminando em ${resultados.fim}`;
+    let texto = `Ok, Tá legal! Vou fazer uma Tabuada de ${resultados.numero}, começando o cálculo em ${resultados.inicio} e terminando em ${resultados.fim}.`;
     vetor = texto.split(vetor);
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
+    mensagemIA.setAttribute("id", "ultima-msg-IA");
     const paragrafo = window.document.createElement("p");
     sectionMensagens.appendChild(mensagemIA);
     mensagemIA.appendChild(paragrafo);
     const span = window.document.createElement("span");
-    paragrafo.appendChild(span);
+    span.setAttribute("id", "msg-comeco-tabuada");
 
-    let promise = new Promise(function(resolve, reject){
-        let interval = setInterval(function(){
-            span.innerHTML += vetor[c];
-            c++;
-            if(c == vetor.length){
-                clearInterval(interval);
-                resolve("Terminado a Promise da Tabuada");
-            }
-        }, 30);
-    })
-    let resultado = await promise;
+    let resultado = await promessa(vetor, paragrafo, span);
     console.log(resultado);
     iniciarTabuada(paragrafo, resultados, ordem, vetor);
 }
@@ -330,8 +282,16 @@ navegacao.addEventListener("click", function(event){
     event.stopImmediatePropagation();
 });
 
+inputRespostas.addEventListener("input", function(){
+    if(this.value.length < 1){
+        desativarBotaoResposta();
+    }else if(this.value.length >= 1){
+        ativarBotaoResposta();
+    }
+})
+
 botaoResponder.addEventListener("click", function(event){
-    verificarBotaoResponder();  
+    desativarBotaoResposta();
     try{
         if(verificarRespostas[1] === false){
             respostaUsuario((usuarioNumeroTabuada[Number(Math.floor(Math.random() * usuarioNumeroTabuada.length))] + inputRespostas.value));
@@ -345,8 +305,10 @@ botaoResponder.addEventListener("click", function(event){
             }
 
             valoresInformados.numero = Number(inputRespostas.value);
-            // respostaIACerta((IAOperador[Number(Math.floor(Math.random() * IAOperador.length))] + textoOpcoesOperadores), 1);
-            chamarRespostaIAOperadores(1);
+
+            setTimeout(function(){
+                chamarRespostaIAOperadores(1);
+            }, 500);
 
         }else if(verificarRespostas[2] === false){
 
@@ -395,16 +357,19 @@ botaoResponder.addEventListener("click", function(event){
 
             valoresInformados.fim = Number(inputRespostas.value);
             let ordem = verificarOrdem(valoresInformados.inicio, valoresInformados.fim);
-            // let res = respostaIACerta("Ok, farei a tua Tabuada de " + valoresInformados.numero, 4);
-            // console.log(res);
-            chamarTabuada(valoresInformados, ordem);
+            setTimeout(function(){
+                chamarTabuada(valoresInformados, ordem);
+            }, 500);
             console.log(valoresInformados);
             console.log("Ordem: ", ordem);
 
         }
 
+        inputRespostas.value = "";
+
     }catch(erro){
         respostaIAErro(erro.message);
+        inputRespostas.value = "";
     }
 });
 

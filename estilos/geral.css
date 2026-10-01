@@ -90,8 +90,12 @@ header  > nav > div{
     font-size: 14px;
     padding: 12px 8px;
 
-    img{
+    img#icon-tabuada-ia{
         width: 25px;
+    }
+
+    img{
+        width: 21px;
     }
 }
 
@@ -120,7 +124,19 @@ main > #section-mensagens{
             span{
                 display: block;
             }
+
+            span#msg-comeco-tabuada{
+                margin-bottom: 10px;
+            }
+
+            span#msg-termino-tabuada{
+                margin-top: 10px;
+            }
         }
+    }
+
+    div#ultima-msg-IA{
+        margin-bottom: 6px;
     }
 
     div.mensagem-usuario{
@@ -129,7 +145,7 @@ main > #section-mensagens{
         justify-content: end;
 
         p{
-            background-color: rgb(79, 6, 148, 0.8);;
+            background-color: rgb(79, 6, 148, 0.8);
             border-radius: 10px 0px 10px 10px;
             color: white;    
             padding: 10px 6px;
@@ -167,8 +183,9 @@ main > #section-respostas{
     button{
         background-color: var(--cor2);
         color: white;
-        cursor: pointer;
+        cursor: auto;
         padding: 10.5px 6px;
+        opacity: 0.4;
     }
 
     input, button{

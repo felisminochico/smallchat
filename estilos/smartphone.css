@@ -26,8 +26,4 @@ header > nav > div{
     border-top-left-radius: 10px;
     color: white;
     display: flex;
-
-    img{
-        width: 25px;
-    }
 }
