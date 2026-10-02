@@ -7,6 +7,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="estilos/geral.css" type="text/css" media="all">
+    <link rel="stylesheet" href="estilos/small-phones.css" type="text/css" media="screen and (max-width: 340px)">
     <link rel="stylesheet" href="estilos/smartphone.css" type="text/css" media="screen and (max-width: 700px)">
     <link rel="stylesheet" href="estilos/tablet.css" type="text/css" media="screen and (min-width: 700.1px)">
     <link rel="stylesheet" href="estilos/pc.css" type="text/css" media="screen and (min-width: 992px)">
@@ -17,24 +18,27 @@
     <header>
         <menu>
             <img src="icons/abrirMenu.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu">
-            <p>Tabuada IA</p>
+            <p>SmallChat</p>
         </menu>
 
         <div id="caixa-navegacao"></div>
 
-            <nav id="navegacao">
-                <div id="caixa-imagem-link-1"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-tabuada-ia"> <span>Tabuada IA</span></div>
-                <div id="caixa-imagem-link-2"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span>Usuário</span></div>
-                <div id="caixa-imagem-link-3"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span>Tema</span></div>
-                <div id="caixa-imagem-link-4"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span>Sobre</span></div>
-            </nav>
+        <nav id="navegacao">
+            <div id="caixa-imagem-link-1"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-tabuada-ia"> <span>Tabuada IA</span></div>
+            <div id="caixa-imagem-link-2"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span>Usuário</span></div>
+            <div id="caixa-imagem-link-3"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span>Tema</span></div>
+            <div id="caixa-imagem-link-4"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span>Sobre</span></div>
+        </nav>
     </header>
 
     <main>
         <section id="section-mensagens">
-            <div class="mensagem-IA">
-                <p>Olá, Caro <strong>Visitante</strong>! Espero que esteja tudo bem contigo.</p>
-                <p id="mensagem-comeco">Mensagem de começo...</p>
+            <div id="first-msg-IA">
+                <div>
+                    <img src="./icons/logo-600.png" alt="Logo da SmallChat">
+                    <p>Olá, Caro <strong>Visitante</strong>!</p>
+                    <p id="mensagem-comeco">Mensagem de começo...</p>
+                </div>
             </div>
 
             <!-- <div id="mensagem-usuario">
@@ -43,7 +47,7 @@
         </section>
 
         <section id="section-respostas">
-                <input type="text" name="numero" id="numero"> <button id="botao-responder" disabled>Responder</button>
+                <input type="text" name="numero" id="numero" maxlength="4"> <button id="botao-responder" disabled>Responder</button>
         </section>
     </main>
 

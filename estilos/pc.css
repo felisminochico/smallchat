@@ -1,5 +1,16 @@
 @charset "UTF-8";
 
-main{
-    background-color: green;
+body{
+    grid-template-columns: 280px auto;
+}
+
+main > #section-respostas{
+
+    input{
+        width: 235px;
+    }
+
+    button{
+        width: 110px;
+    }
 }

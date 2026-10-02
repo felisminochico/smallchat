@@ -5,11 +5,13 @@ const navegacao = window.document.querySelector("#navegacao");
 const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
 const sectionMensagens = window.document.querySelector("section#section-mensagens");
 const mensagemIA = window.document.querySelector("div.mensagem-IA");
+const firstMessage = window.document.querySelector("div#first-msg-IA");
 const sectionRespostas = window.document.querySelector("section#section-respostas");
 const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
 const verificarRespostas = [null, false, false, false, false];
 const valoresInformados = {numero: 1, operador: 1, inicio: 1, fim: 2};
+let respostaInterval = false;
 
 //Arrays de Mensagens
 const usuarioNumeroTabuada = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
@@ -52,6 +54,17 @@ async function promessa(vetor, paragrafo, paramSpan = undefined){
     })
 }
 
+function desativarMensagemComeco(){
+    firstMessage.style.display = "none";
+}
+
+//Esta é a função que verifica se a Resposta da IA foi terminada e se a caixa de texto tem um valor, pra poder ativar o Botão
+function verificarRespostaInterval(){
+    if(inputRespostas.value.length >= 1 && respostaInterval === false){
+        ativarBotaoResposta();
+    }
+}
+
 //Verificação das Respostas do Usuário junto com o da IA
 function respostaUsuario(textoUsuario){
     const mensagemUsuario = window.document.createElement("div");
@@ -73,6 +86,8 @@ async function respostaIA(textoIA){
 
     let resultado = await promessa(vetor, paragrafo);
     console.log(resultado);
+    respostaInterval = false;
+    verificarRespostaInterval();
 }
 
 function respostaIACerta(textoIA, posicao){
@@ -105,6 +120,8 @@ async function respostaIAOperadores(paragrafo, opcoes, contador){
 async function iniciarRespostaIAOperadores(paragrafo, opcoes, contador){
     if(contador == opcoes.length){
         console.log("Terminado de mostrar as opções da Tabuada!");
+        respostaInterval = false;
+        verificarRespostaInterval();
         return;
     }
 
@@ -190,7 +207,7 @@ async function iniciarTabuada(paragrafo, resultados, ordem){
     if(ordem === false){
         if(resultados.inicio < resultados.fim){
             console.log("Tabuada terminada!");
-            let resultado = await promessa(vetor, paragrafo);
+            let resultado = await promessa(vetor, paragrafo, span);
             console.log(resultado);
             await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
             reiniciarVerificarRespostas(verificarRespostas);
@@ -262,7 +279,7 @@ function fecharMenuSmartPhone(){
 }
 
 window.addEventListener("resize", function(){
-    if(window.document.body.offsetWidth >= 700){
+    if(window.document.body.offsetWidth > 700){
         fecharMenuSmartPhone();
     }
 });
@@ -285,13 +302,15 @@ navegacao.addEventListener("click", function(event){
 inputRespostas.addEventListener("input", function(){
     if(this.value.length < 1){
         desativarBotaoResposta();
-    }else if(this.value.length >= 1){
+    }else if(this.value.length >= 1 && respostaInterval === false){
         ativarBotaoResposta();
     }
 })
 
 botaoResponder.addEventListener("click", function(event){
+    desativarMensagemComeco();
     desativarBotaoResposta();
+    respostaInterval = true;
     try{
         if(verificarRespostas[1] === false){
             respostaUsuario((usuarioNumeroTabuada[Number(Math.floor(Math.random() * usuarioNumeroTabuada.length))] + inputRespostas.value));

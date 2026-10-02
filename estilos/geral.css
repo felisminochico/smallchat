@@ -50,28 +50,20 @@
 }
 
 html, body{
-    min-height: 100vh;
+    height: 100vh;
     width: 100vw;
 }
 
-body::-webkit-scrollbar{
-    width: 0px;
-}
-
 header{
-    background-image: linear-gradient(to right, var(--cor1), var(--cor3));
-    height: 50px;
-    padding: 0px 10px;
+    background-image: linear-gradient(to top, var(--cor3), var(--cor1));
     position: sticky;
     top: 0px;
     z-index: 50;
 }
 
-header > menu{
-    align-items: center;
+header > nav{
     display: flex;
-    height: 100%;
-    justify-content: space-between;
+    flex-direction: column;
 }
 
 header > menu > img{
@@ -85,8 +77,13 @@ header > menu > p{
 }
 
 header  > nav > div{
+    align-items: center;
+    border-top: 2px solid var(--cor2);
+    border-top-left-radius: 10px;
+    color: white;
     column-gap: 8px;
     cursor: pointer;
+    display: flex;
     font-size: 14px;
     padding: 12px 8px;
 
@@ -104,11 +101,12 @@ header > nav > div:hover{
 }
 
 main{
-    height: calc(100% - 50px);
+    height: calc(100vh - 50px);
 }
 
 main > #section-mensagens{
     font-size: 14px;
+    overflow: auto;
     padding: 10px 12px;
 
     div{
@@ -156,36 +154,57 @@ main > #section-mensagens{
         line-height: 1.5em;
         max-width: 300px;
     }
+
+    div#first-msg-IA{
+        align-items: center;
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        margin-bottom: 0px;
+
+        div{
+            margin-bottom: 0px;
+
+            img{
+                border-radius: 50%;
+                display: block;
+                margin: auto;
+                padding: 12px 0px;
+            }
+
+            p{
+                text-align: center;
+            }
+
+            p#mensagem-comeco{
+                text-align: start;
+                margin-top: 6px;
+            }
+        }
+    }
 }
 
 main > #section-respostas{
     align-items: center;
-    backdrop-filter: blur(1px);
     background-color: rgb(6, 6, 53, 0.34);
-    bottom: 0px;
     column-gap: 8px;
     display: flex;
-    height: 50px;
+    height: 70px;
     justify-content: center;
-    padding: 10px 5px;
-    position: fixed;
-    width: 100%;
 
     input{
         box-shadow: 4px 4px 6px 2px var(--cor2);
-        border: 1px solid black;
         height: 20px;
         outline: 2px solid var(--cor2);
         padding: 6px 2px;
-        width: 250px;
     }
 
     button{
         background-color: var(--cor2);
         color: white;
         cursor: auto;
-        padding: 10.5px 6px;
         opacity: 0.4;
+        padding: 10.5px 6px;
     }
 
     input, button{

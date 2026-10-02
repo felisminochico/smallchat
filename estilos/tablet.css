@@ -1,13 +1,30 @@
 @charset "UTF-8";
 
+body{
+    display: grid;
+    grid-template-columns: 250px auto;
+    position: relative;
+}
+
+body::-webkit-scrollbar{
+    width: 0px;
+}
+
 header{
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
     padding-left: 0px;
 }
 
 header > menu{
-    order: 2;
+    padding: 14px;
+    text-align: center;
+
+    p{
+        font-size: 20px;
+    }
 }
 
 header > menu > img{
@@ -16,22 +33,37 @@ header > menu > img{
 
 header > div#caixa-navegacao{
     display: none;
-    /* align-items: center;
-    display: flex;
-    order: 1; */
 }
 
-header > nav{
-    color: white;
-    display: flex;
+main > #section-mensagens{
+    height: calc(100vh - 90px);
 
-    div{
-        align-items: center;
-        column-gap: 6px;
-        display: flex;
+    div#first-msg-IA{
+
+        div{
+
+            img{
+                width: 100px;
+            }
+
+            p{
+                font-size: 17px;
+            }
+        }
     }
 }
 
-main{
-    background-color: gray;
+main > #section-mensagens::-webkit-scrollbar, header::-webkit-scrollbar{
+    width: 0px;
+}
+
+main > #section-respostas{
+
+    input{
+        width: 225px;
+    }
+
+    button{
+        width: 105px;
+    }
 }

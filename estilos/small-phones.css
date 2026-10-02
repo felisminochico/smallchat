@@ -1,0 +1,12 @@
+@charset "UTF-8";
+
+html, body{
+    width: 340px;
+}
+
+main > #section-respostas{
+
+    input{
+        width: 175px;
+    }
+}
