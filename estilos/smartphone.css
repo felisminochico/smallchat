@@ -1,7 +1,7 @@
 @charset "UTf-8";
 
 @media screen and (min-width: 341px) and (max-width: 410.99px){
-    main > #section-respostas{
+    main > section#interface-chat > #section-respostas{
 
     input{
         width: 200px;
@@ -18,7 +18,7 @@
         width: 0px;
     }
 
-    main > #section-respostas{
+    main > section#interface-chat > #section-respostas{
 
     input{
         width: 220px;
@@ -67,11 +67,11 @@ header > nav{
     width: 230px;
 }
 
-header > nav::-webkit-scrollbar{
+header > nav::-webkit-scrollbar, main > section#interface-usuario::-webkit-scrollbar, section#interface-tema::-webkit-scrollbar, section#interface-sobre::-webkit-scrollbar{
     width: 0px;
 }
 
-main > #section-mensagens{
+main > section#interface-chat > #section-mensagens{
     height: calc(100vh - 140px);
 
     div#first-msg-IA{
@@ -89,6 +89,16 @@ main > #section-mensagens{
     }
 }
 
-main > #section-mensagens::-webkit-scrollbar{
+main > section#interface-chat > #section-mensagens::-webkit-scrollbar{
     width: 0px;
+}
+
+main > section#interface-usuario{
+
+    div#imagem{
+
+        img{
+            width: 140px;
+        }
+    }
 }

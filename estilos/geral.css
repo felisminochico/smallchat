@@ -102,9 +102,10 @@ header > nav > div:hover{
 
 main{
     height: calc(100vh - 50px);
+    position: relative;
 }
 
-main > #section-mensagens{
+main > section#interface-chat > #section-mensagens{
     font-size: 14px;
     overflow: auto;
     padding: 10px 12px;
@@ -184,7 +185,7 @@ main > #section-mensagens{
     }
 }
 
-main > #section-respostas{
+main > section#interface-chat > #section-respostas{
     align-items: center;
     background-color: rgb(6, 6, 53, 0.34);
     column-gap: 8px;
@@ -194,6 +195,12 @@ main > #section-respostas{
 
     input{
         box-shadow: 4px 4px 6px 2px var(--cor2);
+    }
+}
+
+main > section{
+
+    input{
         height: 20px;
         outline: 2px solid var(--cor2);
         padding: 6px 2px;
@@ -203,7 +210,8 @@ main > #section-respostas{
         background-color: var(--cor2);
         color: white;
         cursor: auto;
-        opacity: 0.4;
+        font-weight: bold;
+        /* opacity: 0.4; */
         padding: 10.5px 6px;
     }
 
@@ -211,6 +219,88 @@ main > #section-respostas{
         border: none;
         border-radius: 4px;
     }
+}
+
+main section#interface-usuario, section#interface-tema, section#interface-sobre{
+    display: none;
+}
+
+main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+    backdrop-filter: blur(10px);
+    background-color: rgba(6, 6, 53, 0.562);
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+    padding: 10px;
+    position: absolute;
+    top: 0px;
+    width: 100%;
+
+    h1{
+        color: white;
+        font-weight: normal;
+        text-align: center;
+    }
+}
+
+main > section#interface-usuario{
+    row-gap: 12px;
+    /* display: flex; */
+    flex-flow: column nowrap;
+
+    div#imagem{
+        text-align: center;
+        
+        img{
+            border-radius: 50%;
+        }
+
+        p{
+            color: white;
+        }
+    }
+
+    div#alterar-nome{
+        align-items: center;
+        column-gap: 8px;
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: center;
+        padding: 20px 6px;
+
+        button{
+            opacity: 1;
+        }
+    }
+}
+
+main > section#interface-tema{
+    /* display: flex; */
+    flex-flow: column nowrap;
+    gap: 20px;
+
+    div#opcoes-tema{
+        display: flex;
+        justify-content: space-around;
+
+        div{
+            align-items: center;
+            display: flex;
+            flex-flow: column nowrap;
+
+            button{
+                width: 100px;
+            }
+        }
+    }
+
+    p, span{
+        color: white;
+    }
+}
+
+main > section#interface-sobre{
+    /* display: block; */
 }
 
 /* footer{

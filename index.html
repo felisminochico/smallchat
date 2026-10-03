@@ -32,28 +32,68 @@
     </header>
 
     <main>
-        <section id="section-mensagens">
-            <div id="first-msg-IA">
-                <div>
-                    <img src="./icons/logo-600.png" alt="Logo da SmallChat">
-                    <p>Olá, Caro <strong>Visitante</strong>!</p>
-                    <p id="mensagem-comeco">Mensagem de começo...</p>
+        <section id="interface-chat">
+            <section id="section-mensagens">
+                <div id="first-msg-IA">
+                    <div>
+                        <img src="./icons/logo-600.png" alt="Logo da SmallChat">
+                        <p>Olá, Caro <strong>Visitante</strong>!</p>
+                        <p id="mensagem-comeco">Mensagem de começo...</p>
+                    </div>
                 </div>
+            </section>
+            <section id="section-respostas">
+                    <input type="text" name="numero" id="numero" maxlength="4"> <button id="botao-responder" disabled>Responder</button>
+            </section>
+        </section>
+
+        <section id="interface-usuario">
+            <h1>Perfil do Usuário</h1>
+
+            <div id="imagem">
+                <img src="./icons/light-user.png" alt="Ícon de Usuário">
+                <p>Nome do Perfil</p>
             </div>
 
-            <!-- <div id="mensagem-usuario">
-                <p>Olá, Tabuada IA! Eu sou o Desenvolvedor Felismino Chico.</p>
-            </div> -->
+            <div id="alterar-nome"><input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil"> <button>Alterar Nome</button></div>
         </section>
 
-        <section id="section-respostas">
-                <input type="text" name="numero" id="numero" maxlength="4"> <button id="botao-responder" disabled>Responder</button>
+        <section id="interface-tema">
+            <h1>Cor do Sistema</h1>
+            <div id="opcoes-tema">
+                <div id="opcao-escura">
+                    <span>Escuro</span>
+                    <img src="./icons/dark-sun.png" alt="Imagem da opção Escura do Sistema" width="100px">
+                    <button>Usar</button>
+                </div>
+                <div id="opcao-clara">
+                    <span>Claro</span>
+                    <img src="./icons/dark-sun.png" alt="Imagem da opção Clara do Sistema" width="100px">
+                    <button>Usar</button>
+                </div>
+                <div id="opcao-padrao">
+                    <span>Padrão</span>
+                    <img src="./icons/dark-sun.png" alt="Imagem da opção Padrão do Sistema" width="100px">
+                    <button>Usar</button>
+                </div>
+            </div>
+            <p>Escolha um Tema que se adequará na preferência da tua visibilidade no momento.</p>
+        </section>
+
+        <section id="interface-sobre">
+            <h1>Acerca do SmallChat</h1>
+            <p><strong>SmallChat</strong> é um sistema que simula uma Inteligência Artificial, focado no auxílio da resolução de operações matemáticas simples e intermediários, inicialmente.</p>
+
+            <h2>Como utilizar?</h2>
+            <p>Formas de utilizar o <strong>SmallChat</strong></p>
+
+            <h2>Ocorreu um problema</h2>
+            <p>Relatar problemas acontecidos</p>
+
+            <h2>Acerca do Desenvolvedor</h2>
+            <p>Felismino Chico</p>
         </section>
     </main>
-
-    <!-- <footer>
-        <p><strong><a href="https://web.facebook.com/profile.php?id=100095111573302" target="_blank" hreflang="pt-br">Felismino Chico.</a></strong></p>
-    </footer> -->
 
     <script src="javascript/tabuada.js" type="text/javascript"></script>
     <script>

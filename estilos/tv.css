@@ -4,7 +4,12 @@ body{
     grid-template-columns: 310px auto;
 }
 
-main > #section-respostas{
+main > section#interface-chat > section#section-mensagens{
+    height: calc(100vh - 110px);
+    padding: 20px 30px;
+}
+
+main > section#interface-chat > #section-respostas{
 
     input{
         width: 240px;
