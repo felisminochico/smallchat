@@ -71,12 +71,25 @@ main > section#interface-chat > #section-respostas{
     }
 }
 
-section#interface-usuario{
+main > section#interface-usuario{
 
     div#imagem{
 
         img{
             width: 150px;
+        }
+    }
+}
+
+main > section#interface-tema{
+
+    div#opcoes-tema{
+
+        div{
+
+            img, source{
+                width: 220px;
+            }
         }
     }
 }

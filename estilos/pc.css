@@ -14,3 +14,16 @@ main > section#interface-chat > #section-respostas{
         width: 110px;
     }
 }
+
+main > section#interface-tema{
+
+    div#opcoes-tema{
+
+        div{
+
+            img, source{
+                width: 250px;
+            }
+        }
+    }
+}

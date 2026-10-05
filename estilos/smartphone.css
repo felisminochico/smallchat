@@ -3,14 +3,27 @@
 @media screen and (min-width: 341px) and (max-width: 410.99px){
     main > section#interface-chat > #section-respostas{
 
-    input{
-        width: 200px;
+        input{
+            width: 200px;
+        }
+
+        button{
+            width: 90px;
+        }
     }
 
-    button{
-        width: 90px;
+    main > section#interface-tema{
+
+        div#opcoes-tema{
+
+            div{
+
+                img, source{
+                    width: 130px;
+                }
+            }
+        }
     }
-}
 }
 
 @media screen and (min-width: 411px){
@@ -20,14 +33,27 @@
 
     main > section#interface-chat > #section-respostas{
 
-    input{
-        width: 220px;
+        input{
+            width: 220px;
+        }
+
+        button{
+            width: 100px;
+        }
     }
 
-    button{
-        width: 100px;
+    main > section#interface-tema{
+
+        div#opcoes-tema{
+
+            div{
+
+                img, source{
+                    width: 150px;
+                }
+            }
+        }
     }
-}
 }
 
 header{

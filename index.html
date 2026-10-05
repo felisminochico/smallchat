@@ -37,7 +37,7 @@
                 <div id="first-msg-IA">
                     <div>
                         <img src="./icons/logo-600.png" alt="Logo da SmallChat">
-                        <p>Olá, Caro <strong>Visitante</strong>!</p>
+                        <p>Olá, <strong>Felismino</strong>!&#x1f609;</p>
                         <p id="mensagem-comeco">Mensagem de começo...</p>
                     </div>
                 </div>
@@ -55,7 +55,11 @@
                 <p>Nome do Perfil</p>
             </div>
 
-            <div id="alterar-nome"><input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil"> <button>Alterar Nome</button></div>
+            <div id="alterar-nome"><input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil"> <button>Alterar Nome</button>
+            </div>
+
+            <p class="texto">O teu nome fica disponível apenas no teu próprio dispositivo e o SmallChat usa-o para ter uma interação real com você.</p>
+            <p class="texto">Podes alterar o teu Nome do Perfil a qualquer momento.</p>
         </section>
 
         <section id="interface-tema">
@@ -63,35 +67,53 @@
             <div id="opcoes-tema">
                 <div id="opcao-escura">
                     <span>Escuro</span>
-                    <img src="./icons/dark-sun.png" alt="Imagem da opção Escura do Sistema" width="100px">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="imagens/tabuada-celular.JPG" type="image/jpg">
+                        <source media="(min-width: 700.1px)" srcset="imagens/tabuada--tablet.JPG" type="image/JPEG">
+                        <img src="imagens/tabuada--tablet.JPG" alt="image/JPG">
+                    </picture>
                     <button>Usar</button>
                 </div>
                 <div id="opcao-clara">
                     <span>Claro</span>
-                    <img src="./icons/dark-sun.png" alt="Imagem da opção Clara do Sistema" width="100px">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="imagens/tabuada-celular.JPG" type="image/jpg">
+                        <source media="(min-width: 700.1px)" srcset="imagens/tabuada--tablet.JPG" type="image/JPEG">
+                        <img src="imagens/tabuada--tablet.JPG" alt="image/JPG">
+                    </picture>
                     <button>Usar</button>
                 </div>
                 <div id="opcao-padrao">
                     <span>Padrão</span>
-                    <img src="./icons/dark-sun.png" alt="Imagem da opção Padrão do Sistema" width="100px">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="imagens/tabuada-celular.JPG" type="image/jpg">
+                        <source media="(min-width: 700.1px)" srcset="imagens/tabuada--tablet.JPG" type="image/JPEG">
+                        <img src="imagens/tabuada--tablet.JPG" alt="image/JPG">
+                    </picture>
                     <button>Usar</button>
                 </div>
             </div>
-            <p>Escolha um Tema que se adequará na preferência da tua visibilidade no momento.</p>
+            <p class="texto">Escolha um Tema que se adequará na preferência da tua visibilidade no momento.</p>
         </section>
 
         <section id="interface-sobre">
+            
             <h1>Acerca do SmallChat</h1>
-            <p><strong>SmallChat</strong> é um sistema que simula uma Inteligência Artificial, focado no auxílio da resolução de operações matemáticas simples e intermediários, inicialmente.</p>
-
+            <p class="texto"><strong>SmallChat</strong> é um sistema desenvolvido para ajudar as pessoas, principalmente as crianças na resolução dos operadores matemáticos de Multiplicação, Subtração, Divisão e Adição, mas de uma forma educacional.</p>
+            <p class="texto">Converte as respostas do usuário em mensagens reais, dando-o uma experiência de interatividade agradável, fácil e com a eficácia nas resoluções.</p>
+            
             <h2>Como utilizar?</h2>
-            <p>Formas de utilizar o <strong>SmallChat</strong></p>
-
+            <p class="texto">A simplicidade de usar o <strong>SmallChat</strong> é que o usuário só precisa responder qualquer inquiteção com números inteiros.</p>
+            <p class="texto">Não é necessário o uso de textos, porque o <strong>SmallChat</strong> já foi pensado na simplificação do tempo do Usuário para as suas respostas.</p>
+            
             <h2>Ocorreu um problema</h2>
-            <p>Relatar problemas acontecidos</p>
-
+            <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo. Isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
+            <div>
+                <input type="text" name="problema" id="problema" placeholder="Descreva o que aconteceu"> <button>Enviar</button>
+            </div>
+            
             <h2>Acerca do Desenvolvedor</h2>
-            <p>Felismino Chico</p>
+            <button>Contatá-lo</button>
         </section>
     </main>
 

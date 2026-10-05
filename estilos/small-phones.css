@@ -4,9 +4,22 @@ html, body{
     width: 340px;
 }
 
-main > #section-respostas{
+main > section#interface-chat > #section-respostas{
 
     input{
         width: 175px;
     }
 }
+
+main > section#interface-tema{
+
+        div#opcoes-tema{
+
+            div{
+
+                img, source{
+                    width: 130px;
+                }
+            }
+        }
+    }

@@ -229,6 +229,7 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     backdrop-filter: blur(10px);
     background-color: rgba(6, 6, 53, 0.562);
     box-sizing: border-box;
+    color: white;
     height: 100%;
     overflow: auto;
     padding: 10px;
@@ -237,14 +238,30 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     width: 100%;
 
     h1{
-        color: white;
+        font-size: 22px;
         font-weight: normal;
+        padding: 8px 4px 20px 4px;
         text-align: center;
+    }
+
+    h2{
+        font-size: 18px;
+        font-weight: normal;
+        padding: 20px 4px 8px 4px;
+    }
+
+    p.texto{
+        background-image: linear-gradient(to right, rgba(6, 6, 53, 0.904), rgba(78, 44, 44, 0.904));
+        border-radius: 6px;
+        font-size: 14px;
+        line-height: 1.5em;
+        margin-bottom: 10px;
+        padding: 14px 10px;
     }
 }
 
 main > section#interface-usuario{
-    row-gap: 12px;
+    /* row-gap: 8px; */
     /* display: flex; */
     flex-flow: column nowrap;
 
@@ -281,12 +298,19 @@ main > section#interface-tema{
 
     div#opcoes-tema{
         display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
         justify-content: space-around;
 
         div{
             align-items: center;
             display: flex;
             flex-flow: column nowrap;
+            row-gap: 10px;
+
+            img, source{
+                width: 100px;
+            }
 
             button{
                 width: 100px;
@@ -297,10 +321,17 @@ main > section#interface-tema{
     p, span{
         color: white;
     }
+
+    p{
+        background-color: rgba(6, 6, 53, 0.836);
+        border-radius: 6px;
+        padding: 14px 10px;
+    }
 }
 
 main > section#interface-sobre{
-    /* display: block; */
+    /* color: white; */
+    display: block;
 }
 
 /* footer{
