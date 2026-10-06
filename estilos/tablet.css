@@ -18,8 +18,9 @@ header{
 }
 
 header > menu{
-    padding: 14px;
-    text-align: center;
+    align-items: center;
+    display: flex;
+    padding: 12px 14px;
 
     p{
         font-size: 20px;
@@ -60,7 +61,7 @@ main > section#interface-chat > #section-mensagens::-webkit-scrollbar, main > se
     width: 0px;
 }
 
-main > section#interface-chat > #section-respostas{
+main > section{
 
     input{
         width: 225px;
@@ -90,6 +91,16 @@ main > section#interface-tema{
             img, source{
                 width: 220px;
             }
+        }
+    }
+}
+
+main > section#interface-sobre{
+
+    div#caixa-relatar{
+
+        textarea{
+            width: 240px;
         }
     }
 }

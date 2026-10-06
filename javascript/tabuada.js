@@ -76,13 +76,12 @@ function respostaUsuario(textoUsuario){
 }
 
 async function respostaIA(textoIA){
-    let vetor = [];
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
     mensagemIA.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
-    vetor = textoIA.split(vetor);
+    const vetor = textoIA.split("");
 
     let resultado = await promessa(vetor, paragrafo);
     console.log(resultado);
@@ -93,13 +92,13 @@ async function respostaIA(textoIA){
 function respostaIACerta(textoIA, posicao){
     verificarRespostas[Number(posicao)] = true;
     setTimeout(function(){
-        respostaIA(textoIA);
+        respostaIA((textoIA + " \u{1F60E}"));
     }, 500);
 }
 
 function respostaIAErro(textoIA){
     setTimeout(function(){
-        respostaIA(textoIA);
+        respostaIA(("\u{274c} " + textoIA + " \u{1F605}"));
     }, 500);
 }
 
@@ -137,10 +136,10 @@ async function iniciarRespostaIAOperadores(paragrafo, opcoes, contador){
 
 async function chamarRespostaIAOperadores(posicao){
     verificarRespostas[posicao] = true;
-    let vetor = [];
     let contador = 0;
     let opcoes = ["[1] Multiplicação (x)", "[2] Subtração (-)", "[3] Divisão (/)", "[4] Adição (+)"];
-    vetor = IAOperador[Number(Math.floor(Math.random() * IAOperador.length))].split(vetor);
+    const vetor = (IAOperador[Number(Math.floor(Math.random() * IAOperador.length))].split(""));
+    vetor.push("\u{1F914}");
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
@@ -158,19 +157,19 @@ function tabuada(paragrafo, numero, inicio, operador){
 
     switch (operador){
         case 1:
-            vetor = `${numero} x ${inicio} = ${numero * inicio}`.split(vetor);
+            vetor = `${numero} x ${inicio} = ${numero * inicio} \u{2714}`.split(vetor);
             break;
 
         case 2:
-            vetor = `${numero} - ${inicio} = ${numero - inicio}`.split(vetor);
+            vetor = `${numero} - ${inicio} = ${numero - inicio} \u{2714}`.split(vetor);
             break;
 
         case 3:
-            vetor = `${numero} / ${inicio} = ${numero / inicio}`.split(vetor);
+            vetor = `${numero} / ${inicio} = ${numero / inicio} \u{2714}`.split(vetor);
             break;
 
         case 4:
-            vetor = `${numero} + ${inicio} = ${numero + inicio}`.split(vetor);
+            vetor = `${numero} + ${inicio} = ${numero + inicio} \u{2714}`.split(vetor);
             break;
     }
     return promessa(vetor, paragrafo);
@@ -185,39 +184,38 @@ function reiniciarVerificarRespostas(vetor){
 
 //Esta é a Função que inicia a Tabuada e para quando ela termina
 async function iniciarTabuada(paragrafo, resultados, ordem){
-    let vetor = [];
-    let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero}.`;
-    vetor = texto.split(vetor);
-    const span = window.document.createElement("span");
-    span.setAttribute("id", "msg-termino-tabuada");
-
-    if(ordem === true){
-        if(resultados.inicio > resultados.fim){
-            console.log("Tabuada Terminada!");
-            let resultado = await promessa(vetor, paragrafo, span);
-            console.log(resultado);
-            await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
-            reiniciarVerificarRespostas(verificarRespostas);
-            console.log(verificarRespostas);
-            inputRespostas.focus();
-            return;
-        }
-    }
-
-    if(ordem === false){
-        if(resultados.inicio < resultados.fim){
-            console.log("Tabuada terminada!");
-            let resultado = await promessa(vetor, paragrafo, span);
-            console.log(resultado);
-            await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
-            reiniciarVerificarRespostas(verificarRespostas);
-            console.log(verificarRespostas);
-            inputRespostas.focus();
-            return;
-        }
-    }
-
     try{
+        let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero}. \u{2705}`;
+        const vetor = texto.split("");
+        const span = window.document.createElement("span");
+        span.setAttribute("id", "msg-termino-tabuada");
+
+        if(ordem === true){
+            if(resultados.inicio > resultados.fim){
+                console.log("Tabuada Terminada!");
+                let resultado = await promessa(vetor, paragrafo, span);
+                console.log(resultado);
+                await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
+                reiniciarVerificarRespostas(verificarRespostas);
+                console.log(verificarRespostas);
+                inputRespostas.focus();
+                return;
+            }
+        }
+
+        if(ordem === false){
+            if(resultados.inicio < resultados.fim){
+                console.log("Tabuada terminada!");
+                let resultado = await promessa(vetor, paragrafo, span);
+                console.log(resultado);
+                await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
+                reiniciarVerificarRespostas(verificarRespostas);
+                console.log(verificarRespostas);
+                inputRespostas.focus();
+                return;
+            }
+        }
+
         let resposta = await tabuada(paragrafo, resultados.numero, resultados.inicio, resultados.operador);
         console.log(resposta);
         resultados.inicio = ordem === true ? resultados.inicio + 1 : resultados.inicio - 1;
@@ -243,7 +241,7 @@ function ativarBotaoResposta(){
 //Esta é a Função que cria o corpo da mensagem da Tabuada
 async function chamarTabuada(resultados, ordem){
     let vetor = [];
-    let texto = `Ok, Tá legal! Vou fazer uma Tabuada de ${resultados.numero}, começando o cálculo em ${resultados.inicio} e terminando em ${resultados.fim}.`;
+    let texto = `Ok, Tá legal! Vou fazer uma Tabuada de ${resultados.numero}, começando o cálculo em ${resultados.inicio} e terminando em ${resultados.fim}. \u{2705}`;
     vetor = texto.split(vetor);
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
@@ -270,9 +268,9 @@ function verificarOrdem(inicio, fim){
 
 //Eventos do DOM e funções
 function fecharMenuSmartPhone(){
-    caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
+    caixaNavegacao.style.animation = "caixaNavegacao 0.6s forwards";
     caixaNavegacao.style.animationDirection = "reverse";
-    navegacao.style.animation = "fecharMenu 0.4s forwards";
+    navegacao.style.animation = "fecharMenu 0.6s forwards";
     setTimeout(function(){
         caixaNavegacao.style.display = "none";
     }, 100);
@@ -316,11 +314,13 @@ botaoResponder.addEventListener("click", function(event){
             respostaUsuario((usuarioNumeroTabuada[Number(Math.floor(Math.random() * usuarioNumeroTabuada.length))] + inputRespostas.value));
 
             if(/[^\d+]/.test(inputRespostas.value)){
-                throw new Error(`Não é possível mostrar a Tabuada do valor (${inputRespostas.value}). Por favor, informe um número que seja válido.`);
+                throw new Error(`Não é possível mostrar a Tabuada do valor (${inputRespostas.value}). Por favor, informe um número que seja válido. Um número que seja apenas inteiro`);
             }else if(inputRespostas.value.length < 1){
-                throw new Error("Desculpe, mas é que não posso calcular uma Tabuada sem que digites o número da Tabuada que será mostrada pra você.");
+                throw new Error("Desculpe, mas é que não posso calcular uma Tabuada sem que digites o número da Tabuada que será mostrada pra você. Digite pelo menos um número.");
             }else if(/^[0]/.test(inputRespostas.value)){
-                throw new Error("Desculpe, mas é que não posso calcular a Tabuada de (" + inputRespostas.value + ") por questões de organização.");
+                throw new Error("Desculpe, mas é que não posso calcular a Tabuada de 0 (" + inputRespostas.value + ") por questões de organização. Por favor, digite um outro número.");
+            }else if(inputRespostas.value > 9999){
+                throw new Error("Desculpe, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999.");
             }
 
             valoresInformados.numero = Number(inputRespostas.value);
@@ -367,7 +367,7 @@ botaoResponder.addEventListener("click", function(event){
             respostaUsuario((usuarioTerminar[Number(Math.floor(Math.random() * usuarioTerminar.length))] + inputRespostas.value))
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
-                throw new Error(`Não é possível terminar no valor (${inputRespostas.value}). Porr favor, informe um valor que sejá válido pra terminar.`);
+                throw new Error(`Não é possível terminar no valor (${inputRespostas.value}). Por favor, informe um valor que sejá válido pra terminar.`);
             }else if(inputRespostas.value.length < 1){
                 throw new Error("Desculpe, mas é que não posso te mostrar uma Tabuada sem antes digitares um número por onde será terminado o cálculo da Tabuada que você deseja ver.");
             }else if(valoresInformados.inicio == inputRespostas.value){
@@ -375,12 +375,18 @@ botaoResponder.addEventListener("click", function(event){
             }
 
             valoresInformados.fim = Number(inputRespostas.value);
+
+            if(Math.abs((valoresInformados.inicio - valoresInformados.fim)) > 500){
+                throw new Error("Desculpe, mas é que a diferença entre o primeiro valor e o último valor da Tabuada não pode ser maior que 200. Digite um valor que não ultrapassa essa diferença.");
+            }
+
             let ordem = verificarOrdem(valoresInformados.inicio, valoresInformados.fim);
             setTimeout(function(){
                 chamarTabuada(valoresInformados, ordem);
             }, 500);
             console.log(valoresInformados);
             console.log("Ordem: ", ordem);
+            console.log(Math.abs((valoresInformados.inicio - valoresInformados.fim)))
 
         }
 

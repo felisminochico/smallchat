@@ -4,7 +4,7 @@ body{
     grid-template-columns: 280px auto;
 }
 
-main > section#interface-chat > #section-respostas{
+main > section{
 
     input{
         width: 235px;

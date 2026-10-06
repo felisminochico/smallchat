@@ -5,11 +5,13 @@ body{
 }
 
 main > section#interface-chat > section#section-mensagens{
+    margin: auto;
+    width: 80%;
     height: calc(100vh - 110px);
-    padding: 20px 30px;
+    padding: 20px 10px;
 }
 
-main > section#interface-chat > #section-respostas{
+main > section{
 
     input{
         width: 240px;

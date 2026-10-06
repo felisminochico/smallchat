@@ -4,22 +4,47 @@ html, body{
     width: 340px;
 }
 
-main > section#interface-chat > #section-respostas{
+main > section{
 
     input{
         width: 175px;
+    }
+
+    button{
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+main > section#interface-chat > #section-mensagens{
+
+    div.mensagem-IA{
+
+        p{
+            width: 300px;
+        }
     }
 }
 
 main > section#interface-tema{
 
-        div#opcoes-tema{
+    div#opcoes-tema{
 
-            div{
+        div{
 
-                img, source{
-                    width: 130px;
-                }
+            img, source{
+                width: 130px;
             }
         }
     }
+}
+
+main > section#interface-sobre{
+
+    div#caixa-relatar{
+
+        button{
+            width: 90px;
+        }
+    }
+}
