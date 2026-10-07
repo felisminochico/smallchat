@@ -1,7 +1,4 @@
 //Variaveis e constantes
-const iconMenu = window.document.querySelector("#icon-menu");
-const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
-const navegacao = window.document.querySelector("#navegacao");
 const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
 const sectionMensagens = window.document.querySelector("section#section-mensagens");
 const mensagemIA = window.document.querySelector("div.mensagem-IA");
@@ -11,6 +8,7 @@ const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
 const verificarRespostas = [null, false, false, false, false];
 const valoresInformados = {numero: 1, operador: 1, inicio: 1, fim: 2};
+const valoresOperadores = [null, "Multiplicação", "Subtração", "Divisão", "Adição"];
 let respostaInterval = false;
 
 //Arrays de Mensagens
@@ -185,7 +183,7 @@ function reiniciarVerificarRespostas(vetor){
 //Esta é a Função que inicia a Tabuada e para quando ela termina
 async function iniciarTabuada(paragrafo, resultados, ordem){
     try{
-        let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero}. \u{2705}`;
+        let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero} usando o operador de ${valoresOperadores[Number(resultados.operador)]}. \u{2705}`;
         const vetor = texto.split("");
         const span = window.document.createElement("span");
         span.setAttribute("id", "msg-termino-tabuada");
@@ -265,37 +263,6 @@ function verificarOrdem(inicio, fim){
         return true;
     }
 }
-
-//Eventos do DOM e funções
-function fecharMenuSmartPhone(){
-    caixaNavegacao.style.animation = "caixaNavegacao 0.6s forwards";
-    caixaNavegacao.style.animationDirection = "reverse";
-    navegacao.style.animation = "fecharMenu 0.6s forwards";
-    setTimeout(function(){
-        caixaNavegacao.style.display = "none";
-    }, 100);
-}
-
-window.addEventListener("resize", function(){
-    if(window.document.body.offsetWidth > 700){
-        fecharMenuSmartPhone();
-    }
-});
-
-iconMenu.addEventListener("click", function(){
-    caixaNavegacao.style.display = "block";
-    caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
-    navegacao.style.animation = "abrirMenu 0.4s forwards";
-});
-
-caixaNavegacao.addEventListener("click", function(event){
-    fecharMenuSmartPhone();
-});
-
-navegacao.addEventListener("click", function(event){
-    alert("Clicaste na Caixa Filho.");
-    event.stopImmediatePropagation();
-});
 
 inputRespostas.addEventListener("input", function(){
     if(this.value.length < 1){

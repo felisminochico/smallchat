@@ -1,0 +1,68 @@
+const iconMenu = window.document.querySelector("#icon-menu");
+const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
+const navegacao = window.document.querySelector("#navegacao");
+const navegacoes = window.document.querySelectorAll("nav#navegacao div.navegador");
+const interfaces = window.document.querySelectorAll("main section.interface");
+let interfaceAberta = 0;
+
+//Eventos do DOM e funções
+function fecharMenuSmartPhone(){
+    caixaNavegacao.style.animation = "caixaNavegacao 0.6s forwards";
+    caixaNavegacao.style.animationDirection = "reverse";
+    navegacao.style.animation = "fecharMenu 0.6s forwards";
+    setTimeout(function(){
+        caixaNavegacao.style.display = "none";
+    }, 100);
+}
+
+window.addEventListener("resize", function(){
+    if(window.document.body.offsetWidth > 700){
+        fecharMenuSmartPhone();
+    }
+});
+
+iconMenu.addEventListener("click", function(){
+    caixaNavegacao.style.display = "block";
+    caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
+    navegacao.style.animation = "abrirMenu 0.4s forwards";
+});
+
+caixaNavegacao.addEventListener("click", function(event){
+    fecharMenuSmartPhone();
+});
+
+navegacao.addEventListener("click", function(event){
+    event.stopImmediatePropagation();
+});
+
+function mostrarInterface(navegador, indice){
+    try{
+        if(Number(interfaceAberta && indice) >= 1 && Number(interfaceAberta && indice) < navegacoes.length){
+            if(Number(interfaceAberta) == Number(indice)){
+                return;
+            }else{
+                interfaces[interfaceAberta].style.display = "none";
+                interfaces[indice].style.display = "flex";
+                interfaceAberta = indice;
+            }
+        }else if((Number(interfaceAberta) >= 1 && Number(interfaceAberta) < navegacoes.length) && (Number(indice) == 0)){
+            interfaces[interfaceAberta].style.display = "none";
+            interfaceAberta = indice;
+        }else if((Number(interfaceAberta) == 0) && (Number(indice) >= 1 && Number(indice) < navegacoes.length)){
+            interfaces[indice].style.display = "flex";
+            interfaceAberta = indice;
+        }else if((Number(interfaceAberta) == 0 && Number(indice) == 0)){
+            return;
+        }
+    }catch(erro){
+        console.error("Algo deu erro: " + erro.message);
+    }
+}
+
+navegacoes.forEach(function(navegador, indice, navegacoes){
+    navegador.addEventListener("click", function(event){
+        fecharMenuSmartPhone();
+        mostrarInterface(navegador, indice);
+        event.stopImmediatePropagation();
+    });
+});

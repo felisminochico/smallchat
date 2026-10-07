@@ -24,15 +24,15 @@
         <div id="caixa-navegacao"></div>
 
         <nav id="navegacao">
-            <div id="caixa-imagem-link-1"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-tabuada-ia"> <span>Tabuada IA</span></div>
-            <div id="caixa-imagem-link-2"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span>Usuário</span></div>
-            <div id="caixa-imagem-link-3"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span>Tema</span></div>
-            <div id="caixa-imagem-link-4"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span>Sobre</span></div>
+            <div id="caixa-imagem-link-1" class="navegador"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-tabuada-ia"> <span>Tabuada IA</span></div>
+            <div id="caixa-imagem-link-2" class="navegador"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span>Usuário</span></div>
+            <div id="caixa-imagem-link-3" class="navegador"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span>Tema</span></div>
+            <div id="caixa-imagem-link-4" class="navegador"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span>Sobre</span></div>
         </nav>
     </header>
 
     <main>
-        <section id="interface-chat">
+        <section id="interface-chat" class="interface">
             <section id="section-mensagens">
                 <div id="first-msg-IA">
                     <div>
@@ -47,7 +47,7 @@
             </section>
         </section>
 
-        <section id="interface-usuario">
+        <section id="interface-usuario" class="interface">
             <h1>Perfil do Usuário</h1>
 
             <div id="imagem">
@@ -62,7 +62,7 @@
             <p class="texto">Podes alterar o teu Nome do Perfil a qualquer momento.</p>
         </section>
 
-        <section id="interface-tema">
+        <section id="interface-tema" class="interface">
             <h1>Cor do Sistema</h1>
             <div id="opcoes-tema">
                 <div id="opcao-escura">
@@ -96,27 +96,36 @@
             <p class="texto">Escolha um Tema que se adequará na preferência da tua visibilidade no momento.</p>
         </section>
 
-        <section id="interface-sobre">
+        <section id="interface-sobre" class="interface">
             
             <h1>Acerca do SmallChat</h1>
-            <p class="texto">SmallChat é um sistema desenvolvido para ajudar as pessoas, principalmente as crianças na resolução dos operadores matemáticos de Multiplicação, Subtração, Divisão e Adição, mas de uma forma educacional.</p>
-            <p class="texto">Converte as respostas do usuário em mensagens reais, dando-o uma experiência de interatividade agradável, fácil e com a eficácia nas resoluções.</p>
-            
-            <h2>Como utilizar?</h2>
-            <p class="texto">A simplicidade de usar o SmallChat é que o usuário só precisa responder qualquer inquiteção com números inteiros.</p>
-            <p class="texto">Não é necessário o uso de textos, porque o SmallChat já foi pensado na simplificação do tempo do Usuário para as suas respostas.</p>
-            
-            <h2>Ocorreu um problema</h2>
-            <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo. Isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
-            <div id="caixa-relatar">
-            <textarea name="texto-relatar" id="texto-relatar" placeholder="Descreva o que aconteceu"></textarea> <button>Enviar</button>
+            <div id="sobre-definicao">
+                <p class="texto">SmallChat é um sistema desenvolvido para ajudar as pessoas, principalmente as crianças na resolução dos operadores matemáticos de Multiplicação, Subtração, Divisão e Adição, mas de uma forma educacional.</p>
+                <p class="texto">Converte as respostas do usuário em mensagens reais, dando-o uma experiência de interatividade agradável, fácil e com a eficácia nas resoluções.</p>
             </div>
             
-            <h2>Acerca do Desenvolvedor</h2>
-            <button>Contatá-lo</button>
+            <div id="sobre-utilizar">
+                <h2>Como utilizar?</h2>
+                <p class="texto">A simplicidade de usar o SmallChat é que o usuário só precisa responder qualquer inquiteção com números inteiros.</p>
+                <p class="texto">Não é necessário o uso de textos, porque o SmallChat já foi pensado na simplificação do tempo do Usuário para as suas respostas.</p>
+            </div>
+            
+            <div id="sobre-problema">
+                <h2>Ocorreu um problema</h2>
+                <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo. Isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
+                <div id="caixa-relatar">
+                <textarea name="texto-relatar" id="texto-relatar" placeholder="Descreva o que aconteceu"></textarea> <button>Enviar</button>
+                </div>
+            </div>
+            
+            <div id="sobre-dev">
+                <h2>Acerca do Desenvolvedor</h2>
+                <button>Contatá-lo</button>
+            </div>
         </section>
     </main>
 
+    <script src="javascript/geral.js" type="text/javascript"></script>
     <script src="javascript/tabuada.js" type="text/javascript"></script>
     <script>
         if("serviceWorker" in navigator){

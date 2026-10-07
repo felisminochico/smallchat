@@ -36,6 +36,12 @@
     }
 }
 
+@keyframes interface{
+    to{
+        right: 0px;
+    }
+}
+
 :root{
     --cor1: rgb(6, 6, 53);
     --cor2: rgb(79, 6, 148);
@@ -102,6 +108,7 @@ header > nav > div:hover{
 
 main{
     height: calc(100vh - 50px);
+    overflow: hidden;
     position: relative;
 }
 
@@ -221,30 +228,28 @@ main > section{
     }
 }
 
-main section#interface-usuario, section#interface-tema, section#interface-sobre{
-    display: none;
-}
-
 main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+    animation: interface 0.4s forwards;
     backdrop-filter: blur(10px);
     background-color: rgba(6, 6, 53, 0.562);
     box-sizing: border-box;
     color: white;
+    display: none;
     height: 100%;
     overflow: auto;
     padding: 10px;
     position: absolute;
+    right: -100vw;
     top: 0px;
     width: 100%;
 
-    div{
-        
-    }
-
     h1{
+        background-image: linear-gradient(to left, var(--cor1), var(--cor3));
+        border-radius: 10px;
         font-size: 22px;
         font-weight: normal;
-        padding: 8px 4px 20px 4px;
+        margin: 20px 0px;
+        padding: 16px 4px;
         text-align: center;
     }
 
@@ -268,7 +273,6 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
 main > section#interface-usuario{
     /* display: flex; */
     flex-flow: column nowrap;
-    row-gap: 8px;
 
     div#imagem{
         text-align: center;
@@ -288,6 +292,7 @@ main > section#interface-usuario{
         display: flex;
         flex-flow: row wrap;
         justify-content: center;
+        margin-bottom: 20px;
         padding: 20px 6px;
 
         button{
@@ -328,7 +333,12 @@ main > section#interface-tema{
 
 main > section#interface-sobre{
     color: white;
-    /* display: block; */
+    /* display: flex; */
+    flex-flow: column nowrap;
+
+    div#sobre-definicao{
+        margin-top: 10px;
+    }
 
     div#caixa-relatar{
         align-items: center;
