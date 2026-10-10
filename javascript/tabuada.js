@@ -96,7 +96,7 @@ function respostaIACerta(textoIA, posicao){
 
 function respostaIAErro(textoIA){
     setTimeout(function(){
-        respostaIA(("\u{274c} " + textoIA + " \u{1F605}"));
+        respostaIA(("\u{274c} " + textoIA + " \u{1F44D}"));
     }, 500);
 }
 
@@ -155,19 +155,19 @@ function tabuada(paragrafo, numero, inicio, operador){
 
     switch (operador){
         case 1:
-            vetor = `${numero} x ${inicio} = ${numero * inicio} \u{2714}`.split(vetor);
+            vetor = `${numero} x ${inicio} = ${(numero * inicio).toLocaleString("pt-AO")} \u{2714}`.split(vetor);
             break;
 
         case 2:
-            vetor = `${numero} - ${inicio} = ${numero - inicio} \u{2714}`.split(vetor);
+            vetor = `${numero} - ${inicio} = ${(numero - inicio).toLocaleString("pt-AO")} \u{2714}`.split(vetor);
             break;
 
         case 3:
-            vetor = `${numero} / ${inicio} = ${numero / inicio} \u{2714}`.split(vetor);
+            vetor = `${numero} \u{00F7} ${inicio} = ${(numero / inicio).toLocaleString("pt-AO", {maximumFractionDigits: 6})} \u{2714}`.split(vetor);
             break;
 
         case 4:
-            vetor = `${numero} + ${inicio} = ${numero + inicio} \u{2714}`.split(vetor);
+            vetor = `${numero} + ${inicio} = ${Number(numero + inicio).toLocaleString("pt-AO")} \u{2714}`.split(vetor);
             break;
     }
     return promessa(vetor, paragrafo);
@@ -284,10 +284,10 @@ botaoResponder.addEventListener("click", function(event){
 
             if(/[^\d+]/g.test(inputRespostas.value) === true){
                 throw new Error(`Não é possível mostrar a Tabuada do valor (${inputRespostas.value}). Por favor digite um número que seja apenas inteiro.`);
+            }else if(/^[0]/.test(inputRespostas.value)){
+                throw new Error("Desculpe, mas é que não posso resolver a Tabuada de 0 por questões de prática e organização.");
             }else if(inputRespostas.value.length < 1){
                 throw new Error("Desculpe, mas é que não posso calcular uma Tabuada sem que digites o número da Tabuada que será mostrada pra você. Digite pelo menos um número.");
-            }else if(/^[0]/.test(inputRespostas.value)){
-                throw new Error("Desculpe, mas é que não posso calcular a Tabuada de 0 (" + inputRespostas.value + ") por questões de organização. Por favor, digite um outro número.");
             }else if(inputRespostas.value > 9999){
                 throw new Error("Desculpe, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999.");   
             }
@@ -350,7 +350,7 @@ botaoResponder.addEventListener("click", function(event){
             valoresInformados.fim = Number(inputRespostas.value);
 
             if(Math.abs((valoresInformados.inicio - valoresInformados.fim)) > 500){
-                throw new Error("Desculpe, mas é que a diferença entre o primeiro valor e o último valor da Tabuada não pode ser maior que 200. Digite um valor que não ultrapassa essa diferença.");
+                throw new Error("Desculpe, mas é que a diferença entre o primeiro valor e o último valor da Tabuada não pode ser maior que 500. Digite um valor que não ultrapassa essa diferença.");
             }
 
             let ordem = verificarOrdem(valoresInformados.inicio, valoresInformados.fim);

@@ -23,7 +23,7 @@ header > menu{
     padding: 12px 14px;
 
     p{
-        font-size: 20px;
+        font-size: 17px;
     }
 }
 
@@ -47,7 +47,7 @@ main > section#interface-chat > #section-mensagens{
         div{
 
             img{
-                width: 100px;
+                width: 60px;
             }
 
             p{

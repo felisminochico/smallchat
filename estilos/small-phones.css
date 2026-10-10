@@ -26,6 +26,16 @@ main > section#interface-chat > #section-mensagens{
     }
 }
 
+main > section#interface-usuario{
+
+    div#alterar-nome{
+
+        button{
+            width: 90px;
+        }
+    }
+}
+
 main > section#interface-tema{
 
     div#opcoes-tema{

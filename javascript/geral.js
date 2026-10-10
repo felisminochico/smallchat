@@ -3,6 +3,12 @@ const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
 const navegacao = window.document.querySelector("#navegacao");
 const navegacoes = window.document.querySelectorAll("nav#navegacao div.navegador");
 const interfaces = window.document.querySelectorAll("main section.interface");
+const botaoContactarDev = window.document.querySelector("button#botao-contactar-dev");
+const botaoEnviar = window.document.querySelector("button#botao-enviar");
+const caixaDev = window.document.querySelector("div#caixa-dev");
+const janelaDev = window.document.querySelector("div#janela-dev");
+const caixaEnviar = window.document.querySelector("div#caixa-enviar");
+const janelaEnviar = window.document.querySelector("div#janela-enviar");
 let interfaceAberta = 0;
 
 //Eventos do DOM e funções
@@ -62,7 +68,33 @@ function mostrarInterface(navegador, indice){
 navegacoes.forEach(function(navegador, indice, navegacoes){
     navegador.addEventListener("click", function(event){
         fecharMenuSmartPhone();
+        caixaDev.style.display = "none";
+        caixaEnviar.style.display = "none";
         mostrarInterface(navegador, indice);
         event.stopImmediatePropagation();
     });
 });
+
+botaoContactarDev.addEventListener("click", function(){
+    caixaDev.style.display = "flex";
+})
+
+caixaDev.addEventListener("click", function(){
+    caixaDev.style.display = "none";
+})
+
+janelaDev.addEventListener("click", function(event){
+    event.stopImmediatePropagation();
+})
+
+botaoEnviar.addEventListener("click", function(){
+    caixaEnviar.style.display = "flex";
+})
+
+caixaEnviar.addEventListener("click", function(){
+    caixaEnviar.style.display = "none";
+})
+
+janelaEnviar.addEventListener("click", function(event){
+    event.stopImmediatePropagation();
+})

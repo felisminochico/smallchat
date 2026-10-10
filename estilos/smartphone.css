@@ -24,6 +24,10 @@
             }
         }
     }
+
+    main div#janela-enviar, div#janela-dev{
+        width: 260px;
+    }
 }
 
 @media screen and (min-width: 411px){
@@ -70,7 +74,7 @@ header > menu{
     padding: 0px 10px;
 
     p{
-        font-size: 18px;
+        font-size: 16px;
     }
 }
 
@@ -105,7 +109,7 @@ main > section#interface-chat > #section-mensagens{
         div{
 
             img{
-                width: 90px;
+                width: 60px;
             }
 
             p{
