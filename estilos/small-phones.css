@@ -58,3 +58,10 @@ main > section#interface-sobre{
         }
     }
 }
+
+main > div#caixa-dev, div#caixa-enviar{
+
+    div#janela-dev, div#janela-enviar{
+        width: 270px;
+    }
+}

@@ -247,7 +247,8 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     width: 100%;
 
     h1{
-        background-image: linear-gradient(to left, var(--cor1), var(--cor3));
+        /* background-image: linear-gradient(to left, var(--cor1), var(--cor3)); */
+        background-color: var(--cor1);
         border-radius: 10px;
         font-size: 18px;
         font-weight: normal;
@@ -264,10 +265,11 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
 
     p.texto{
         /* background-image: linear-gradient(to right, rgba(6, 6, 53, 0.904), rgba(78, 44, 44, 0.904)); */
-        background-color: rgba(6, 6, 53, 0.815);
+        /* background-color: rgba(6, 6, 53, 0.815); */
+        background-color: rgba(8, 8, 8, 0.74);
         border-radius: 6px;
         font-size: 14px;
-        line-height: 1.5em;
+        line-height: 1.7em;
         margin-bottom: 10px;
         padding: 14px 10px;
     }
@@ -419,27 +421,37 @@ main > div#caixa-dev, div#caixa-enviar{
             padding: 12px 6px;
         }
 
-        p{
-            align-items: center;
-            color: black;
+        div{
             display: flex;
-            gap: 10px;
-            margin: auto;
-            margin: 4px auto 8px auto;
-            padding: 6px;
-            width: 95%;
+            flex-flow: column nowrap;
+            padding: 5px;
+            row-gap: 6px;
 
-            img{
-                border-radius: 50%;
-                width: 30px;
-            }
+            p{
+                align-items: center;
+                display: flex;
+                gap: 2px 8px;
 
-            a{
-                background-color: rgba(0, 0, 0, 0.315);
-                border-radius: 5px;
-                cursor: pointer;
-                padding: 10px;
-                width: 100%;
+                img{
+                    border-radius: 50%;
+                    width: 30px;
+                }
+
+                a{
+                    background-color: rgba(0, 0, 0, 0.315);
+                    border-radius: 5px;
+                    color: var(--cor1);
+                    cursor: pointer;
+                    font-size: 14px;
+                    padding: 10px;
+                    width: 100%;
+                }
+
+                a:hover{
+                    /* background-color: rgb(79, 6, 148, 0.715); */
+                    background-color: rgb(6, 6, 53, 0.654);
+                    color: white;
+                }
             }
         }
     }

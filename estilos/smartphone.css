@@ -26,7 +26,7 @@
     }
 
     main div#janela-enviar, div#janela-dev{
-        width: 260px;
+        width: 290px;
     }
 }
 
@@ -58,6 +58,13 @@
             }
         }
     }
+
+    main > div#caixa-dev, div#caixa-enviar{
+
+        div#janela-dev, div#janela-enviar{
+            width: 330px;
+        }
+}
 }
 
 header{
@@ -128,6 +135,33 @@ main > section#interface-chat > #section-mensagens{
 
 main > section#interface-chat > #section-mensagens::-webkit-scrollbar{
     width: 0px;
+}
+
+main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+
+    p.texto{
+        font-size: 13.5px;
+    }
+}
+
+main > div#caixa-dev, div#caixa-enviar{
+
+    div#janela-dev, div#janela-enviar{
+
+        h2{
+            font-size: 15px;
+        }
+
+        div{
+
+            p{
+
+                a{
+                    font-size: 13.5px;
+                }
+            }
+        }
+    }
 }
 
 main > section#interface-usuario{

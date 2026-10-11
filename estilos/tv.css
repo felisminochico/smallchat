@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 body{
-    grid-template-columns: 310px auto;
+    grid-template-columns: 340px auto;
 }
 
 main > section#interface-chat > section#section-mensagens{
@@ -32,5 +32,12 @@ main > section#interface-tema{
                 width: 270px;
             }
         }
+    }
+}
+
+main > div#caixa-dev, div#caixa-enviar{
+
+    div#janela-dev, div#janela-enviar{
+        width: 390px;
     }
 }

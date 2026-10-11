@@ -72,6 +72,10 @@ main > section{
     }
 }
 
+main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+    padding: 16px 16px 20px 16px;
+}
+
 main > section#interface-usuario{
 
     div#imagem{
@@ -102,5 +106,12 @@ main > section#interface-sobre{
         textarea{
             width: 240px;
         }
+    }
+}
+
+main > div#caixa-dev, div#caixa-enviar{
+
+    div#janela-dev, div#janela-enviar{
+        width: 330px;
     }
 }

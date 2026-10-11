@@ -15,6 +15,10 @@ main > section{
     }
 }
 
+main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+    padding: 20px 22px 20px 22px;
+}
+
 main > section#interface-tema{
 
     div#opcoes-tema{
@@ -25,5 +29,12 @@ main > section#interface-tema{
                 width: 250px;
             }
         }
+    }
+}
+
+main > div#caixa-dev, div#caixa-enviar{
+
+    div#janela-dev, div#janela-enviar{
+        width: 360px;
     }
 }
