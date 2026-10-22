@@ -9,6 +9,9 @@ const caixaDev = window.document.querySelector("div#caixa-dev");
 const janelaDev = window.document.querySelector("div#janela-dev");
 const caixaEnviar = window.document.querySelector("div#caixa-enviar");
 const janelaEnviar = window.document.querySelector("div#janela-enviar");
+const nomePerfil = window.document.querySelector("p#nome-perfil");
+const nomeUsuario = window.document.querySelector("input#nome-usuario");
+const botaoAlterarNome = window.document.querySelector("button#alterar-nome");
 let interfaceAberta = 0;
 
 //Eventos do DOM e funções
@@ -98,3 +101,18 @@ caixaEnviar.addEventListener("click", function(){
 janelaEnviar.addEventListener("click", function(event){
     event.stopImmediatePropagation();
 })
+
+//Configuração para alterar o Nome do Perfil do Usuário
+botaoAlterarNome.addEventListener("click", function(){
+    try{
+        if(nomeUsuario.value.length < 1){
+            console.log("O Nome do Perfil não pode estar vazio.")
+        }else if(/^[A-Z][a-z]{2,}(?:[0-9]+|[a-z]+)$/gu.test(nomeUsuario.value) === false){
+            console.log("Erro: Nome inválido.")
+        }else{
+            nomePerfil.innerHTML = nomeUsuario.value;
+        }
+    }catch(erro){
+
+    }
+});

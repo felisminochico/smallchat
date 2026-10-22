@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="estilos/tablet.css" type="text/css" media="screen and (min-width: 700.1px)">
     <link rel="stylesheet" href="estilos/pc.css" type="text/css" media="screen and (min-width: 992px)">
     <link rel="stylesheet" href="estilos/tv.css" type="text/css" media="screen and (min-width: 1200px)">
+    <link rel="stylesheet" href="estilos/device-min-1500px.css" type="text/css" media="screen and (min-width: 1500px)">
+    <link rel="stylesheet" href="estilos/device-min-1800px.css" type="text/css" media="screen and (min-width: 1800px)">
     <link rel="stylesheet" href="estilos/impressora.css" media="print">
 </head>
 <body>
@@ -52,10 +54,11 @@
 
             <div id="imagem">
                 <img src="./icons/light-user.png" alt="Ícon de Usuário">
-                <p>Nome do Perfil</p>
+                <p id="nome-perfil">Nome do Perfil</p>
             </div>
 
-            <div id="alterar-nome"><input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil"> <button>Alterar</button>
+            <div id="alterar-nome">
+                <input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil"> <button id="alterar-nome">Alterar</button>
             </div>
 
             <p class="texto">O teu nome fica disponível apenas no teu próprio dispositivo e o SmallChat usa-o para ter uma interação real com você.</p>
