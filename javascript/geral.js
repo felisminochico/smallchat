@@ -12,6 +12,7 @@ const janelaEnviar = window.document.querySelector("div#janela-enviar");
 const nomePerfil = window.document.querySelector("p#nome-perfil");
 const nomeUsuario = window.document.querySelector("input#nome-usuario");
 const botaoAlterarNome = window.document.querySelector("button#alterar-nome");
+const msgErroNomePerfil = window.document.querySelector("span#msg-erro-nome-perfil");
 let interfaceAberta = 0;
 
 //Eventos do DOM e funções
@@ -102,15 +103,36 @@ janelaEnviar.addEventListener("click", function(event){
     event.stopImmediatePropagation();
 })
 
+function ativarBotao(botao){
+    botao.disabled = false;
+    botao.style.opacity = "1";
+    botao.style.cursor = "pointer";
+}
+
+function desativarBotao(botao){
+    botao.disabled = true;
+    botao.style.opacity = "0.5";
+    botao.style.cursor = "auto";
+}
+
 //Configuração para alterar o Nome do Perfil do Usuário
+nomeUsuario.addEventListener("input", function(event){
+    if(nomeUsuario.value.length < 1){
+        desativarBotao(botaoAlterarNome);
+    }else{
+        ativarBotao(botaoAlterarNome);
+    }
+});
+
 botaoAlterarNome.addEventListener("click", function(){
     try{
         if(nomeUsuario.value.length < 1){
-            console.log("O Nome do Perfil não pode estar vazio.")
-        }else if(/^[A-Z][a-z]{2,}(?:[0-9]+|[a-z]+)$/gu.test(nomeUsuario.value) === false){
-            console.log("Erro: Nome inválido.")
+            msgErroNomePerfil.innerHTML = "O Nome do Perfil não pode estar vazio.";
+        }else if(/^[A-Z][a-z]{2,}(?:[0-9]{1,3}|[a-z]+)$/gu.test(nomeUsuario.value) === false){
+            msgErroNomePerfil.innerHTML = "Nome inválido.";
         }else{
             nomePerfil.innerHTML = nomeUsuario.value;
+            msgErroNomePerfil.innerHTML = "Nome alterado com sucesso.";
         }
     }catch(erro){
 

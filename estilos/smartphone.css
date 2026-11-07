@@ -124,13 +124,6 @@ main > section#interface-chat > #section-mensagens{
             }
         }
     }
-
-    div.mensagem-IA{
-
-        p{
-            width: 90%;
-        }
-    }
 }
 
 main > section#interface-chat > #section-mensagens::-webkit-scrollbar{

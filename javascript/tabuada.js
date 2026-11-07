@@ -14,18 +14,18 @@ let respostaInterval = false;
 //Arrays de Mensagens
 const usuarioNumeroTabuada = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
 const usuarioOperador = ["Faça com o operador de ", "Faça a Tabuada de ", "Eu escolho o operador de "];
-const usuarioComecar = ["Quero que comeces de ", "Comece apartir de "];
-const usuarioTerminar = ["Quero que termines em ", "Termine em "];
+const usuarioComecar = ["Quero que comeces a ", "Comece a ", "Desejo que comeces a "];
+const usuarioTerminar = ["Quero que termines de ", "Termine de ", "Desejo que termines de "];
 const IANumeroTabuada = ["Qual é a tabuada que desejas ver agora?", "Diga pra mim qual é a tabuada que farei pra você agora.", "Qual é a tabuada que queres que eu calcule agora?", "Vamos fazer qual tabuada agora?", "Qual é a tabuada que está na tua mente agora?"];
 const IAOperador = ["Qual dessas opções desejas?", "Escolha o operador da Tabuada!", "Me diz qual o operador."];
-const IAComecar = ["Por onde comecarei a ", "Qual é o numero que comecarei a "];
-const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que terminarei de "];
+const IAComecar = ["Por onde comecarei a ", "Qual é o numero que comecarei a ", "Por onde desejas que eu comece a ", "Me diga o número onde vou começar a "];
+const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que terminarei de ", "Por onde desejas que eu termine de ", "Me diga o número onde vou terminar de "];
 
 //Inicializando a mensagem de começo da Tabuada
 mensagemComeco.innerHTML = IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}";
 
 //Esta é a Função que retorna um determinado texto que será escrito e esperado por outras configurações
-async function promessa(vetor, paragrafo, paramSpan = undefined){
+async function promessa(vetor, paragrafo, paramSpan = undefined, tempo = 30){
     let c = 0;
     const span = paramSpan ?? window.document.createElement("span");
     paragrafo.appendChild(span);
@@ -38,7 +38,7 @@ async function promessa(vetor, paragrafo, paramSpan = undefined){
                 clearInterval(interval);
                 resolve("Terminado a Promise da Tabuada");
             }
-        }, 30);
+        }, tempo);
     })
 }
 
@@ -99,8 +99,7 @@ function verificarBotaoResponder(){
 }
 
 async function respostaIAOperadores(paragrafo, opcoes, contador){
-    let vetor = [];
-    vetor = opcoes[contador].split(vetor);
+    const vetor = opcoes[contador].split("");
     return promessa(vetor, paragrafo);
 }
 
@@ -125,7 +124,7 @@ async function iniciarRespostaIAOperadores(paragrafo, opcoes, contador){
 async function chamarRespostaIAOperadores(posicao){
     verificarRespostas[posicao] = true;
     let contador = 0;
-    let opcoes = ["[1] Multiplicação (x)", "[2] Subtração (-)", "[3] Divisão (/)", "[4] Adição (+)"];
+    let opcoes = ["[1] Multiplicação (x)", "[2] Subtração (-)", "[3] Divisão (\u{00F7})", "[4] Adição (+)"];
     const vetor = (IAOperador[Number(Math.floor(Math.random() * IAOperador.length))].split(""));
     vetor.push("\u{1F914}");
     const mensagemIA = window.document.createElement("div");
@@ -139,28 +138,50 @@ async function chamarRespostaIAOperadores(posicao){
     iniciarRespostaIAOperadores(paragrafo, opcoes, contador);
 }
 
+function verificarTextoOperador(respostaOperador){
+    let texto = "";
+
+    switch (respostaOperador){
+        case 1:
+            texto = "multiplicar";
+            break;
+        case 2:
+            texto = "subtrair";
+            break;
+        case 3:
+            texto = "dividir";
+            break;
+        case 4:
+            texto = "somar";
+            break;
+    }
+
+    return texto;
+}
+
 //Esta é a Função principal da Tabuada que faz o cálculo geral e insere os valores no corpo da mensagem
 function tabuada(paragrafo, numero, inicio, operador){
     let vetor = [];
 
     switch (operador){
         case 1:
-            vetor = `${numero} x ${inicio} = ${(numero * inicio).toLocaleString("pt-AO")} \u{2714}`.split(vetor);
+            vetor = `${numero} x ${inicio} = ${(numero * inicio).toLocaleString("pt-AO")} \u{2714}`.split("");
             break;
 
         case 2:
-            vetor = `${numero} - ${inicio} = ${(numero - inicio).toLocaleString("pt-AO")} \u{2714}`.split(vetor);
+            vetor = `${numero} - ${inicio} = ${(numero - inicio).toLocaleString("pt-AO")} \u{2714}`.split("");
             break;
 
         case 3:
-            vetor = `${numero} \u{00F7} ${inicio} = ${(numero / inicio).toLocaleString("pt-AO", {maximumFractionDigits: 6})} \u{2714}`.split(vetor);
+            vetor = `${numero} \u{00F7} ${inicio} = ${(numero / inicio).toLocaleString("pt-AO", {maximumFractionDigits: 6})} \u{2714}`.split("");
             break;
 
         case 4:
-            vetor = `${numero} + ${inicio} = ${Number(numero + inicio).toLocaleString("pt-AO")} \u{2714}`.split(vetor);
+            vetor = `${numero} + ${inicio} = ${Number(numero + inicio).toLocaleString("pt-AO")} \u{2714}`.split("");
             break;
     }
-    return promessa(vetor, paragrafo);
+
+    return promessa(vetor, paragrafo, undefined, 15);
 }
 
 //Esta é a função que muda os valores da posição do vetor de respostas
@@ -228,9 +249,8 @@ function ativarBotaoResposta(){
 
 //Esta é a Função que cria o corpo da mensagem da Tabuada
 async function chamarTabuada(resultados, ordem){
-    let vetor = [];
     let texto = `Ok, Tá legal! Vou fazer uma Tabuada de ${resultados.numero}, começando o cálculo em ${resultados.inicio} e terminando em ${resultados.fim}. \u{2705}`;
-    vetor = texto.split(vetor);
+    const vetor = texto.split("");
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     mensagemIA.setAttribute("id", "ultima-msg-IA");
@@ -266,6 +286,7 @@ botaoResponder.addEventListener("click", function(event){
     desativarMensagemComeco();
     desativarBotaoResposta();
     respostaInterval = true;
+
     try{
         inputRespostas.value = (inputRespostas.value).trim();
 
@@ -308,10 +329,12 @@ botaoResponder.addEventListener("click", function(event){
             }
 
             valoresInformados.operador = Number(inputRespostas.value);
-            respostaIACerta("Por onde desejas que eu comece?", 2);
+            let textoOperador = verificarTextoOperador(valoresInformados.operador);                
+            respostaIACerta((IAComecar[Number(Math.floor(Math.random() * IAComecar.length))] + textoOperador + "?"), 2);
 
         }else if(verificarRespostas[3] === false){
-            respostaUsuario((usuarioComecar[Number(Math.floor(Math.random() * usuarioComecar.length))] + inputRespostas.value));
+            let textoOperador = verificarTextoOperador(valoresInformados.operador);
+            respostaUsuario((usuarioComecar[Number(Math.floor(Math.random() * usuarioComecar.length))] + textoOperador + " apartir de " + inputRespostas.value));
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
                 throw new Error(`Não é possível começar apartir do valor (${inputRespostas.value}). Por favor, informe um valor válido.`);
@@ -322,10 +345,11 @@ botaoResponder.addEventListener("click", function(event){
             }
 
             valoresInformados.inicio = Number(inputRespostas.value);
-            respostaIACerta("Por onde desejas que eu termine?", 3);
+            respostaIACerta((IATerminar[Number(Math.floor(Math.random() * IATerminar.length))] + textoOperador + "?"), 3);
 
         }else if(verificarRespostas[4] === false){
-            respostaUsuario((usuarioTerminar[Number(Math.floor(Math.random() * usuarioTerminar.length))] + inputRespostas.value))
+            let textoOperador = verificarTextoOperador(valoresInformados.operador);
+            respostaUsuario((usuarioTerminar[Number(Math.floor(Math.random() * usuarioTerminar.length))] + textoOperador + " em " + inputRespostas.value))
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
                 throw new Error(`Não é possível terminar no valor (${inputRespostas.value}). Por favor, informe um valor que sejá válido pra terminar.`);
@@ -339,8 +363,8 @@ botaoResponder.addEventListener("click", function(event){
 
             valoresInformados.fim = Number(inputRespostas.value);
 
-            if(Math.abs((valoresInformados.inicio - valoresInformados.fim)) > 500){
-                throw new Error("Desculpe, mas é que a diferença entre o primeiro valor e o último valor da Tabuada não pode ser maior que 500. Digite um valor que não ultrapassa essa diferença.");
+            if(Math.abs((valoresInformados.inicio - valoresInformados.fim)) > 100){
+                throw new Error("Desculpe, mas é que a diferença entre o primeiro valor e o último valor da Tabuada não pode ser maior que 100. Digite um valor que não ultrapassa essa diferença.");
             }
 
             let ordem = verificarOrdem(valoresInformados.inicio, valoresInformados.fim);

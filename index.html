@@ -20,7 +20,7 @@
     <header>
         <menu>
             <img src="icons/abrirMenu.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu">
-            <p>SmallChat</p>
+            <p><img src="icons/logo-512.png" alt="Logo do Sistema"> <span>SmallChat</span></p>
         </menu>
 
         <div id="caixa-navegacao"></div>
@@ -58,7 +58,9 @@
             </div>
 
             <div id="alterar-nome">
-                <input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil"> <button id="alterar-nome">Alterar</button>
+                <input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil" maxlength="20">
+                <button id="alterar-nome" disabled>Alterar</button>
+                <span id="msg-erro-nome-perfil">Mensagem de erro</span>
             </div>
 
             <p class="texto">O teu nome fica disponível apenas no teu próprio dispositivo e o SmallChat usa-o para ter uma interação real com você.</p>
@@ -106,7 +108,7 @@
                 <h2>O que é?</h2>
                 <p class="texto">SmallChat é um sistema desenvolvido para facilitar a resolução dos operadores matemáticos de Multiplicação, Subtração, Divisão e Adição em forma de uma Tabuada escolar, de uma jeito educacional, fácil e agradável. Foi projetada pra ser usada por qualquer pessoa ou mesmo nas intituições educacionais, auxiliando para uma resolução rápida dos números.</p>
                 <p class="texto">O SmallChat não entende mensagens de textos, por isso foi embutido o sistema de conversão de mensagens de números inteiros para mensagens reais, dando ao usuário uma experiência de interatividade agradável, fácil e com a eficácia nas resoluções.</p>
-                <p class="texto">É uma aplicação distribuída em versões web e em versões móveis apartir da versão web. Qualquer pessoa pode utilizar em qualqer dispositivo.</p>
+                <p class="texto">É uma aplicação web que brevemente estará disponível também como uma aplicação mobile, dando ao usuário a escolha de poder usá-lo no modo online ou offline. Qualquer pessoa poderá utilizá-lo em qualqer dispositivo.</p>
             </div>
             
             <div id="sobre-utilizar">
@@ -114,14 +116,14 @@
                 <ul>
                     <li>Todas as perguntas do SmallChat devem ser respondidas somente com números inteiros, mensagens de textos não são entendidas.</li>
                     <li>O primeiro número a ser resolvido deve ser diferente com o último número.</li>
-                    <li>A diferença entre o primeiro número a ser resolvido com o último número não pode ser maior que 500.</li>
+                    <li>A diferença entre o primeiro número a ser resolvido com o último número não pode ser maior que 100.</li>
                     <li>Números acima de 9999 não são permitidos por questões de prática e de organização.</li>
                 </ul>
             </div>
             
             <div id="sobre-problema">
                 <h2>Ocorreu um problema</h2>
-                <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo. Isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
+                <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo, isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
                 <div id="caixa-relatar">
                 <textarea name="texto-relatar" id="texto-relatar" placeholder="Descreva o que aconteceu"></textarea> <button id="botao-enviar">Enviar</button>
                 </div>

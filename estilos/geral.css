@@ -78,8 +78,16 @@ header > menu > img{
 }
 
 header > menu > p{
+    align-items: center;
     color: white;
+    column-gap: 8px;
+    display: flex;
     font-size: 14px;
+
+    img{
+        border-radius: 50%;
+        width: 30px;
+    }
 }
 
 header  > nav > div{
@@ -126,7 +134,7 @@ main > section#interface-chat > #section-mensagens{
         p{
             margin-bottom: 8px;
             text-align: start;
-            width: 80%;
+            padding-right: 10px;
 
             span{
                 display: block;
@@ -252,7 +260,7 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
         border-radius: 10px;
         font-size: 18px;
         font-weight: normal;
-        margin: 10px 0px 0px 0px;
+        margin: 10px 0px 20px 0px;
         padding: 16px 4px;
         text-align: center;
     }
@@ -276,7 +284,7 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
 }
 
 main > section#interface-usuario{
-    /* display: flex; */
+    display: flex;
     flex-flow: column nowrap;
 
     div#imagem{
@@ -293,16 +301,25 @@ main > section#interface-usuario{
 
     div#alterar-nome{
         align-items: center;
-        column-gap: 8px;
-        display: flex;
-        flex-flow: row wrap;
+        column-gap: 10px;
+        display: grid;
         justify-content: center;
         margin-bottom: 20px;
         padding: 20px 6px;
 
+        input{
+            grid-column: 1;
+        }
+
         button{
             cursor: auto;
+            grid-column: 2;
             opacity: 0.5;
+        }
+
+        span{
+            font-size: 13px;
+            grid-column: 1;
         }
     }
 }
