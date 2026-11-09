@@ -117,6 +117,10 @@ function desativarBotao(botao){
 
 //Configuração para alterar o Nome do Perfil do Usuário
 nomeUsuario.addEventListener("input", function(event){
+    if(msgErroNomePerfil.style.display === "inline-block"){
+        msgErroNomePerfil.style.display = "none";
+    }
+
     if(nomeUsuario.value.length < 1){
         desativarBotao(botaoAlterarNome);
     }else{
@@ -124,17 +128,40 @@ nomeUsuario.addEventListener("input", function(event){
     }
 });
 
+function mudarMensagemErro(cor, texto){
+    if(cor === "green"){
+        nomePerfil.innerHTML = nomeUsuario.value;
+        nomeUsuario.value = "";
+        desativarBotao(botaoAlterarNome);
+        setTimeout(() =>{
+            msgErroNomePerfil.style.display = "none";
+        },2000);
+    }
+
+    msgErroNomePerfil.style.display = "inline-block";
+    msgErroNomePerfil.innerHTML = texto;
+    msgErroNomePerfil.style.backgroundColor = cor;
+}
+
 botaoAlterarNome.addEventListener("click", function(){
     try{
-        if(nomeUsuario.value.length < 1){
-            msgErroNomePerfil.innerHTML = "O Nome do Perfil não pode estar vazio.";
-        }else if(/^[A-Z][a-z]{2,}(?:[0-9]{1,3}|[a-z]+)$/gu.test(nomeUsuario.value) === false){
-            msgErroNomePerfil.innerHTML = "Nome inválido.";
+        nomeUsuario.value = (nomeUsuario.value).trim();
+
+        if(nomeUsuario.value === nomePerfil.innerHTML){
+            mudarMensagemErro("red", "Este nome já existe.");
+        }else if(nomeUsuario.value.length < 1 || nomeUsuario.value.length > 20){
+            mudarMensagemErro("red", "Apenas é permitido 3 à 20 caracteres.");
+        }else if(/^\p{Lu}\p{Ll}{2,}(\p{Ll}{2,}|\d{1,3})?$/u.test(nomeUsuario.value)){
+            mudarMensagemErro("green", "Nome alterado com sucesso.");
+        }else if(/^\p{Lu}\p{Ll}{2,}\s\p{Lu}\p{Ll}{2,}$/u.test(nomeUsuario.value)){
+            mudarMensagemErro("green", "Nome alterado com sucesso.");
+        }else if(/^\p{Ll}/u.test(nomeUsuario.value) || /^[0-9]/.test(nomeUsuario.value)){
+            mudarMensagemErro("red", `Deve começar com letra maiúscula.`);
         }else{
-            nomePerfil.innerHTML = nomeUsuario.value;
-            msgErroNomePerfil.innerHTML = "Nome alterado com sucesso.";
+            mudarMensagemErro("red", "Nome inválido.");
         }
     }catch(erro){
-
+        console.error(erro.message)
+        msgErroNomePerfil.innerHTML = `Erro: ${erro.message}`;
     }
 });

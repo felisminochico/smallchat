@@ -284,7 +284,7 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
 }
 
 main > section#interface-usuario{
-    display: flex;
+    /* display: flex; */
     flex-flow: column nowrap;
 
     div#imagem{
@@ -318,8 +318,11 @@ main > section#interface-usuario{
         }
 
         span{
+            border-radius: 5px;
+            display: none;
             font-size: 13px;
             grid-column: 1;
+            padding: 0px 2px;
         }
     }
 }
@@ -373,6 +376,16 @@ main > section#interface-sobre{
             flex-flow: column nowrap;
             gap: 8px;
             padding: 10px;
+
+            ol{
+                display: flex;
+                flex-flow: column nowrap;
+                gap: 8px;
+
+                li{
+                    text-indent: 10px;
+                }
+            }
 
             li{
                 font-size: 14px;
