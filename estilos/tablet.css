@@ -109,9 +109,9 @@ main > section#interface-sobre{
     }
 }
 
-main > div#caixa-dev, div#caixa-enviar{
+main > div#caixa-contacto{
 
-    div#janela-dev, div#janela-enviar{
+    div#janela-contacto{
         width: 330px;
     }
 }

@@ -25,7 +25,7 @@
         }
     }
 
-    main div#janela-enviar, div#janela-dev{
+    main div#janela-contacto{
         width: 290px;
     }
 }
@@ -59,9 +59,9 @@
         }
     }
 
-    main > div#caixa-dev, div#caixa-enviar{
+    main > div#caixa-contacto{
 
-        div#janela-dev, div#janela-enviar{
+        div#janela-contacto{
             width: 330px;
         }
 }
@@ -137,9 +137,9 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     }
 }
 
-main > div#caixa-dev, div#caixa-enviar{
+main > div#caixa-contacto{
 
-    div#janela-dev, div#janela-enviar{
+    div#janela-contacto{
 
         h2{
             font-size: 15px;

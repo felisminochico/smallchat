@@ -22,6 +22,19 @@ main > section{
     }
 }
 
+main > section.interface > h1{
+    margin: 10px auto 20px auto;
+    width: 80%;
+}
+
+main > section.interface > div{
+    width: 80%;
+}
+
+main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+    align-items: center;
+}
+
 main > section#interface-tema{
 
     div#opcoes-tema{
@@ -35,9 +48,9 @@ main > section#interface-tema{
     }
 }
 
-main > div#caixa-dev, div#caixa-enviar{
+main > div#caixa-contacto{
 
-    div#janela-dev, div#janela-enviar{
+    div#janela-contacto{
         width: 390px;
     }
 }

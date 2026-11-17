@@ -63,8 +63,10 @@
                 <span id="msg-erro-nome-perfil">Mensagem de erro</span>
             </div>
 
-            <p class="texto">O teu nome fica disponível apenas no teu próprio dispositivo e o SmallChat usa-o para ter uma interação real com você.</p>
-            <p class="texto">Podes alterar o teu Nome do Perfil a qualquer momento.</p>
+            <div>
+                <p class="texto">O teu nome fica disponível apenas no teu próprio dispositivo e o SmallChat usa-o para ter uma interação real com você.</p>
+                <p class="texto">Podes alterar o teu Nome do Perfil a qualquer momento.</p>
+            </div>
         </section>
 
         <section id="interface-tema" class="interface">
@@ -98,7 +100,10 @@
                     <button>Usar</button>
                 </div>
             </div>
-            <p class="texto">Escolha um Tema que se adequará na preferência da tua visibilidade no momento.</p>
+            
+            <div>
+                <p class="texto">Escolha um Tema que se adequará na preferência da tua visibilidade no momento.</p>
+            </div>
         </section>
 
         <section id="interface-sobre" class="interface">
@@ -130,38 +135,31 @@
             <div id="sobre-problema">
                 <h2>Ocorreu um problema</h2>
                 <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo, isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
-                <div id="caixa-relatar">
-                <textarea name="texto-relatar" id="texto-relatar" placeholder="Descreva o que aconteceu"></textarea> <button id="botao-enviar">Enviar</button>
-                </div>
+                <!-- <textarea name="texto-relatar" id="texto-relatar" placeholder="Descreva o que aconteceu"></textarea> -->
+                <button id="botao-enviar" onclick="mostrarJanela('Por onde desejas relatar o problema?')">Relatar</button>
+            </div>
+
+            <div id="sobre-feedback">
+                <h2>FeedBack</h2>
+                <p class="texto">Dê a tua colaboração, diga-nos o que pode ser melhorado ou modificado no sistema. Contribua para a construção de um aplicativo educativo melhor e eficiente.</p>
+                <button onclick="mostrarJanela('Por onde desejas contribuir?')">Colaborar</button>
             </div>
             
             <div id="sobre-dev">
                 <h2>Acerca do Desenvolvedor</h2>
                 <p class="texto">Desenvolvido por <strong>Felismino Chico</strong>, um especialista em desenvolvimento de sistemas web modernos que possam resolver problemas ou facilitar a vida de um usuário.</p>
-                <button id="botao-contactar-dev">Contactar</button>
+                <button id="botao-contactar-dev" onclick="mostrarJanela('Por onde desejas contactá-lo?')">Contactar</button>
             </div>
         </section>
 
-        <div id="caixa-dev">
-            <div id="janela-dev">
-                <h2>Como desejas contactá-lo?</h2>
+        <div id="caixa-contacto">
+            <div id="janela-contacto">
+                <h2 id="titulo-janela">Como desejas contactá-lo?</h2>
                 <div>
                     <p><img src="imagens/facebook.png" alt=""> <a>Facebook</a></p>
                     <p><img src="imagens/whatsapp.png" alt=""> <a>WhatsApp</a></p>
-                    <p><img src="imagens/github.png" alt=""> <a>LinkedIn</a></p>
-                    <p><img src="icons/logo-512.png" alt=""> <a>Gmail</a></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="caixa-enviar">
-            <div id="janela-enviar">
-                <h2>Onde desejas enviar o problema?</h2>
-                <div>
-                    <p><img src="./imagens/facebook.png" alt=""> <a>Facebook</a></p>
-                    <p><img src="./imagens/whatsapp.png" alt=""> <a>WhatsApp</a></p>
-                    <p><img src="./imagens/github.png" alt=""> <a>LinkedIn</a></p>
-                    <p><img src="icons/logo-512.png" alt=""> <a>Gmail</a></p>
+                    <p><img src="imagens/linkedin.png" alt=""> <a>LinkedIn</a></p>
+                    <p><img src="imagens/gmail.png" alt=""> <a>Gmail</a></p>
                 </div>
             </div>
         </div>

@@ -5,10 +5,9 @@ const navegacoes = window.document.querySelectorAll("nav#navegacao div.navegador
 const interfaces = window.document.querySelectorAll("main section.interface");
 const botaoContactarDev = window.document.querySelector("button#botao-contactar-dev");
 const botaoEnviar = window.document.querySelector("button#botao-enviar");
-const caixaDev = window.document.querySelector("div#caixa-dev");
-const janelaDev = window.document.querySelector("div#janela-dev");
-const caixaEnviar = window.document.querySelector("div#caixa-enviar");
-const janelaEnviar = window.document.querySelector("div#janela-enviar");
+const caixaContacto = window.document.querySelector("div#caixa-contacto");
+const janelaContacto = window.document.querySelector("div#janela-contacto");
+const tituloJanela = window.document.querySelector("h2#titulo-janela");
 const nomePerfil = window.document.querySelector("p#nome-perfil");
 const nomeUsuario = window.document.querySelector("input#nome-usuario");
 const botaoAlterarNome = window.document.querySelector("button#alterar-nome");
@@ -72,36 +71,24 @@ function mostrarInterface(navegador, indice){
 navegacoes.forEach(function(navegador, indice, navegacoes){
     navegador.addEventListener("click", function(event){
         fecharMenuSmartPhone();
-        caixaDev.style.display = "none";
-        caixaEnviar.style.display = "none";
+        caixaContacto.style.display = "none";
         mostrarInterface(navegador, indice);
         event.stopImmediatePropagation();
     });
 });
 
-botaoContactarDev.addEventListener("click", function(){
-    caixaDev.style.display = "flex";
-})
+caixaContacto.addEventListener("click", function(){
+    caixaContacto.style.display = "none";
+});
 
-caixaDev.addEventListener("click", function(){
-    caixaDev.style.display = "none";
-})
-
-janelaDev.addEventListener("click", function(event){
+janelaContacto.addEventListener("click", function(event){
     event.stopImmediatePropagation();
-})
+});
 
-botaoEnviar.addEventListener("click", function(){
-    caixaEnviar.style.display = "flex";
-})
-
-caixaEnviar.addEventListener("click", function(){
-    caixaEnviar.style.display = "none";
-})
-
-janelaEnviar.addEventListener("click", function(event){
-    event.stopImmediatePropagation();
-})
+function mostrarJanela(textoTitulo = "Título da janela"){
+    tituloJanela.innerHTML = textoTitulo;
+    caixaContacto.style.display = "flex";
+}
 
 function ativarBotao(botao){
     botao.disabled = false;

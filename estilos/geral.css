@@ -268,7 +268,7 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     h2{
         font-size: 16px;
         font-weight: normal;
-        padding: 20px 4px 8px 4px;
+        padding: 10px 4px;
     }
 
     p.texto{
@@ -362,6 +362,10 @@ main > section#interface-sobre{
     /* display: flex; */
     flex-flow: column nowrap;
 
+    div{
+        margin-top: 20px;
+    }
+
     div#sobre-definicao{
         padding: 0px 0px;
     }
@@ -395,17 +399,6 @@ main > section#interface-sobre{
         }
     }
 
-    div#caixa-relatar{
-        align-items: center;
-        display: flex;
-        gap: 8px;
-        padding: 8px 2px 14px 2px;
-
-        textarea{
-            height: 50px;
-        }
-    }
-
     div#sobre-dev{
         display: flex;
         flex-flow: column nowrap;
@@ -414,16 +407,16 @@ main > section#interface-sobre{
             align-self: flex-end;
             background-color: var(--cor3);
             padding: 14px 0px;
-            width: 140px;
         }
     }
 
     button{
         cursor: pointer;
+        width: 140px;
     }
 }
 
-main > div#caixa-dev, div#caixa-enviar{
+main > div#caixa-contacto{
     align-items: center;
     background-color: rgba(0, 0, 0, 0.795);
     display: none;
@@ -436,7 +429,7 @@ main > div#caixa-dev, div#caixa-enviar{
     top: 0px;
     width: 100%;
 
-    div#janela-dev, div#janela-enviar{
+    div#janela-contacto{
         background-color: white;
         border-radius: 10px;
         /* width: 300px; */
@@ -463,7 +456,6 @@ main > div#caixa-dev, div#caixa-enviar{
                 gap: 2px 8px;
 
                 img{
-                    border-radius: 50%;
                     width: 30px;
                 }
 
