@@ -5,10 +5,10 @@ body{
 }
 
 main > section#interface-chat > section#section-mensagens{
-    margin: auto;
-    width: 80%;
     height: calc(100vh - 110px);
+    /* margin: auto; */
     padding: 20px 10px;
+    width: 800px;
 }
 
 main > section{
@@ -24,11 +24,11 @@ main > section{
 
 main > section.interface > h1{
     margin: 10px auto 20px auto;
-    width: 80%;
+    width: 800px;
 }
 
 main > section.interface > div{
-    width: 80%;
+    width: 800px;
 }
 
 main > section#interface-usuario, section#interface-tema, section#interface-sobre{

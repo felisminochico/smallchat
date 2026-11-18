@@ -12,7 +12,12 @@ const nomePerfil = window.document.querySelector("p#nome-perfil");
 const nomeUsuario = window.document.querySelector("input#nome-usuario");
 const botaoAlterarNome = window.document.querySelector("button#alterar-nome");
 const msgErroNomePerfil = window.document.querySelector("span#msg-erro-nome-perfil");
+const nomePrincipalUsuario = window.document.querySelector("strong#nome-principal-usuario");
 let interfaceAberta = 0;
+
+//Atribuição automática do nome principal do usuário, se já definido
+nomePrincipalUsuario.innerHTML = localStorage.getItem("nome") ?? "Caro Visitante";
+nomePerfil.innerHTML = localStorage.getItem("nome") ?? "Nome do Perfil";
 
 //Eventos do DOM e funções
 function fecharMenuSmartPhone(){
@@ -70,7 +75,7 @@ function mostrarInterface(navegador, indice){
 
 navegacoes.forEach(function(navegador, indice, navegacoes){
     navegador.addEventListener("click", function(event){
-        fecharMenuSmartPhone();
+        // fecharMenuSmartPhone();
         caixaContacto.style.display = "none";
         mostrarInterface(navegador, indice);
         event.stopImmediatePropagation();
@@ -117,7 +122,9 @@ nomeUsuario.addEventListener("input", function(event){
 
 function mudarMensagemErro(cor, texto){
     if(cor === "green"){
-        nomePerfil.innerHTML = nomeUsuario.value;
+        localStorage.setItem("nome", nomeUsuario.value);
+        nomePrincipalUsuario.innerHTML = localStorage.getItem("nome");
+        nomePerfil.innerHTML = localStorage.getItem("nome");
         nomeUsuario.value = "";
         desativarBotao(botaoAlterarNome);
         setTimeout(() =>{

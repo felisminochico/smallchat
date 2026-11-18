@@ -15,7 +15,18 @@ main > section{
     }
 }
 
+main > section#interface-chat > section#section-mensagens{
+    margin: auto;
+    padding: 10px 10px;
+    width: 700px;
+}
+
+main > section.interface > h1, main > section.interface > div{
+    width: 94%;
+}
+
 main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+    align-items: center;
     padding: 20px 22px 20px 22px;
 }
 

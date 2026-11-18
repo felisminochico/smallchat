@@ -68,7 +68,9 @@
 }
 
 header{
-    background-image: linear-gradient(to right, var(--cor1), var(--cor3));
+    /* background-image: linear-gradient(to right, var(--cor1), var(--cor3)); */
+    background-color: var(--bg-sidebar);
+    background-image: none;
     height: 50px;
 }
 
@@ -95,7 +97,8 @@ header > div#caixa-navegacao{
 }
 
 header > nav{
-    background-image: linear-gradient(to top, var(--cor3), var(--cor1));
+    /* background-image: linear-gradient(to top, var(--cor3), var(--cor1)); */
+    background-color: var(--bg-sidebar);
     height: 100vh;
     left: -400px;
     overflow-y: auto;

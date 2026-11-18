@@ -13,11 +13,11 @@ let respostaInterval = false;
 
 //Arrays de Mensagens
 const usuarioNumeroTabuada = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
-const usuarioOperador = ["Faça com o operador de ", "Faça a Tabuada de ", "Eu escolho o operador de "];
+const usuarioOperador = ["Faça com o operador de ", "Faça a Tabuada de com o operador", "Eu escolho o operador de "];
 const usuarioComecar = ["Quero que comeces a ", "Comece a ", "Desejo que comeces a "];
 const usuarioTerminar = ["Quero que termines de ", "Termine de ", "Desejo que termines de "];
 const IANumeroTabuada = ["Qual é a tabuada que desejas ver agora?", "Diga pra mim qual é a tabuada que farei pra você agora.", "Qual é a tabuada que queres que eu calcule agora?", "Vamos fazer qual tabuada agora?", "Qual é a tabuada que está na tua mente agora?"];
-const IAOperador = ["Qual dessas opções desejas?", "Escolha o operador da Tabuada!", "Me diz qual o operador."];
+const IAOperador = ["Qual dessas opções desejas pra fazer a tua tabuada?", "Escolha o operador da Tabuada que usarei pra resolver a Tabuada!", "Me diz qual o operador que queres que eu use na Tabuada."];
 const IAComecar = ["Por onde comecarei a ", "Qual é o numero que comecarei a ", "Por onde desejas que eu comece a ", "Me diga o número onde vou começar a "];
 const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que terminarei de ", "Por onde desejas que eu termine de ", "Me diga o número onde vou terminar de "];
 

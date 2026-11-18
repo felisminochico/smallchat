@@ -43,10 +43,23 @@
 }
 
 :root{
+    /*Cores do Modo Padrão*/
     --cor1: rgb(6, 6, 53);
     --cor2: rgb(79, 6, 148);
     --cor3: rgb(78, 44, 44);
     --cor4: rgb(44, 88, 33);
+
+    /*Cores do Modo Escuro*/
+    --bg-primary: rgb(88, 83, 83);
+    --bg-sidebar: rgb(29, 28, 28);
+    --bg-card: #1e1e1e;
+    --bg-input: #242424;
+    --border-color: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --primary-color: #3B82F6;
+
+    /*Cores do Mooo Claro*/
 }
 
 *{
@@ -61,15 +74,35 @@ html, body{
 }
 
 header{
-    background-image: linear-gradient(to top, var(--cor3), var(--cor1));
+    /* background-image: linear-gradient(to top, var(--cor3), var(--cor1)); */
+    background-color: var(--bg-sidebar);
     position: sticky;
     top: 0px;
     z-index: 50;
 }
 
 header > nav{
+    border-right: 1px solid white;
     display: flex;
     flex-direction: column;
+    height: 100%;
+    position: relative;
+    /* justify-content: space-between; */
+}
+
+header > nav > div#div-novo-chat{
+    bottom: 14px;
+    left: 8px;
+    position: absolute;
+
+    button{
+        background-color: rgb(226, 216, 216);
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        padding: 10.5px 6px;
+        width: 130px;
+    }
 }
 
 header > menu > img{
@@ -115,12 +148,14 @@ header > nav > div:hover{
 }
 
 main{
+    background-color: var(--bg-primary);
     height: calc(100vh - 50px);
     overflow: hidden;
     position: relative;
 }
 
 main > section#interface-chat > #section-mensagens{
+    color: white;
     font-size: 14px;
     overflow: auto;
     padding: 10px 12px;
@@ -160,9 +195,10 @@ main > section#interface-chat > #section-mensagens{
         justify-content: end;
 
         p{
-            background-color: rgb(79, 6, 148, 0.8);
+            /* background-color: rgb(79, 6, 148, 0.8); */
+            background-color: rgb(58, 57, 57);
             border-radius: 10px 0px 10px 10px;
-            color: white;    
+            color: white;
             padding: 10px 6px;
         }
     }
@@ -202,17 +238,23 @@ main > section#interface-chat > #section-mensagens{
 
 main > section#interface-chat > #section-respostas{
     align-items: center;
-    background-color: rgb(6, 6, 53, 0.34);
+    /* background-color: rgb(6, 6, 53, 0.34); */
+    background-color: rgb(29, 28, 28);
+    border-top: 1px solid white;
     column-gap: 8px;
     display: flex;
     height: 70px;
     justify-content: center;
 
     input{
-        box-shadow: 4px 4px 6px 2px var(--cor2);
+        background-color: rgb(226, 216, 216);
+        outline: 1px solid white;
+        /* box-shadow: 4px 4px 6px 2px var(--cor2); */
     }
 
     button{
+        background-color: rgb(216, 216, 216);
+        color: black;
         cursor: auto;
         opacity: 0.5;
     }
