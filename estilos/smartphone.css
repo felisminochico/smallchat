@@ -68,15 +68,16 @@
 }
 
 header{
-    /* background-image: linear-gradient(to right, var(--cor1), var(--cor3)); */
-    background-color: var(--bg-sidebar);
-    background-image: none;
+    background-image: linear-gradient(to right, var(--cor1), var(--cor3));
+    /* background-color: var(--bg-primary-claro); */
+    /* background-image: none; */
     height: 50px;
 }
 
 
 header > menu{
     align-items: center;
+    border-bottom: 1px solid var(--cor1);
     display: flex;
     height: 100%;
     justify-content: space-between;
@@ -97,8 +98,10 @@ header > div#caixa-navegacao{
 }
 
 header > nav{
-    /* background-image: linear-gradient(to top, var(--cor3), var(--cor1)); */
-    background-color: var(--bg-sidebar);
+    background-image: linear-gradient(to top, var(--cor3), var(--cor1));
+    /* background-color: var(--bg-sidebar); */
+    /* background-color: var(--bg-primary-claro); */
+    border-right: 1px solid var(--cor2);
     height: 100vh;
     left: -400px;
     overflow-y: auto;
@@ -112,7 +115,7 @@ header > nav::-webkit-scrollbar, main > section#interface-usuario::-webkit-scrol
 }
 
 main > section#interface-chat > #section-mensagens{
-    height: calc(100vh - 140px);
+    height: calc(100vh - 120px);
 
     div#first-msg-IA{
 
@@ -166,16 +169,6 @@ main > section#interface-usuario{
 
         img{
             width: 140px;
-        }
-    }
-}
-
-main > section#interface-sobre{
-
-    div#caixa-relatar{
-
-        textarea{
-            width: 210px;
         }
     }
 }

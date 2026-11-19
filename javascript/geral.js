@@ -1,6 +1,6 @@
 const iconMenu = window.document.querySelector("#icon-menu");
 const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
-const navegacao = window.document.querySelector("#navegacao");
+const navegacao = window.document.querySelector("nav#navegacao");
 const navegacoes = window.document.querySelectorAll("nav#navegacao div.navegador");
 const interfaces = window.document.querySelectorAll("main section.interface");
 const botaoContactarDev = window.document.querySelector("button#botao-contactar-dev");
@@ -30,8 +30,10 @@ function fecharMenuSmartPhone(){
 }
 
 window.addEventListener("resize", function(){
-    if(window.document.body.offsetWidth > 700){
-        fecharMenuSmartPhone();
+    if(window.document.body.offsetWidth > 700.1){
+        caixaNavegacao.style.animation = "caixaNavegacao 0.1s forwards";
+        caixaNavegacao.style.animationDirection = "reverse";
+        navegacao.style.animation = "fecharMenu 0.1s forwards";
     }
 });
 
@@ -75,7 +77,7 @@ function mostrarInterface(navegador, indice){
 
 navegacoes.forEach(function(navegador, indice, navegacoes){
     navegador.addEventListener("click", function(event){
-        // fecharMenuSmartPhone();
+        fecharMenuSmartPhone();
         caixaContacto.style.display = "none";
         mostrarInterface(navegador, indice);
         event.stopImmediatePropagation();

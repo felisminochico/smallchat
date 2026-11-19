@@ -5,8 +5,6 @@ body{
 }
 
 main > section#interface-chat > section#section-mensagens{
-    height: calc(100vh - 110px);
-    /* margin: auto; */
     padding: 20px 10px;
     width: 800px;
 }
