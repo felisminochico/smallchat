@@ -55,7 +55,7 @@
 
     /*Cores do Mooo Claro*/
     --bg-primary-claro: rgb(219, 215, 215);
-    --fundo-msg-claro: rgb(172, 170, 170);
+    --fundo-msg-claro: rgb(209, 206, 206);
 }
 
 *{
@@ -373,6 +373,7 @@ main > section#interface-tema{
     gap: 20px;
 
     div#opcoes-tema{
+        align-items: center;
         display: flex;
         flex-wrap: wrap;
         gap: 30px;

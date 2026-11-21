@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabuada Inteligente</title>
+    <title>SmallChat</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="estilos/geral.css" type="text/css" media="all">
@@ -17,20 +17,20 @@
     <link rel="stylesheet" href="estilos/impressora.css" media="print">
 </head>
 <body>
-    <header>
-        <menu>
+    <header class="tema-cor-secundario">
+        <menu class="tema-cor-secundario">
             <img src="icons/abrirMenu.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu">
-            <p><img src="icons/logo-512.png" alt="Logo do Sistema"> <span>SmallChat</span></p>
+            <p><img src="icons/logo-512.png" alt="Logo do Sistema"> <span class="texto-tema">SmallChat</span></p>
         </menu>
 
         <div id="caixa-navegacao"></div>
 
-        <nav id="navegacao">    
+        <nav id="navegacao" class="tema-cor-secundario">    
             <div>
-                <div id="caixa-imagem-link-1" class="navegador"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-tabuada-ia"> <span>Tabuada IA</span></div>
-                <div id="caixa-imagem-link-2" class="navegador"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span>Usuário</span></div>
-                <div id="caixa-imagem-link-3" class="navegador"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span>Tema</span></div>
-                <div id="caixa-imagem-link-4" class="navegador"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span>Sobre</span></div>
+                <div id="caixa-imagem-link-1" class="navegador"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-smallchat"> <span class="texto-tema">Tabuada IA</span></div>
+                <div id="caixa-imagem-link-2" class="navegador"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span class="texto-tema">Usuário</span></div>
+                <div id="caixa-imagem-link-3" class="navegador"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span class="texto-tema">Tema</span></div>
+                <div id="caixa-imagem-link-4" class="navegador"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span class="texto-tema">Sobre</span></div>
             </div>
             
             <button id="botao-novo-chat">Novo Chat</button>
@@ -48,7 +48,7 @@
                     </div>
                 </div>
             </section>
-            <section id="section-respostas">
+            <section id="section-respostas" class="tema-cor-secundario">
                     <input type="text" name="numero" id="numero" maxlength="6"> <button id="botao-responder" disabled>Responder</button>
             </section>
         </section>
@@ -57,13 +57,13 @@
             <h1>Perfil do Usuário</h1>
 
             <div id="imagem">
-                <img src="./icons/light-user.png" alt="Ícon de Usuário">
-                <p id="nome-perfil">Nome do Perfil</p>
+                <img src="./icons/light-user.png" alt="Ícon de Usuário" id="imagem-usuario">
+                <p id="nome-perfil" class="texto-tema">Nome do Perfil</p>
             </div>
 
             <div id="alterar-nome">
                 <input type="text" name="nome-usuario" id="nome-usuario" placeholder="Nome para o teu perfil" maxlength="20">
-                <button id="alterar-nome" disabled>Alterar</button>
+                <button id="alterar-nome" disabled class="botao-tema">Alterar</button>
                 <span id="msg-erro-nome-perfil">Mensagem de erro</span>
             </div>
 
@@ -77,31 +77,31 @@
             <h1>Cor do Sistema</h1>
             <div id="opcoes-tema">
                 <div id="opcao-escura">
-                    <span>Escuro</span>
+                    <span class="texto-tema">Escuro</span>
                     <picture>
                         <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-dark.JPG" type="image/jpg">
                         <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-dark.JPG" type="image/jpg">
-                        <img src="imagens/tabuada--tablet.JPG" alt="image/jpg">
+                        <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
-                    <button>Usar</button>
+                    <button class="botao-tema">Usar</button>
                 </div>
                 <div id="opcao-clara">
-                    <span>Claro</span>
+                    <span class="texto-tema">Claro</span>
                     <picture>
                         <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-claro.JPG" type="image/jpg">
                         <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-claro.JPG" type="image/jpg">
-                        <img src="imagens/tabuada--tablet.JPG" alt="image/jpg">
+                        <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
-                    <button>Usar</button>
+                    <button class="botao-tema">Usar</button>
                 </div>
                 <div id="opcao-padrao">
-                    <span>Padrão</span>
+                    <span class="texto-tema">Padrão</span>
                     <picture>
                         <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-padrao.JPG" type="image/jpg">
                         <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-padrao.JPG" type="image/jpg">
-                        <img src="imagens/tabuada--tablet.JPG" alt="image/jpg">
+                        <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
-                    <button>Usar</button>
+                    <button class="botao-tema">Usar</button>
                 </div>
             </div>
             
@@ -117,12 +117,12 @@
                 <h2>O que é?</h2>
                 <p class="texto">SmallChat é um sistema desenvolvido para facilitar a resolução dos operadores matemáticos de Multiplicação, Subtração, Divisão e Adição em forma de uma Tabuada escolar, de uma jeito educacional, fácil e agradável. Foi projetada pra ser usada por qualquer pessoa ou mesmo nas intituições educacionais, auxiliando para uma resolução rápida dos números.</p>
                 <p class="texto">O SmallChat não entende mensagens de textos, por isso foi embutido o sistema de conversão de mensagens de números inteiros para mensagens reais, dando ao usuário uma experiência de interatividade agradável, fácil e com a eficácia nas resoluções.</p>
-                <p class="texto">É uma aplicação web que brevemente estará disponível também como uma aplicação mobile, dando ao usuário a escolha de poder usá-lo no modo online ou offline. Qualquer pessoa poderá utilizá-lo em qualqer dispositivo.</p>
+                <p class="texto">É uma aplicação web que brevemente estará disponível também como uma aplicação mobile, dando ao usuário a escolha de poder usá-lo no modo online ou offline. Qualquer pessoa poderá utilizá-lo em qualquer dispositivo.</p>
             </div>
             
             <div id="sobre-utilizar">
                 <h2>Como utilizar?</h2>
-                <ul>
+                <ul class="texto">
                     <li>Todas as perguntas do SmallChat devem ser respondidas somente com números inteiros, mensagens de textos não são entendidas.</li>
                     <li>O primeiro número a ser resolvido deve ser diferente com o último número.</li>
                     <li>A diferença entre o primeiro número a ser resolvido com o último número não pode ser maior que 100.</li>
@@ -140,19 +140,19 @@
                 <h2>Ocorreu um problema</h2>
                 <p class="texto">Relate o que aconteceu dentro do Sistema durante o uso do mesmo, isso nos ajudará a corrigir e a melhorar o seu funcionamento.</p>
                 <!-- <textarea name="texto-relatar" id="texto-relatar" placeholder="Descreva o que aconteceu"></textarea> -->
-                <button id="botao-enviar" onclick="mostrarJanela('Por onde desejas relatar o problema?')">Relatar</button>
+                <button id="botao-enviar" onclick="mostrarJanela('Por onde desejas relatar o problema?')" class="botao-tema">Relatar</button>
             </div>
 
             <div id="sobre-feedback">
                 <h2>FeedBack</h2>
                 <p class="texto">Dê a tua colaboração, diga-nos o que pode ser melhorado ou modificado no sistema. Contribua para a construção de um aplicativo educativo melhor e eficiente.</p>
-                <button onclick="mostrarJanela('Por onde desejas contribuir?')">Colaborar</button>
+                <button onclick="mostrarJanela('Por onde desejas contribuir?')" class="botao-tema">Colaborar</button>
             </div>
             
             <div id="sobre-dev">
                 <h2>Acerca do Desenvolvedor</h2>
                 <p class="texto">Desenvolvido por <strong>Felismino Chico</strong>, um especialista em desenvolvimento de sistemas web modernos que possam resolver problemas ou facilitar a vida de um usuário.</p>
-                <button id="botao-contactar-dev" onclick="mostrarJanela('Por onde desejas contactá-lo?')">Contactar</button>
+                <button id="botao-contactar-dev" onclick="mostrarJanela('Por onde desejas contactá-lo?')" class="botao-tema">Contactar</button>
             </div>
         </section>
 

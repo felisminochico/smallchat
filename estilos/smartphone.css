@@ -143,6 +143,13 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     }
 }
 
+main > section#interface-tema div{
+
+    img, source{
+        height: 240px;
+    }
+}
+
 main > div#caixa-contacto{
 
     div#janela-contacto{

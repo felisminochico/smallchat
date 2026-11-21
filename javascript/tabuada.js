@@ -3,7 +3,6 @@ const mensagemComeco = window.document.querySelector("p#mensagem-comeco");
 const sectionMensagens = window.document.querySelector("section#section-mensagens");
 const mensagemIA = window.document.querySelector("div.mensagem-IA");
 const firstMessage = window.document.querySelector("div#first-msg-IA");
-const sectionRespostas = window.document.querySelector("section#section-respostas");
 const inputRespostas = window.document.querySelector("input#numero");
 const botaoResponder = window.document.querySelector("button#botao-responder");
 const verificarRespostas = [null, false, false, false, false];
