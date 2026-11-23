@@ -163,9 +163,10 @@ main > section#interface-chat > #section-mensagens{
     div.mensagem-IA{
 
         p{
+            /* color: white; */
             margin-bottom: 8px;
-            text-align: start;
             padding-right: 10px;
+            text-align: start;
 
             span{
                 display: block;
@@ -194,7 +195,6 @@ main > section#interface-chat > #section-mensagens{
             background-color: rgb(79, 6, 148, 0.8);
             /* background-color: var(--bg-primary-claro); */
             border-radius: 10px 0px 10px 10px;
-            color: white;
             padding: 10px 6px;
         }
     }
@@ -314,7 +314,7 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
         /* background-image: linear-gradient(to right, rgba(6, 6, 53, 0.904), rgba(78, 44, 44, 0.904)); */
         /* background-color: rgba(6, 6, 53, 0.815); */
         /* background-color: rgba(8, 8, 8, 0.74); */
-        background-color: rgb(39, 38, 38);
+        background-color: rgb(60, 58, 58);
         border-radius: 6px;
         font-size: 14px;
         line-height: 1.7em;

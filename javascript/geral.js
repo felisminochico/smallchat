@@ -5,7 +5,7 @@ const elementosCorSecundario = window.document.querySelectorAll(".tema-cor-secun
 const paragrafos = window.document.querySelectorAll(".texto");
 const titulos = window.document.querySelectorAll(".interface h1");
 const subTitulos = window.document.querySelectorAll(".interface h2");
-const botoesInterface = window.document.querySelectorAll(".interface button.botao-tema");
+const botoesInterface = window.document.querySelectorAll(".interface button");
 const inputsTema = window.document.querySelectorAll(".interface input");
 const imagemUsuario = window.document.querySelector("img#imagem-usuario");
 const textoTema = window.document.querySelectorAll(".texto-tema");
@@ -28,71 +28,104 @@ const msgErroNomePerfil = window.document.querySelector("span#msg-erro-nome-perf
 const nomePrincipalUsuario = window.document.querySelector("strong#nome-principal-usuario");
 let interfaceAberta = 0;
 
+//Variáveis de cores do Sistema
+let corAbsoluta;
+let corPrimaria;
+let corSecundaria;
+let corLetras;
+let fundoTitulos;
+let fundoBotoes;
+let fundoInputs;
+
 //Atribuição automática do nome principal do usuário, se já definido
 nomePrincipalUsuario.innerHTML = localStorage.getItem("nome") ?? "Caro Visitante";
 nomePerfil.innerHTML = localStorage.getItem("nome") ?? "Nome do Perfil";
 
-function mudarTemaSistema(){
-    if(localStorage.getItem("temaSistema") == "white"){
-        for(let c = 0; c < elementosCorSecundario.length; c++){
-            elementosCorSecundario[c].style.backgroundImage = "none";
-            elementosCorSecundario[c].style.backgroundColor = "rgb(220, 215, 215)";
-        }
+function mudarTemaSistema(corAbsoluta, corPrimaria, corSecundaria, corLetras, fundoTitulos, fundoBotoes, fundoInputs){
+    for(let c = 0; c < elementosCorSecundario.length; c++){
+        elementosCorSecundario[c].style.backgroundImage = "none";
+        elementosCorSecundario[c].style.backgroundColor = corPrimaria;
+        elementosCorSecundario[c].style.borderColor = corLetras;
+    }
 
-        navegacoes.forEach(function(valor, chave, navegador){
-            valor.addEventListener("mousemove", () =>{
-                valor.style.backgroundColor = "rgb(190, 180, 180)"
-            });
+    navegacoes.forEach(function(valor, chave, navegador){
+        valor.addEventListener("mouseenter", () =>{
+            valor.style.backgroundColor = corSecundaria
+        });
+
+        valor.addEventListener("mouseleave", () =>{
+            valor.style.backgroundColor = corPrimaria;
         })
+    })
 
-        for(let c = 0; c < interfaces.length; c++){
-            interfaces[c].style.backgroundColor = "white";
-        }
+    for(let c = 0; c < interfaces.length; c++){
+        interfaces[c].style.backgroundColor = corAbsoluta;
+    }
 
-        for(let c = 0; c < paragrafos.length; c++){
-            paragrafos[c].style.backgroundColor = "rgb(210, 205, 205)";
-            paragrafos[c].style.color = "black";
-        }
+    for(let c = 0; c < paragrafos.length; c++){
+        paragrafos[c].style.backgroundColor = corSecundaria;
+        paragrafos[c].style.color = corLetras;
+    }
 
-        for(let c = 0; c < titulos.length; c++){
-            titulos[c].style.backgroundColor = "transparent";
-            titulos[c].style.color = "black";
-        }
+    for(let c = 0; c < titulos.length; c++){
+        titulos[c].style.backgroundColor = fundoTitulos;
+        titulos[c].style.color = corLetras;
+    }
 
-        for(let c = 0; c < subTitulos.length; c++){
-            subTitulos[c].style.color = "black";
-        }
+    for(let c = 0; c < subTitulos.length; c++){
+        subTitulos[c].style.color = corLetras;
+    }
 
-        for(let c = 0; c < botoesInterface.length; c++){
-            botoesInterface[c].style.backgroundColor = "rgb(45, 38, 38)";
-        }
+    for(let c = 0; c < botoesInterface.length; c++){
+        botoesInterface[c].style.backgroundColor = fundoBotoes;
+        botoesInterface[c].style.color = corAbsoluta;
+    }
 
-        for(let c = 0; c < textoTema.length; c++){
-            textoTema[c].style.color = "black";
-        }
+    for(let c = 0; c < textoTema.length; c++){
+        textoTema[c].style.color = corLetras;
+    }
 
-        for(let c = 0; c < inputsTema.length; c++){
-            inputsTema[c].style.boxShadow = "none";
-            inputsTema[c].style.outline = "2px solid black";
-        }
-        inputsTema[0].style.outlineColor = "rgb(79, 6, 148)";
+    for(let c = 0; c < inputsTema.length; c++){
+        inputsTema[c].style.backgroundColor = fundoInputs;
+        inputsTema[c].style.boxShadow = "none";
+        inputsTema[c].style.outline = `2px solid ${corLetras}`;
+    }
+    // inputsTema[0].style.backgroundColor = corAbsoluta;
 
-        for(let c = 0; c < mensagensUsuario.length; c++){
-            mensagensUsuario[c].style.backgroundColor = "rgb(210, 205, 205)";
-            mensagensUsuario[c].style.color = "black";
-        }
+    for(let c = 0; c < mensagensUsuario.length; c++){
+        mensagensUsuario[c].style.backgroundColor = corSecundaria;
+        mensagensUsuario[c].style.color = corLetras;
+    }
 
+    for(let c = 0; c < navegacoes.length; c++){
+        navegacoes[c].style.borderColor = corLetras;
+    }
+}
+
+if(localStorage.getItem("temaSistema") !== null){
+    if(localStorage.getItem("temaSistema") == "white"){
+        corAbsoluta = "white";
+        corPrimaria = "rgb(240, 235, 235)";
+        corSecundaria = "rgb(200, 190, 190)";
+        corLetras = "black";
+        fundoTitulos = "transparent";
+        fundoBotoes = "rgb(45, 38, 38)";
         iconesMenu[0].src = "icons/dark-star.png";
         iconesMenu[1].src = "icons/dark-user.png";
         iconesMenu[2].src = "icons/dark-sun.png";
         iconesMenu[3].src = "icons/dark-about.png";
         imagemUsuario.src = "icons/dark-user.png";
         iconMenu.src = "icons/cardapio.png";
+    }else if(localStorage.getItem("temaSistema") == "black"){
+        corAbsoluta = "rgb(25, 25, 25)";
+        corPrimaria = "rgb(35, 30, 30)";
+        corSecundaria = "rgb(70, 60, 60)";
+        corLetras = "white";
+        fundoTitulos = "transparent";
+        fundoBotoes = "rgb(240, 240, 240)";
+        fundoInputs = "white";
     }
-}
-
-if(localStorage.getItem("temaSistema") !== null){
-    mudarTemaSistema()
+    mudarTemaSistema(corAbsoluta, corPrimaria, corSecundaria, corLetras, fundoTitulos, fundoBotoes, fundoInputs);
 }else{
     console.log("Tema indefinido.");
 }
@@ -239,5 +272,3 @@ botaoAlterarNome.addEventListener("click", function(){
         msgErroNomePerfil.innerHTML = `Erro: ${erro.message}`;
     }
 });
-
-console.log(mensagensUsuario)
