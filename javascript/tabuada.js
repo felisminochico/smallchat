@@ -23,8 +23,6 @@ const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que ter
 
 //Inicializando a mensagem de começo da Tabuada
 mensagemComeco.innerHTML = IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}";
-mudarCorMensagensComeco(mensagemComeco);
-mudarCorMensagensComeco(paragrafoNomeUsuario);
 
 //Esta é a Função que retorna um determinado texto que será escrito e esperado por outras configurações
 async function promessa(vetor, paragrafo, paramSpan = undefined, tempo = 30){
@@ -55,33 +53,12 @@ function verificarRespostaInterval(){
     }
 }
 
-function mudarCorMensagensComeco(msg){
-    if(localStorage.getItem("temaSistema") == "white"){
-        msg.style.color = "black";
-    }else if(localStorage.getItem("temaSistema") == "black"){
-        msg.style.color = "white";
-    }else{
-
-    }
-}
-
-function mudarCorRespostas(paragrafo){
-    if(localStorage.getItem("temaSistema") == "white"){
-        paragrafo.style.backgroundColor = "rgb(210, 205, 205)";
-        paragrafo.style.color = "black";
-    }else if(localStorage.getItem("temaSistema") == "black"){
-        paragrafo.style.backgroundColor = "rgb(70, 60, 60)";
-        paragrafo.style.color = "white";
-    }
-}
-
 //Verificação das Respostas do Usuário junto com o da IA
 function respostaUsuario(textoUsuario){
     const mensagemUsuario = window.document.createElement("div");
     mensagemUsuario.setAttribute("class", "mensagem-usuario");
     const paragrafo = window.document.createElement("p");
     paragrafo.innerHTML = textoUsuario;
-    mudarCorRespostas(paragrafo);
     mensagemUsuario.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemUsuario);
 }
@@ -90,7 +67,6 @@ async function respostaIA(textoIA){
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
-    mudarCorMensagensComeco(paragrafo);
     mensagemIA.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
     const vetor = textoIA.split("");
@@ -154,7 +130,6 @@ async function chamarRespostaIAOperadores(posicao){
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
     const paragrafo = window.document.createElement("p");
-    mudarCorMensagensComeco(paragrafo);
     mensagemIA.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
 
@@ -280,7 +255,6 @@ async function chamarTabuada(resultados, ordem){
     mensagemIA.setAttribute("class", "mensagem-IA");
     mensagemIA.setAttribute("id", "ultima-msg-IA");
     const paragrafo = window.document.createElement("p");
-    mudarCorMensagensComeco(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
     mensagemIA.appendChild(paragrafo);
     const span = window.document.createElement("span");

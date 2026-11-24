@@ -50,12 +50,15 @@
     --cor4: rgb(44, 88, 33);
 
     /*Cores do Modo Escuro*/
-    --bg-primary: rgb(88, 83, 83);
-    --bg-sidebar: rgb(29, 28, 28);
+    --cor-white-1: rgb(240, 235, 235);
+    --cor-white-2: rgb(200, 190, 190);
+    --cor-white-3: rgb(45, 38, 38);
 
     /*Cores do Mooo Claro*/
-    --bg-primary-claro: rgb(219, 215, 215);
-    --fundo-msg-claro: rgb(209, 206, 206);
+    --cor-black-1: rgb(25, 25, 25);
+    --cor-black-2: rgb(35, 30, 30);
+    --cor-black-3: rgb(70, 60, 60);
+    --cor-black-4: rgb(240, 240, 240);
 }
 
 *{
@@ -193,7 +196,7 @@ main > section#interface-chat > #section-mensagens{
 
         p{
             background-color: rgb(79, 6, 148, 0.8);
-            /* background-color: var(--bg-primary-claro); */
+            color: white;
             border-radius: 10px 0px 10px 10px;
             padding: 10px 6px;
         }
@@ -235,7 +238,6 @@ main > section#interface-chat > #section-mensagens{
 main > section#interface-chat > #section-respostas{
     align-items: center;
     background-color: rgb(6, 6, 53, 0.34);
-    /* background-color: var(--bg-primary-claro); */
     border-top: 1px solid var(--cor1);
     column-gap: 8px;
     display: flex;
@@ -519,6 +521,180 @@ main > div#caixa-contacto{
         }
     }
 }
+
+/* Configuração do Modo Escuro do Sistema */
+body.dark{
+
+    header, header > nav{
+        background-color: var(--cor-black-2);
+        background-image: none;
+        border-color: white
+    }
+
+    header > nav > div > div{
+        border-color: white;
+    }
+
+    header > nav > div > div:hover{
+        background-color: var(--cor-black-3);
+    }
+
+    main section.interface{
+
+        button{
+            background-color: var(--cor-black-4);
+            color: black;
+        }
+
+        input{
+            box-shadow: none;
+            outline-color: var(--cor-black-4);
+        }
+    }
+
+    main > section#interface-chat{
+        background-color: var(--cor-black-1);
+        color: white;
+    }
+
+    main > section#interface-chat > #section-mensagens{
+
+        div.mensagem-usuario{
+
+            p{
+                background-color: var(--cor-black-3);
+            }
+        }
+    }
+
+    main > section#interface-chat > #section-respostas{
+        background-color: var(--cor-black-2);
+        border-color: white;
+
+        input{
+            background-color: var(--cor-black-4);
+            box-shadow: none;
+        }
+    }
+
+    main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+        background-color: var(--cor-black-1);
+
+        h1{
+            background-color: var(--cor-black-1);
+        }
+
+        p.texto{
+            background-color: var(--cor-black-3);
+        }
+    }
+
+    main > section#interface-sobre{
+
+        div#sobre-utilizar{
+            ul{
+                background-color: var(--cor-black-3);
+            }
+        }
+
+        div#sobre-dev{
+
+            button{
+                background-color: var(--cor-black-4);
+                color: black;
+            }
+        }
+    }
+}
+
+body.white{
+
+    header, header > nav{
+        background-color: var(--cor-white-1);
+        background-image: none;
+        border-color: black;
+    }
+
+    header > menu > p{
+        color: black;
+    }
+
+    header > nav > div > div{
+        border-color: black;
+        color: black;
+    }
+
+    header > nav > div > div:hover{
+        background-color: var(--cor-white-2);
+    }
+
+    main > section#interface-chat > #section-mensagens{
+
+        div.mensagem-usuario{
+
+            p{
+                background-color: var(--cor-white-2);
+                color: black;
+            }
+        }
+    }
+
+    main > section#interface-chat > #section-respostas{
+        background-color: var(--cor-white-1);
+
+        input{
+            background-color: white;
+            box-shadow: none;
+            outline: 2px solid var(--cor-white-3);
+        }
+    }
+
+    main section.interface{
+
+        button{
+            background-color: var(--cor-white-3);
+            color: white;
+        }
+
+        input{
+            box-shadow: none;
+            outline: 2px solid var(--cor-white-3);
+        }
+    }
+
+    main > section#interface-usuario, section#interface-tema, section#interface-sobre{
+        background-color: white;
+
+        h1, h2{
+            background-color: white;
+            color: black;
+        }
+
+        p.texto{
+            background-color: var(--cor-white-2);
+            color: black;
+        }
+    }
+
+    main > section#interface-sobre{
+
+        div#sobre-utilizar{
+            ul{
+                background-color: var(--cor-white-2);
+                color: black;
+            }
+        }
+
+        div#sobre-dev{
+
+            button{
+                background-color: var(--cor-white-3);
+                color: white;
+            }
+        }
+    }
+}
+
 /* footer{
     align-content: center;
     background-image: linear-gradient(to left, var(--cor1), var(--cor3));
