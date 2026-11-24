@@ -13,7 +13,7 @@ let respostaInterval = false;
 
 //Arrays de Mensagens
 const usuarioNumeroTabuada = ["Quero que faças pra mim a tabuada de ", "Eu desejo que faças a tabuada de ", "Quero ver a tabuada de ", "Me mostre a tabuada de "];
-const usuarioOperador = ["Faça com o operador de ", "Faça a Tabuada de com o operador", "Eu escolho o operador de "];
+const usuarioOperador = ["Faça com o operador de ", "Faça a Tabuada com o operador de ", "Eu escolho o operador de "];
 const usuarioComecar = ["Quero que comeces a ", "Comece a ", "Desejo que comeces a "];
 const usuarioTerminar = ["Quero que termines de ", "Termine de ", "Desejo que termines de "];
 const IANumeroTabuada = ["Qual é a tabuada que desejas ver agora?", "Diga pra mim qual é a tabuada que farei pra você agora.", "Qual é a tabuada que queres que eu calcule agora?", "Vamos fazer qual tabuada agora?", "Qual é a tabuada que está na tua mente agora?"];

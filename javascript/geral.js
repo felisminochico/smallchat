@@ -1,3 +1,4 @@
+localStorage.clear();
 const header = window.document.getElementsByTagName("header")[0];
 const menu = window.document.getElementsByTagName("menu")[0];
 const sectionRespostas = window.document.querySelector("section#section-respostas");
@@ -29,51 +30,67 @@ const nomePrincipalUsuario = window.document.querySelector("strong#nome-principa
 let interfaceAberta = 0;
 
 //Variáveis de cores do Sistema
-let corAbsoluta;
-let corPrimaria;
-let corSecundaria;
-let corLetras;
-let fundoTitulos;
+let fundoHeader;
+let fundoHeaderGradient;
+let fundoNavHeaderGradient;
+let fundoNavHeader;
+let fundoTabuada;
+let corLetraIA;
+let fundoInterface;
+let blurInterfaces;
 let fundoBotoes;
+let fundoTitulos;
 let fundoInputs;
+let fundoParagrafos;
+let corLetraGeral;
+// let corAbsoluta;
+// let corPrimaria;
+// let corSecundaria;
+// let corLetras;
+// let fundoTitulos;
+// let fundoBotoes;
+// let fundoInputs;
 
 //Atribuição automática do nome principal do usuário, se já definido
 nomePrincipalUsuario.innerHTML = localStorage.getItem("nome") ?? "Caro Visitante";
 nomePerfil.innerHTML = localStorage.getItem("nome") ?? "Nome do Perfil";
 
-function mudarTemaSistema(corAbsoluta, corPrimaria, corSecundaria, corLetras, fundoTitulos, fundoBotoes, fundoInputs){
+function mudarTemaSistema(fundoHeader, fundoHeaderGradient, fundoNavHeaderGradient, corLetraIA, corLetraGeral, fundoTitulos, fundoBotoes, fundoInputs, sombraInputs, fundoInterface, fundoParagrafos, fundoTabuada){
+    header.style.backgroundImage = fundoHeaderGradient;
+    navegacao.style.backgroundImage = fundoNavHeaderGradient;
+
     for(let c = 0; c < elementosCorSecundario.length; c++){
-        elementosCorSecundario[c].style.backgroundImage = "none";
-        elementosCorSecundario[c].style.backgroundColor = corPrimaria;
+        elementosCorSecundario[c].style.backgroundColor = fundoHeader;
         elementosCorSecundario[c].style.borderColor = corLetras;
     }
 
     navegacoes.forEach(function(valor, chave, navegador){
         valor.addEventListener("mouseenter", () =>{
-            valor.style.backgroundColor = corSecundaria
+            valor.style.backgroundColor = fundoBotoes
         });
 
         valor.addEventListener("mouseleave", () =>{
-            valor.style.backgroundColor = corPrimaria;
+            valor.style.backgroundColor = fundoHeader;
         })
     })
 
-    for(let c = 0; c < interfaces.length; c++){
-        interfaces[c].style.backgroundColor = corAbsoluta;
+    interfaces[0].style.backgroundColor = fundoTabuada;
+    for(let c = 1; c < interfaces.length; c++){
+        interfaces[c].style.backgroundColor = fundoInterface;
     }
 
     for(let c = 0; c < paragrafos.length; c++){
-        paragrafos[c].style.backgroundColor = corSecundaria;
-        paragrafos[c].style.color = corLetras;
+        paragrafos[c].style.backgroundColor = fundoParagrafos;
+        paragrafos[c].style.color = corLetraGeral;
     }
 
     for(let c = 0; c < titulos.length; c++){
         titulos[c].style.backgroundColor = fundoTitulos;
-        titulos[c].style.color = corLetras;
+        titulos[c].style.color = corLetraGeral;
     }
 
     for(let c = 0; c < subTitulos.length; c++){
-        subTitulos[c].style.color = corLetras;
+        subTitulos[c].style.color = corLetraGeral;
     }
 
     for(let c = 0; c < botoesInterface.length; c++){
@@ -87,13 +104,13 @@ function mudarTemaSistema(corAbsoluta, corPrimaria, corSecundaria, corLetras, fu
 
     for(let c = 0; c < inputsTema.length; c++){
         inputsTema[c].style.backgroundColor = fundoInputs;
-        inputsTema[c].style.boxShadow = "none";
+        inputsTema[c].style.boxShadow = sombraInputs;
         inputsTema[c].style.outline = `2px solid ${corLetras}`;
     }
     // inputsTema[0].style.backgroundColor = corAbsoluta;
 
     for(let c = 0; c < mensagensUsuario.length; c++){
-        mensagensUsuario[c].style.backgroundColor = corSecundaria;
+        mensagensUsuario[c].style.backgroundColor = fundoBotoes;
         mensagensUsuario[c].style.color = corLetras;
     }
 
@@ -124,8 +141,21 @@ if(localStorage.getItem("temaSistema") !== null){
         fundoTitulos = "transparent";
         fundoBotoes = "rgb(240, 240, 240)";
         fundoInputs = "white";
+    }else if(localStorage.getItem("temaSistema") == "default"){
+        fundoHeader = "none";
+        fundoHeaderGradient = "linear-gradient(to right, var(--cor1), var(--cor3))";
+        fundoNavHeaderGradient = "linear-gradient(to top, var(--cor3), var(--cor1))";
+        fundoTabuada = "white";
+        corLetraIA = "black";
+        corLetraGeral = "white"
+        fundoInterface = "rgba(6, 6, 53, 0.562)";
+        sombraInputs = "10px";
+        fundoBotoes = "rgb(79, 6, 148)";
+        fundoTitulos = "rgb(6, 6, 53)";
+        fundoInputs = "white";
+        fundoParagrafos = "29, 28, 28";
     }
-    mudarTemaSistema(corAbsoluta, corPrimaria, corSecundaria, corLetras, fundoTitulos, fundoBotoes, fundoInputs);
+    mudarTemaSistema(fundoHeader, fundoHeaderGradient, fundoNavHeaderGradient, corLetraIA, corLetraGeral, fundoTitulos, fundoBotoes, fundoInputs, sombraInputs, fundoInterface, fundoParagrafos, fundoTabuada);
 }else{
     console.log("Tema indefinido.");
 }
