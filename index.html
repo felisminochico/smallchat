@@ -16,10 +16,11 @@
     <link rel="stylesheet" href="estilos/device-min-1800px.css" type="text/css" media="screen and (min-width: 1800px)">
     <link rel="stylesheet" href="estilos/impressora.css" media="print">
 </head>
-<body>
+<body class="default">
     <header>
         <menu>
-            <img src="icons/abrirMenu.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu">
+            <img src="icons/abrirMenu.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu" onclick="abrirMenu()">
+            <img src="icons/cardapio.png" alt="Ícon de Abrir Menu de Opções" id="icon-menu-dark" onclick="abrirMenu()">
             <p><img src="icons/logo-512.png" alt="Logo do Sistema"> <span class="texto-tema">SmallChat</span></p>
         </menu>
 
@@ -27,10 +28,26 @@
 
         <nav id="navegacao">    
             <div>
-                <div id="caixa-imagem-link-1" class="navegador"><img src="icons/light-star.png" alt="ícon de Estrela" id="icon-smallchat"> <span class="texto-tema">Tabuada IA</span></div>
-                <div id="caixa-imagem-link-2" class="navegador"><img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario"> <span class="texto-tema">Usuário</span></div>
-                <div id="caixa-imagem-link-3" class="navegador"><img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol"> <span class="texto-tema">Tema</span></div>
-                <div id="caixa-imagem-link-4" class="navegador"><img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua"> <span class="texto-tema">Sobre</span></div>
+                <div id="caixa-imagem-link-1" class="navegador">
+                    <img src="icons/light-star.png" alt="ícon de Estrela" id="icon-smallchat" class="icon-white">
+                    <img src="icons/dark-star.png" alt="ícon de Estrela" id="icon-smallchat" class="icon-dark">
+                    <span class="texto-tema">Tabuada IA</span>
+                </div>
+                <div id="caixa-imagem-link-2" class="navegador">
+                    <img src="icons/light-user.png" alt="Ícon de Usuário" id="icon-usuario" class="icon-white">
+                    <img src="icons/dark-user.png" alt="Ícon de Usuário" id="icon-usuario" class="icon-dark">
+                    <span class="texto-tema">Usuário</span>
+                </div>
+                <div id="caixa-imagem-link-3" class="navegador">
+                    <img src="icons/light-sun.png" alt="ícon de Sol" id="icon-sol" class="icon-white">
+                    <img src="icons/dark-sun.png" alt="ícon de Sol" id="icon-sol" class="icon-dark">
+                    <span class="texto-tema">Tema</span>
+                </div>
+                <div id="caixa-imagem-link-4" class="navegador">
+                    <img src="icons/light-about.png" alt="Ícon de Sobre" id="icon-lua" class="icon-white">
+                    <img src="icons/dark-about.png" alt="Ícon de Sobre" id="icon-lua" class="icon-dark">
+                    <span class="texto-tema">Sobre</span>
+                </div>
             </div>
             
             <button id="botao-novo-chat">Novo Chat</button>
@@ -83,25 +100,25 @@
                         <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-dark.JPG" type="image/jpg">
                         <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
-                    <button class="botao-tema">Usar</button>
+                    <button onclick="mudarTemaSistema('dark')">Usar</button>
                 </div>
                 <div id="opcao-clara">
-                    <span class="texto-tema">Claro</span>
+                    <span>Claro</span>
                     <picture>
                         <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-claro.JPG" type="image/jpg">
                         <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-claro.JPG" type="image/jpg">
                         <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
-                    <button class="botao-tema">Usar</button>
+                    <button onclick="mudarTemaSistema('white')">Usar</button>
                 </div>
                 <div id="opcao-padrao">
-                    <span class="texto-tema">Padrão</span>
+                    <span>Padrão</span>
                     <picture>
                         <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-padrao.JPG" type="image/jpg">
                         <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-padrao.JPG" type="image/jpg">
                         <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
-                    <button class="botao-tema">Usar</button>
+                    <button onclick="mudarTemaSistema('default')">Usar</button>
                 </div>
             </div>
             

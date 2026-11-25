@@ -108,3 +108,19 @@ main > div#caixa-contacto{
         width: 330px;
     }
 }
+
+body.white{
+    header > menu > img#icon-menu-dark, header > nav .icon-white{
+        display: none;
+    }
+
+    header > nav .icon-dark{
+        display: inline-block;
+    }
+}
+
+body.dark{
+    header > nav .icon-dark{
+        display: none;
+    }
+}

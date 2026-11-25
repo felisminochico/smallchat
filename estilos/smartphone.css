@@ -177,3 +177,19 @@ main > section#interface-usuario{
         }
     }
 }
+
+body.white{
+    header > nav .icon-white{
+        display: none;
+    }
+
+    header > nav .icon-dark{
+        display: inline-block;
+    }
+}
+
+body.dark{
+    header > nav .icon-dark{
+        display: none;
+    }
+}

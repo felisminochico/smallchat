@@ -92,6 +92,15 @@ header > menu > img{
     width: 25px;
 }
 
+header > menu > img#icon-menu-dark{
+    display: none;
+}
+
+
+header > nav .icon-dark{
+    display: none;
+}
+
 header > menu > p{
     align-items: center;
     color: white;
@@ -417,7 +426,7 @@ main > section#interface-sobre{
         padding-bottom: 10px;
 
         ul{
-            background-color: rgba(78, 44, 44, 0.911);
+            background-color: rgb(29, 28, 28);
             border-radius: 10px;
             display: flex;
             flex-flow: column nowrap;
@@ -531,6 +540,12 @@ body.dark{
         border-color: white
     }
 
+    body.dark{
+        header > nav .icon-dark{
+            display: none;
+        }
+    }
+
     header > nav > div > div{
         border-color: white;
     }
@@ -582,6 +597,7 @@ body.dark{
 
         h1{
             background-color: var(--cor-black-1);
+            margin-bottom: 0px;
         }
 
         p.texto{
@@ -613,6 +629,14 @@ body.white{
         background-color: var(--cor-white-1);
         background-image: none;
         border-color: black;
+    }
+
+    header > menu > img#icon-menu{
+        display: none;
+    }
+
+    header > menu > img#icon-menu-dark{
+        display: inline-block;
     }
 
     header > menu > p{
@@ -665,6 +689,10 @@ body.white{
     main > section#interface-usuario, section#interface-tema, section#interface-sobre{
         background-color: white;
 
+        h1{
+            margin-bottom: 0px;
+        }
+
         h1, h2{
             background-color: white;
             color: black;
@@ -672,6 +700,13 @@ body.white{
 
         p.texto{
             background-color: var(--cor-white-2);
+            color: black;
+        }
+    }
+
+    main > section#interface-tema{
+
+        span{
             color: black;
         }
     }

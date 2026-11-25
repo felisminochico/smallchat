@@ -1,5 +1,7 @@
+//Atualização automática do Tema do Sistema;
+window.document.body.classList = localStorage.getItem("temaSistema") ?? "default";
+
 const imagemUsuario = window.document.querySelector("img#imagem-usuario");
-const mensagensUsuario = window.document.querySelectorAll("div.mensagem-usuario p");
 const iconMenu = window.document.querySelector("#icon-menu");
 const iconesMenu = window.document.querySelectorAll("nav#navegacao img");
 const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
@@ -22,14 +24,15 @@ let interfaceAberta = 0;
 nomePrincipalUsuario.innerHTML = localStorage.getItem("nome") ?? "Caro Visitante";
 nomePerfil.innerHTML = localStorage.getItem("nome") ?? "Nome do Perfil";
 
-function mudarTemaSistema(){
-    
-}
-
-if(localStorage.getItem("temaSistema") !== null){
-    console.log("Tema definido.");
-}else{
-    console.log("Tema indefinido.");
+//Função que muda a cor do Tema do Sistema
+function mudarTemaSistema(tema){
+    if(window.document.body.classList.contains(tema)){
+        return;
+    }else{
+        window.document.body.classList = "";
+        window.document.body.classList.add(tema);
+        window.localStorage.setItem("temaSistema", tema);
+    }
 }
 
 //Eventos do DOM e funções
@@ -50,11 +53,12 @@ window.addEventListener("resize", function(){
     }
 });
 
-iconMenu.addEventListener("click", function(){
+//Função para abrir Menu Mobile
+function abrirMenu(){
     caixaNavegacao.style.display = "block";
     caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
     navegacao.style.animation = "abrirMenu 0.4s forwards";
-});
+}
 
 caixaNavegacao.addEventListener("click", function(event){
     fecharMenuSmartPhone();
@@ -64,6 +68,7 @@ navegacao.addEventListener("click", function(event){
     event.stopImmediatePropagation();
 });
 
+//Função que mostra as interfaces do Sistema
 function mostrarInterface(navegador, indice){
     try{
         if(Number(interfaceAberta && indice) >= 1 && Number(interfaceAberta && indice) < navegacoes.length){
