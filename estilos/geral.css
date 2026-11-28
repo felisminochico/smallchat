@@ -70,6 +70,7 @@
 
 html, body{
     height: 100vh;
+    overscroll-behavior: none;
     width: 100vw;
 }
 
@@ -345,6 +346,10 @@ main > section#interface-usuario{
             border-radius: 50%;
         }
 
+        img#imagem-usuario-dark{
+            display: none;
+        }
+
         p{
             color: white;
         }
@@ -518,6 +523,7 @@ main > div#caixa-contacto{
                     cursor: pointer;
                     font-size: 14px;
                     padding: 10px;
+                    text-decoration: none;
                     width: 100%;
                 }
 
@@ -602,6 +608,18 @@ body.dark{
 
         p.texto{
             background-color: var(--cor-black-3);
+        }
+    }
+
+    main > section#interface-usuario{
+        div#imagem{
+            img#imagem-usuario{
+                display: inline-block;
+            }
+
+            img#imagem-usuario-dark{
+                display: none;
+            }
         }
     }
 
@@ -701,6 +719,22 @@ body.white{
         p.texto{
             background-color: var(--cor-white-2);
             color: black;
+        }
+    }
+
+    main > section#interface-usuario{
+        div#imagem{
+            img#imagem-usuario{
+                display: none;
+            }
+
+            img#imagem-usuario-dark{
+                display: inline-block;
+            }
+
+            p{
+                color: black;
+            }
         }
     }
 

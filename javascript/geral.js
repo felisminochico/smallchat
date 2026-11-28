@@ -18,10 +18,11 @@ const nomeUsuario = window.document.querySelector("input#nome-usuario");
 const botaoAlterarNome = window.document.querySelector("button#alterar-nome");
 const msgErroNomePerfil = window.document.querySelector("span#msg-erro-nome-perfil");
 const nomePrincipalUsuario = window.document.querySelector("strong#nome-principal-usuario");
+const botaoNovoChat = window.document.querySelector("button#botao-novo-chat");
 let interfaceAberta = 0;
 
 //Atribuição automática do nome principal do usuário, se já definido
-nomePrincipalUsuario.innerHTML = localStorage.getItem("nome") ?? "Caro Visitante";
+nomePrincipalUsuario.innerHTML = localStorage.getItem("nome") ?? "Caro Usuário";
 nomePerfil.innerHTML = localStorage.getItem("nome") ?? "Nome do Perfil";
 
 //Função que muda a cor do Tema do Sistema
@@ -127,7 +128,7 @@ function desativarBotao(botao){
     botao.style.cursor = "auto";
 }
 
-//Configuração para alterar o Nome do Perfil do Usuário
+//Configuração para alterar o Nome do Perfil do Usuário na sua respectiva variavel
 nomeUsuario.addEventListener("input", function(event){
     if(msgErroNomePerfil.style.display === "inline-block"){
         msgErroNomePerfil.style.display = "none";
@@ -140,6 +141,7 @@ nomeUsuario.addEventListener("input", function(event){
     }
 });
 
+//Função para mudar o estado da Mensagem ao configurar o Nome do Perfil
 function mudarMensagemErro(cor, texto){
     if(cor === "green"){
         localStorage.setItem("nome", nomeUsuario.value);
@@ -157,6 +159,7 @@ function mudarMensagemErro(cor, texto){
     msgErroNomePerfil.style.backgroundColor = cor;
 }
 
+//Configuração para alterar o Nome do Perfil e verificar a sua validação.
 botaoAlterarNome.addEventListener("click", function(){
     try{
         nomeUsuario.value = (nomeUsuario.value).trim();
@@ -178,4 +181,9 @@ botaoAlterarNome.addEventListener("click", function(){
         console.error(erro.message)
         msgErroNomePerfil.innerHTML = `Erro: ${erro.message}`;
     }
+});
+
+//Configuração para um Novo Chat do Sistema
+botaoNovoChat.addEventListener("click", function(event){
+    window.location.reload();
 });

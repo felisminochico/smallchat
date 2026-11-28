@@ -18,7 +18,7 @@ const usuarioComecar = ["Quero que comeces a ", "Comece a ", "Desejo que comeces
 const usuarioTerminar = ["Quero que termines de ", "Termine de ", "Desejo que termines de "];
 const IANumeroTabuada = ["Qual é a tabuada que desejas ver agora?", "Diga pra mim qual é a tabuada que farei pra você agora.", "Qual é a tabuada que queres que eu calcule agora?", "Vamos fazer qual tabuada agora?", "Qual é a tabuada que está na tua mente agora?"];
 const IAOperador = ["Qual dessas opções desejas pra fazer a tua tabuada?", "Escolha o operador da Tabuada que usarei pra resolver a Tabuada!", "Me diz qual o operador que queres que eu use na Tabuada."];
-const IAComecar = ["Por onde comecarei a ", "Qual é o numero que comecarei a ", "Por onde desejas que eu comece a ", "Me diga o número onde vou começar a "];
+const IAComecar = ["Por onde comecarei a ", "Qual é o número que comecarei a ", "Por onde desejas que eu comece a ", "Me diga o número onde vou começar a "];
 const IATerminar = ["Por onde terminarei de ", "Qual é o último númro que terminarei de ", "Por onde desejas que eu termine de ", "Me diga o número onde vou terminar de "];
 
 //Inicializando a mensagem de começo da Tabuada
@@ -86,7 +86,7 @@ function respostaIACerta(textoIA, posicao){
 
 function respostaIAErro(textoIA){
     setTimeout(function(){
-        respostaIA(("\u{274c} " + textoIA + " \u{1F44D}"));
+        respostaIA(("\u{274c} " + textoIA + " \u{1F60E}"));
     }, 500);
 }
 
@@ -124,7 +124,7 @@ async function iniciarRespostaIAOperadores(paragrafo, opcoes, contador){
 async function chamarRespostaIAOperadores(posicao){
     verificarRespostas[posicao] = true;
     let contador = 0;
-    let opcoes = ["[1] Multiplicação (x)", "[2] Subtração (-)", "[3] Divisão (\u{00F7})", "[4] Adição (+)"];
+    let opcoes = ["1 para Multiplicação (x)", "2 para Subtração (-)", "3 para Divisão (\u{00F7})", "4 para Adição (+)"];
     const vetor = (IAOperador[Number(Math.floor(Math.random() * IAOperador.length))].split(""));
     vetor.push("\u{1F914}");
     const mensagemIA = window.document.createElement("div");
@@ -294,13 +294,13 @@ botaoResponder.addEventListener("click", function(event){
             respostaUsuario((usuarioNumeroTabuada[Number(Math.floor(Math.random() * usuarioNumeroTabuada.length))] + inputRespostas.value));
 
             if(/[^\d+]/g.test(inputRespostas.value) === true){
-                throw new Error(`Não é possível mostrar a Tabuada do valor (${inputRespostas.value}). Por favor digite um número que seja apenas inteiro.`);
+                throw new Error(`Não é possível mostrar a Tabuada do valor (${inputRespostas.value}), porque não é um número inteiro e positivo. Vamos lá, ${nomePrincipalUsuario.innerHTML}, tente de novo.`);
             }else if(/^[0]/.test(inputRespostas.value)){
-                throw new Error("Desculpe, mas é que não posso resolver a Tabuada de 0 por questões de prática e organização.");
+                throw new Error(`Desculpe, ${nomePrincipalUsuario.innerHTML}, mas é que não posso resolver a Tabuada de 0 por questões de prática e organização. Peço que digites um outro número, vamos lá.`);
             }else if(inputRespostas.value.length < 1){
-                throw new Error("Desculpe, mas é que não posso calcular uma Tabuada sem que digites o número da Tabuada que será mostrada pra você. Digite pelo menos um número.");
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, não tenho como saber qual é a Tabuada que desejas ver sem que digites o número da Tabuada. Vamos lá, digite pelo menos um número pra prosseguirmos com a Tabuada.`);
             }else if(inputRespostas.value > 9999){
-                throw new Error("Desculpe, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999.");   
+                throw new Error(`Desculpe, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999. Faça isso, ${nomePrincipalUsuario.innerHTML}!`);   
             }
 
             valoresInformados.numero = Number(inputRespostas.value);
@@ -313,9 +313,9 @@ botaoResponder.addEventListener("click", function(event){
 
             if(/^[1-4]$/.test(inputRespostas.value) === false){
                 respostaUsuario((usuarioOperador[Number(Math.floor(Math.random() * usuarioOperador.length))] + "Operador"));
-                throw new Error(`O valor (${inputRespostas.value}) não é válido para escolha de um Operador. Por favor, informe um número válido.`);
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, apenas existem 4 opções que fazem referência aos operadores disponíveis no Sistema. Escolha uma das opções respectivamente ao seu número definido. Vamos lá!`);
             }else if(inputRespostas.value.length < 1){
-                throw new Error("Desculpe, mas não existe uma Tabuada sem um operador. Por favor, digite um número referente a um operador existente.");
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, você sabe que não existe uma Tabuada sem um operador. Então, digite um número referente a um operador existente no Sistema. Vamos lá!`);
             }
 
             if(inputRespostas.value == 1){
@@ -337,9 +337,9 @@ botaoResponder.addEventListener("click", function(event){
             respostaUsuario((usuarioComecar[Number(Math.floor(Math.random() * usuarioComecar.length))] + textoOperador + " apartir de " + inputRespostas.value));
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
-                throw new Error(`Não é possível começar apartir do valor (${inputRespostas.value}). Por favor, informe um valor válido.`);
+                throw new Error(`Não posso começar a ${textoOperador} apartir do valor (${inputRespostas.value}). Me diga um número aceitável e que seja diferente de 0, ${nomePrincipalUsuario.innerHTML}. Vamos lá!`);
             }else if(inputRespostas.value.length < 1){
-                throw new Error("Desculpe, mas é que não posso te mostrar uma Tabuada sem antes digitares um número por onde começará o cálculo da Tabuada que você deseja ver.");
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, não posso te mostrar uma Tabuada sem antes digitares um número por onde começarei a ${textoOperador}. Vamos lá!`);
             }else if(inputRespostas.value > 9999){
                 throw new Error("Desculpe, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999.");
             }
@@ -352,19 +352,19 @@ botaoResponder.addEventListener("click", function(event){
             respostaUsuario((usuarioTerminar[Number(Math.floor(Math.random() * usuarioTerminar.length))] + textoOperador + " em " + inputRespostas.value))
 
             if(/[^0-9]/.test(inputRespostas.value) || /^[0]/.test(inputRespostas.value)){
-                throw new Error(`Não é possível terminar no valor (${inputRespostas.value}). Por favor, informe um valor que sejá válido pra terminar.`);
+                throw new Error(`Não posso terminar de ${textoOperador} no valor (${inputRespostas.value}). Me diga um número aceitável e que seja diferente de 0, ${nomePrincipalUsuario.innerHTML}. Vamos lá!`);
             }else if(inputRespostas.value.length < 1){
-                throw new Error("Desculpe, mas é que não posso te mostrar uma Tabuada sem antes digitares um número por onde será terminado o cálculo da Tabuada que você deseja ver.");
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, não posso te mostrar uma Tabuada sem antes digitares um número por onde terminarei de ${textoOperador}. Vamos lá!`);
             }else if(valoresInformados.inicio == inputRespostas.value){
-                throw new Error(`O valor (${inputRespostas.value}) não pode ser o último número, porque já foi definido como primeiro.`);
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, o número (${inputRespostas.value}) já definiste pra ser o primeiro número onde começará a resolução, agora, defina um número diferente por onde terminará a resolução. Vamos lá!`);
             }else if(inputRespostas.value > 9999){
-                throw new Error("Desculpe, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999.");
+                throw new Error(`Desculpe, ${nomePrincipalUsuario.innerHTML}, mas é que números acima de 9999 são extensos e complexos demais pra o tipo de resolução que entrego pra você. De preferência, peço que escolhas um número entre 1 e 9999. Vamos lá!`);
             }
 
             valoresInformados.fim = Number(inputRespostas.value);
 
             if(Math.abs((valoresInformados.inicio - valoresInformados.fim)) > 100){
-                throw new Error("Desculpe, mas é que a diferença entre o primeiro valor e o último valor da Tabuada não pode ser maior que 100. Digite um valor que não ultrapassa essa diferença.");
+                throw new Error(`${nomePrincipalUsuario.innerHTML}, a diferença entre o primeiro número e o último número da Tabuada não pode ser maior que 100. Digite um número que não ultrapasse essa diferença. Vamos lá!`);
             }
 
             let ordem = verificarOrdem(valoresInformados.inicio, valoresInformados.fim);
