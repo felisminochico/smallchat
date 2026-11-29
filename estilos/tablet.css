@@ -2,7 +2,7 @@
 
 body{
     display: grid;
-    grid-template-columns: 260px auto;
+    grid-template-columns: minmax(260px, 290px) auto;
 }
 
 body::-webkit-scrollbar{
@@ -11,8 +11,6 @@ body::-webkit-scrollbar{
 
 header{
     border-right: 1px solid var(--cor3);
-    /* background-color: var(--bg-primary-claro); */
-    /* border-right: 1px solid var(--cor1); */
     display: flex;
     flex-direction: column;
     height: 100%;

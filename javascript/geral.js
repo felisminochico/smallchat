@@ -1,6 +1,7 @@
 //Atualização automática do Tema do Sistema;
 window.document.body.classList = localStorage.getItem("temaSistema") ?? "default";
 
+//Variáveis globais
 const imagemUsuario = window.document.querySelector("img#imagem-usuario");
 const iconMenu = window.document.querySelector("#icon-menu");
 const iconesMenu = window.document.querySelectorAll("nav#navegacao img");
@@ -40,7 +41,7 @@ function mudarTemaSistema(tema){
 function fecharMenuSmartPhone(){
     caixaNavegacao.style.animation = "caixaNavegacao 0.6s forwards";
     caixaNavegacao.style.animationDirection = "reverse";
-    navegacao.style.animation = "fecharMenu 0.6s forwards";
+    navegacao.style.animation = "fecharMenu 0.3s forwards";
     setTimeout(function(){
         caixaNavegacao.style.display = "none";
     }, 100);
@@ -57,8 +58,8 @@ window.addEventListener("resize", function(){
 //Função para abrir Menu Mobile
 function abrirMenu(){
     caixaNavegacao.style.display = "block";
-    caixaNavegacao.style.animation = "caixaNavegacao 0.4s forwards";
-    navegacao.style.animation = "abrirMenu 0.4s forwards";
+    caixaNavegacao.style.animation = "caixaNavegacao 0.3s forwards";
+    navegacao.style.animation = "abrirMenu 0.3s forwards";
 }
 
 caixaNavegacao.addEventListener("click", function(event){

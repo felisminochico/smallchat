@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 body{
-    grid-template-columns: 280px auto;
+    grid-template-columns: 340px auto;
 }
 
 main > section{
@@ -18,7 +18,7 @@ main > section{
 main > section#interface-chat > section#section-mensagens{
     margin: auto;
     padding: 10px 10px;
-    width: 700px;
+    width: 94%;
 }
 
 main > section.interface > h1, main > section.interface > div{

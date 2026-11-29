@@ -12,7 +12,7 @@
     }
 
     to{
-        left: -400px;
+        left: -800px;
     }
 }
 
@@ -76,7 +76,6 @@ html, body{
 
 header{
     background-image: linear-gradient(to top, var(--cor3), var(--cor1));
-    /* background-color: var(--bg-sidebar); */
     position: sticky;
     top: 0px;
     z-index: 50;
@@ -148,8 +147,6 @@ header > nav > div > div:hover{
 }
 
 header > nav > button#botao-novo-chat{
-    /* background-color: var(--cor2); */
-    /* background-color: rgb(27, 27, 27); */
     bottom: 14px;
     left: 8px;
     position: absolute;
@@ -157,14 +154,12 @@ header > nav > button#botao-novo-chat{
 }
 
 main{
-    /* background-color: var(--bg-primary); */
     height: calc(100vh - 50px);
     overflow: hidden;
     position: relative;
 }
 
 main > section#interface-chat > #section-mensagens{
-    /* color: white; */
     font-size: 14px;
     overflow: auto;
     padding: 10px 12px;
@@ -176,7 +171,6 @@ main > section#interface-chat > #section-mensagens{
     div.mensagem-IA{
 
         p{
-            /* color: white; */
             margin-bottom: 8px;
             padding-right: 10px;
             text-align: start;
@@ -238,7 +232,7 @@ main > section#interface-chat > #section-mensagens{
             }
 
             p#mensagem-comeco{
-                text-align: start;
+                text-align: center;
                 margin-top: 6px;
             }
         }
@@ -261,8 +255,6 @@ main > section#interface-chat > #section-respostas{
     }
 
     button{
-        /* background-color: rgb(27, 27, 27); */
-        /* color: black; */
         cursor: auto;
         opacity: 0.5;
     }
@@ -291,7 +283,7 @@ main > section, header{
 }
 
 main > section#interface-usuario, section#interface-tema, section#interface-sobre{
-    animation: interface 0.4s forwards;
+    animation: interface 0.3s forwards;
     backdrop-filter: blur(10px);
     background-color: rgba(6, 6, 53, 0.562);
     box-sizing: border-box;
@@ -306,7 +298,6 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     width: 100%;
 
     h1{
-        /* background-image: linear-gradient(to left, var(--cor1), var(--cor3)); */
         background-color: var(--cor1);
         border-radius: 10px;
         font-size: 18px;
@@ -323,9 +314,6 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
     }
 
     p.texto{
-        /* background-image: linear-gradient(to right, rgba(6, 6, 53, 0.904), rgba(78, 44, 44, 0.904)); */
-        /* background-color: rgba(6, 6, 53, 0.815); */
-        /* background-color: rgba(8, 8, 8, 0.74); */
         background-color: rgb(29, 28, 28);
         border-radius: 6px;
         font-size: 14px;
@@ -336,7 +324,6 @@ main > section#interface-usuario, section#interface-tema, section#interface-sobr
 }
 
 main > section#interface-usuario{
-    /* display: flex; */
     flex-flow: column nowrap;
 
     div#imagem{
@@ -384,7 +371,6 @@ main > section#interface-usuario{
 }
 
 main > section#interface-tema{
-    /* display: flex; */
     flex-flow: column nowrap;
     gap: 20px;
 
@@ -416,7 +402,6 @@ main > section#interface-tema{
 
 main > section#interface-sobre{
     color: white;
-    /* display: flex; */
     flex-flow: column nowrap;
 
     div{
@@ -481,7 +466,6 @@ main > div#caixa-contacto{
     justify-content: center;
     left: 0px;
     overflow: auto;
-    /* padding: 14px 0px; */
     position: absolute;
     top: 0px;
     width: 100%;
@@ -489,10 +473,8 @@ main > div#caixa-contacto{
     div#janela-contacto{
         background-color: white;
         border-radius: 10px;
-        /* width: 300px; */
 
         h2{
-            /* background-image: linear-gradient(to right, var(--cor1), var(--cor2)); */
             background-color: var(--cor3);
             color: white;
             font-size: 16px;
@@ -763,10 +745,3 @@ body.white{
         }
     }
 }
-
-/* footer{
-    align-content: center;
-    background-image: linear-gradient(to left, var(--cor1), var(--cor3));
-    color: white;
-    justify-items: center;
-} */

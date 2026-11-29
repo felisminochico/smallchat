@@ -71,8 +71,7 @@ async function respostaIA(textoIA){
     sectionMensagens.appendChild(mensagemIA);
     const vetor = textoIA.split("");
 
-    let resultado = await promessa(vetor, paragrafo);
-    console.log(resultado);
+    await promessa(vetor, paragrafo);
     respostaInterval = false;
     verificarRespostaInterval();
 }
@@ -105,19 +104,17 @@ async function respostaIAOperadores(paragrafo, opcoes, contador){
 
 async function iniciarRespostaIAOperadores(paragrafo, opcoes, contador){
     if(contador == opcoes.length){
-        console.log("Terminado de mostrar as opções da Tabuada!");
         respostaInterval = false;
         verificarRespostaInterval();
         return;
     }
 
     try{
-        let resultado = await respostaIAOperadores(paragrafo, opcoes, contador);
-        console.log(resultado);
+        await respostaIAOperadores(paragrafo, opcoes, contador);
         contador++;
         iniciarRespostaIAOperadores(paragrafo, opcoes, contador);
     }catch(erro){
-        console.error("ERRO: ", erro.message);
+        alert("Erro no Sistema: " + erro.message + ". Por favor reinicie-o no botão Novo Chat.");
     }
 }
 
@@ -133,8 +130,7 @@ async function chamarRespostaIAOperadores(posicao){
     mensagemIA.appendChild(paragrafo);
     sectionMensagens.appendChild(mensagemIA);
 
-    let resultado = await promessa(vetor, paragrafo);
-    console.log(resultado);
+    await promessa(vetor, paragrafo);
     iniciarRespostaIAOperadores(paragrafo, opcoes, contador);
 }
 
@@ -194,19 +190,16 @@ function reiniciarVerificarRespostas(vetor){
 //Esta é a Função que inicia a Tabuada e para quando ela termina
 async function iniciarTabuada(paragrafo, resultados, ordem){
     try{
-        let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero} usando o operador de ${valoresOperadores[Number(resultados.operador)]}. \u{2705}`;
+        let texto = `Aqui está! Terminei de resolver a Tabuada de ${resultados.numero} usando o operador de ${valoresOperadores[Number(resultados.operador)]} conforme o teu pedido. \u{2705}`;
         const vetor = texto.split("");
         const span = window.document.createElement("span");
         span.setAttribute("id", "msg-termino-tabuada");
 
         if(ordem === true){
             if(resultados.inicio > resultados.fim){
-                console.log("Tabuada Terminada!");
-                let resultado = await promessa(vetor, paragrafo, span);
-                console.log(resultado);
+                await promessa(vetor, paragrafo, span);
                 await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
                 reiniciarVerificarRespostas(verificarRespostas);
-                console.log(verificarRespostas);
                 inputRespostas.focus();
                 return;
             }
@@ -214,24 +207,20 @@ async function iniciarTabuada(paragrafo, resultados, ordem){
 
         if(ordem === false){
             if(resultados.inicio < resultados.fim){
-                console.log("Tabuada terminada!");
-                let resultado = await promessa(vetor, paragrafo, span);
-                console.log(resultado);
+                await promessa(vetor, paragrafo, span);
                 await respostaIA(IANumeroTabuada[Number(Math.floor(Math.random() * IANumeroTabuada.length))] + "\u{1F607}");
                 reiniciarVerificarRespostas(verificarRespostas);
-                console.log(verificarRespostas);
                 inputRespostas.focus();
                 return;
             }
         }
 
-        let resposta = await tabuada(paragrafo, resultados.numero, resultados.inicio, resultados.operador);
-        console.log(resposta);
+        await tabuada(paragrafo, resultados.numero, resultados.inicio, resultados.operador);
         resultados.inicio = ordem === true ? resultados.inicio + 1 : resultados.inicio - 1;
         iniciarTabuada(paragrafo, resultados, ordem);
 
     }catch(erro){
-        console.error("Algo inesperado: " + erro.message);
+        alert("Erro no Sistema: " + erro.message + ". Por favor reinicie-o no botão Novo Chat.");
     }    
 }
 
@@ -249,7 +238,7 @@ function ativarBotaoResposta(){
 
 //Esta é a Função que cria o corpo da mensagem da Tabuada
 async function chamarTabuada(resultados, ordem){
-    let texto = `Ok, Tá legal! Vou fazer uma Tabuada de ${resultados.numero}, começando o cálculo em ${resultados.inicio} e terminando em ${resultados.fim}. \u{2705}`;
+    let texto = `Ok, ${(localStorage.getItem("nome") ?? "Caro Usuário")}! Vou fazer uma Tabuada de ${resultados.numero} usando o operador de multiplicação, começando a resolução no número ${resultados.inicio} e terminando em ${resultados.fim}. \u{2705}`;
     const vetor = texto.split("");
     const mensagemIA = window.document.createElement("div");
     mensagemIA.setAttribute("class", "mensagem-IA");
@@ -260,8 +249,7 @@ async function chamarTabuada(resultados, ordem){
     const span = window.document.createElement("span");
     span.setAttribute("id", "msg-comeco-tabuada");
 
-    let resultado = await promessa(vetor, paragrafo, span);
-    console.log(resultado);
+    await promessa(vetor, paragrafo, span);
     iniciarTabuada(paragrafo, resultados, ordem, vetor);
 }
 
@@ -371,10 +359,6 @@ botaoResponder.addEventListener("click", function(event){
             setTimeout(function(){
                 chamarTabuada(valoresInformados, ordem);
             }, 500);
-            console.log(valoresInformados);
-            console.log("Ordem: ", ordem);
-            console.log(Math.abs((valoresInformados.inicio - valoresInformados.fim)))
-
         }
 
         inputRespostas.value = "";

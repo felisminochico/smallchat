@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmallChat</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#ffffff">
+    <link rel="shortcut icon" href="icons/logo-512.png" type="image/x-icon">
     <link rel="stylesheet" href="estilos/geral.css" type="text/css" media="all">
     <link rel="stylesheet" href="estilos/small-phones.css" type="text/css" media="screen and (max-width: 340px)">
     <link rel="stylesheet" href="estilos/smartphone.css" type="text/css" media="screen and (max-width: 700px)">
@@ -59,14 +58,14 @@
             <section id="section-mensagens">
                 <div id="first-msg-IA">
                     <div>
-                        <img src="./icons/logo-600.png" alt="Logo da SmallChat">
+                        <img src="./icons/logo-512.png" alt="Logo da SmallChat">
                         <p id="paragrafo-nome-usuario">Olá, <strong id="nome-principal-usuario">Caro Usuário</strong>!&#x1F609;</p>
                         <p id="mensagem-comeco">Mensagem de começo...</p>
                     </div>
                 </div>
             </section>
             <section id="section-respostas" class="tema-cor-secundario">
-                    <input type="text" name="numero" id="numero" maxlength="6" placeholder="Digite o número aqui"> <button id="botao-responder" disabled>Responder</button>
+                    <input type="number" name="numero" id="numero" maxlength="6" placeholder="Digite o número aqui"> <button id="botao-responder" disabled>Responder</button>
             </section>
         </section>
 
@@ -106,8 +105,8 @@
                 <div id="opcao-clara">
                     <span>Claro</span>
                     <picture>
-                        <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-claro.JPG" type="image/jpg">
-                        <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-claro.JPG" type="image/jpg">
+                        <source media="(max-width: 700px)" srcset="imagens/tabuada-celular-white.JPG" type="image/jpg">
+                        <source media="(min-width: 700.1px)" srcset="imagens/tabuada-tablet-white.JPG" type="image/jpg">
                         <img src="imagens/tabuada-celular-padrao.JPG" alt="image/jpg">
                     </picture>
                     <button onclick="mudarTemaSistema('white')">Usar</button>
@@ -188,12 +187,5 @@
 
     <script src="javascript/geral.js" type="text/javascript"></script>
     <script src="javascript/tabuada.js" type="text/javascript"></script>
-    <script>
-        if("serviceWorker" in navigator){
-            window.addEventListener("load", () =>{
-                navigator.serviceWorker.register("service-worker.js").then(()=> console.log("Service Worker Registado!")).catch((err) => console.log("Service Worker falhou!", err))
-            })
-        }
-    </script>
 </body>
 </html>
