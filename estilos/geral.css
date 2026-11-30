@@ -51,13 +51,13 @@
 
     /*Cores do Modo Escuro*/
     --cor-white-1: rgb(240, 235, 235);
-    --cor-white-2: rgb(200, 190, 190);
+    --cor-white-2: rgb(220, 215, 215);
     --cor-white-3: rgb(45, 38, 38);
 
     /*Cores do Mooo Claro*/
     --cor-black-1: rgb(25, 25, 25);
     --cor-black-2: rgb(35, 30, 30);
-    --cor-black-3: rgb(70, 60, 60);
+    --cor-black-3: rgb(50, 50, 50);
     --cor-black-4: rgb(240, 240, 240);
 }
 
@@ -84,7 +84,6 @@ header{
 header > nav{
     display: flex;
     flex-direction: column;
-    height: 100%;
 }
 
 header > menu > img{
@@ -95,7 +94,6 @@ header > menu > img{
 header > menu > img#icon-menu-dark{
     display: none;
 }
-
 
 header > nav .icon-dark{
     display: none;
@@ -122,8 +120,10 @@ header > nav > div::-webkit-scrollbar{
     width: 0px;
 }
 
-header > nav > div > div{
+header > nav > div > button{
     align-items: center;
+    background-color: transparent;
+    border: none;
     border-top: 2px solid var(--cor2);
     border-top-left-radius: 10px;
     color: white;
@@ -132,6 +132,7 @@ header > nav > div > div{
     display: flex;
     font-size: 14px;
     padding: 12px 8px;
+    width: 100%;
 
     img#icon-tabuada-ia{
         width: 25px;
@@ -142,21 +143,42 @@ header > nav > div > div{
     }
 }
 
-header > nav > div > div:hover{
+header > nav > div > button:hover{
     background-color: var(--cor2);
 }
 
 header > nav > button#botao-novo-chat{
+    background-color: var(--cor2);
+    border: none;
+    border-radius: 4px;
     bottom: 14px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
     left: 8px;
-    position: absolute;
+    padding: 10.5px 6px;
+    position: fixed;
     width: 130px;
 }
 
 main{
-    height: calc(100vh - 50px);
     overflow: hidden;
     position: relative;
+}
+
+main > section#interface-chat{
+    display: flex;
+    flex-direction: column;
+
+    #section-mensagens{
+        flex: 1;
+        min-height: 0px;
+    }
+
+    #section-respostas{
+        flex-shrink: 0;
+        height: 70px;
+    }
 }
 
 main > section#interface-chat > #section-mensagens{
@@ -245,7 +267,7 @@ main > section#interface-chat > #section-respostas{
     border-top: 1px solid var(--cor1);
     column-gap: 8px;
     display: flex;
-    height: 70px;
+    /* height: 70px; */
     justify-content: center;
 
     input{
@@ -260,7 +282,7 @@ main > section#interface-chat > #section-respostas{
     }
 }
 
-main > section, header{
+main > section{
 
     input{
         height: 34px;
@@ -534,11 +556,11 @@ body.dark{
         }
     }
 
-    header > nav > div > div{
+    header > nav > div > button{
         border-color: white;
     }
 
-    header > nav > div > div:hover{
+    header > nav > div > button:hover{
         background-color: var(--cor-black-3);
     }
 
@@ -643,12 +665,12 @@ body.white{
         color: black;
     }
 
-    header > nav > div > div{
+    header > nav > div > button{
         border-color: black;
         color: black;
     }
 
-    header > nav > div > div:hover{
+    header > nav > div > button:hover{
         background-color: var(--cor-white-2);
     }
 

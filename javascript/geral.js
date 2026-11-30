@@ -7,7 +7,7 @@ const iconMenu = window.document.querySelector("#icon-menu");
 const iconesMenu = window.document.querySelectorAll("nav#navegacao img");
 const caixaNavegacao = window.document.querySelector("#caixa-navegacao");
 const navegacao = window.document.querySelector("nav#navegacao");
-const navegacoes = window.document.querySelectorAll("nav#navegacao div.navegador");
+const navegacoes = window.document.querySelectorAll("nav#navegacao button.navegador");
 const interfaces = window.document.querySelectorAll("main section.interface");
 const botaoContactarDev = window.document.querySelector("button#botao-contactar-dev");
 const botaoEnviar = window.document.querySelector("button#botao-enviar");
@@ -41,7 +41,7 @@ function mudarTemaSistema(tema){
 function fecharMenuSmartPhone(){
     caixaNavegacao.style.animation = "caixaNavegacao 0.6s forwards";
     caixaNavegacao.style.animationDirection = "reverse";
-    navegacao.style.animation = "fecharMenu 0.3s forwards";
+    navegacao.style.animation = "fecharMenu 0.5s forwards";
     setTimeout(function(){
         caixaNavegacao.style.display = "none";
     }, 100);
