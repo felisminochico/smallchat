@@ -35,6 +35,11 @@ header > div#caixa-navegacao{
     display: none;
 }
 
+main{
+    position: sticky;
+    top: 0px;
+}
+
 main, header, main > section#interface-chat{
     height: 100vh;
     height: 100dvh;

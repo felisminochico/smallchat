@@ -163,7 +163,8 @@ header > nav > button#botao-novo-chat{
 
 main{
     overflow: hidden;
-    position: relative;
+    /* position: relative; */
+    transform: translateX(0);
 }
 
 main > section#interface-chat{
@@ -566,11 +567,6 @@ body.dark{
 
     main section.interface{
 
-        button{
-            background-color: var(--cor-black-4);
-            color: black;
-        }
-
         input{
             box-shadow: none;
             outline-color: var(--cor-black-4);
@@ -634,14 +630,6 @@ body.dark{
                 background-color: var(--cor-black-3);
             }
         }
-
-        div#sobre-dev{
-
-            button{
-                background-color: var(--cor-black-4);
-                color: black;
-            }
-        }
     }
 }
 
@@ -697,11 +685,6 @@ body.white{
 
     main section.interface{
 
-        button{
-            background-color: var(--cor-white-3);
-            color: white;
-        }
-
         input{
             box-shadow: none;
             outline: 2px solid var(--cor-white-3);
@@ -755,14 +738,6 @@ body.white{
             ul{
                 background-color: var(--cor-white-2);
                 color: black;
-            }
-        }
-
-        div#sobre-dev{
-
-            button{
-                background-color: var(--cor-white-3);
-                color: white;
             }
         }
     }

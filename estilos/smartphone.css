@@ -117,6 +117,11 @@ header > nav::-webkit-scrollbar, main > section#interface-usuario::-webkit-scrol
     width: 0px;
 }
 
+main{
+    position: fixed;
+    width: 100%;
+}
+
 main, main > section#interface-chat{
     height: calc(100vh - 50px);
     height: calc(100dvh - 50px);
